@@ -1,0 +1,2624 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPlayer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000'/%3E%3Cpath d='M25 18v28l23-14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<script>try{var __t=JSON.parse(localStorage.getItem("wis_theme"));if(__t==="dark"||__t==="light")document.documentElement.setAttribute("data-theme",__t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Układ: lewa kolumna to odtwarzacz (przyklejony), prawa to wklejanie, kolejka i zapisane listy. Na telefonie jedna kolumna. */
+:root {
+  --bg: #eef2f1;
+  --surface: #ffffff;
+  --surface-2: #e6ecea;
+  --ink: #14201e;
+  --muted: #5b6b68;
+  --line: #d3ddda;
+  --accent: #0d7a6b;
+  --accent-ink: #ffffff;
+  --warn: #9a5a06;
+  --err: #b42318;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1514; --surface: #162120; --surface-2: #1d2b29; --ink: #e6efed; --muted: #8fa39f;
+    --line: #263533; --accent: #3fd0b6; --accent-ink: #06201b; --warn: #f0b35a; --err: #ff8a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1514; --surface: #162120; --surface-2: #1d2b29; --ink: #e6efed; --muted: #8fa39f;
+  --line: #263533; --accent: #3fd0b6; --accent-ink: #06201b; --warn: #f0b35a; --err: #ff8a80;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 15px/1.5 var(--font-body);
+  padding: 20px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2 { font-family: var(--font-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: 1.3rem; font-weight: 700; }
+h2 { font-size: 1.1rem; font-weight: 700; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+
+.app { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: start; }
+header.top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.col { display: grid; gap: 16px; min-width: 0; }
+.left { position: sticky; top: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.card > h2 { margin-bottom: 10px; }
+
+/* odtwarzacz */
+.screen { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; max-width: 100%; }
+.screen iframe, .screen > div { width: 100%; height: 100%; display: block; }
+.screen > .cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #10191a; color: #e6efed; text-align: center; padding: 12px; }
+.screen > .cover[hidden] { display: none; }
+.cover img { height: 55%; aspect-ratio: 1; max-width: 60%; object-fit: cover; border-radius: 6px; background: #1d2b29; }
+.cover .src { font-size: 0.85rem; color: #9fb5b0; }
+.now { margin-top: 12px; min-height: 3.2em; }
+.now .t { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+.now .s { color: var(--muted); font-size: 0.85rem; }
+.seek { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; margin-top: 8px; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; }
+input[type=range] { width: 100%; accent-color: var(--accent); min-width: 0; }
+.controls { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+.ctl { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 8px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; cursor: pointer; font-size: 0.75rem; color: var(--ink); min-width: 0; }
+.ctl svg { width: 24px; height: 24px; fill: currentColor; }
+.ctl:hover { border-color: var(--accent); }
+.ctl.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.vol { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin-top: 12px; color: var(--muted); font-size: 0.85rem; }
+.status { margin-top: 10px; font-size: 0.85rem; color: var(--muted); min-height: 1.3em; overflow-wrap: anywhere; }
+.status.warn { color: var(--warn); }
+.status.err { color: var(--err); }
+
+/* formularze */
+textarea::placeholder { color: var(--muted); opacity: 0.32; }
+textarea { width: 100%; min-height: 150px; resize: vertical; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); line-height: 1.45; }
+input[type=text], input[type=password] { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.row > input[type=text] { flex: 1 1 180px; }
+.btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; font-weight: 500; }
+.btn:hover { border-color: var(--accent); }
+#bSave { transition: box-shadow 0.12s; }
+#bSave:hover { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn.danger.armed { background: var(--err); color: var(--bg); border-color: var(--err); }
+.btn.theme { padding: 6px 12px; font-size: 0.85rem; }
+.hdr-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.seg { display: inline-flex; }
+.seg .btn { border-radius: 0; margin-left: -1px; }
+.seg .btn:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.seg .btn:last-child { border-radius: 0 8px 8px 0; }
+.seg .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); position: relative; }
+.notice.mb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.notice.mb > span { flex: 1 1 220px; min-width: 0; }
+.notice.mb[hidden] { display: none; }
+#dropHint { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--bg) 82%, transparent); border: 3px dashed var(--accent); color: var(--ink); font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; text-align: center; padding: 24px; pointer-events: none; }
+#dropHint[hidden] { display: none; }
+label.chk { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; }
+label.chk input { margin-top: 4px; accent-color: var(--accent); }
+.btnrow { gap: 6px; }
+#bAddFiles { margin-left: auto; }
+@media (min-width: 1180px), (min-width: 720px) and (max-width: 860px) { .btnrow { flex-wrap: nowrap; } .btnrow .btn { padding-left: 11px; padding-right: 11px; white-space: nowrap; } }
+.tips { margin-top: 10px; }
+.tips summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; }
+.hint { color: var(--muted); font-size: 0.85rem; margin: 6px 0 0; }
+.notice { border: 1px solid var(--warn); color: var(--warn); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; }
+.notice code, .hint code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: var(--ink); font-size: 0.85em; }
+
+/* kolejka */
+.qhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.queue { list-style: none; margin: 0; padding: 0; max-height: 440px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+.queue li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 8px 6px 10px; border-bottom: 1px solid var(--line); cursor: pointer; min-width: 0; }
+.queue li:last-child { border-bottom: 0; }
+.queue li:hover { background: var(--surface-2); }
+.queue li.cur { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.queue li.drag { opacity: 0.45; }
+.queue li.over-t { box-shadow: inset 0 3px 0 var(--accent); }
+.queue li.over-b { box-shadow: inset 0 -3px 0 var(--accent); }
+.queue .n { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; font-size: 0.85rem; }
+.queue .tt { min-width: 0; overflow-wrap: anywhere; }
+.queue .tt small { display: block; color: var(--muted); }
+.queue .tt small.err { color: var(--err); }
+.queue .tt small.warn { color: var(--warn, #b7791f); }
+:root[data-theme="dark"] .queue .tt small.warn { color: var(--warn, #e0a83a); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .queue .tt small.warn { color: var(--warn, #e0a83a); } }
+.queue .acts { display: flex; gap: 2px; }
+.ib { width: 32px; height: 32px; border: 1px solid transparent; background: transparent; border-radius: 6px; color: var(--muted); cursor: pointer; font-size: 0.8rem; line-height: 1; padding: 0; }
+.ib:hover:not(:disabled) { border-color: var(--line); background: var(--surface); color: var(--ink); }
+.ib[data-act="del"]:hover:not(:disabled) { color: var(--err); border-color: var(--err); }
+.ib:disabled { opacity: 0.3; cursor: default; }
+.empty { color: var(--muted); padding: 16px; text-align: center; border: 1px dashed var(--line); border-radius: 8px; }
+
+/* tryby odtwarzania i foldery w kolejce */
+.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.modes .btn { padding: 6px 12px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; }
+.modes .btn svg { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
+.modes [data-mode="nextpl"] { margin-left: auto; }
+.btn.tog[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.queue li.ghead { background: var(--surface-2); font-weight: 600; }
+.queue li.ghead.cur { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.queue li.ghead .tt small { font-weight: 400; }
+.queue li.ing { padding-left: 22px; }
+.queue .fico { width: 1.05em; height: 1.05em; fill: var(--accent); vertical-align: -0.15em; margin-right: 6px; }
+.queue li.hid { display: none; }
+
+/* zapisane */
+.saved { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.saved li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.saved .nm { min-width: 0; overflow-wrap: anywhere; }
+.saved .nm small { color: var(--muted); display: block; }
+.saved .acts { display: flex; gap: 6px; }
+details summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+details[open] summary { margin-bottom: 10px; }
+
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); max-width: min(92vw, 520px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; z-index: 50; box-shadow: 0 4px 16px rgba(0,0,0,0.3); overflow-wrap: anywhere; }
+#toast[hidden] { display: none; }
+#toast button { margin-left: 12px; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 6px; padding: 2px 10px; cursor: pointer; font: inherit; font-weight: 600; }
+.vol { grid-template-columns: auto 1fr auto; }
+#bMute { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; background: transparent; border-radius: 8px; color: var(--muted); cursor: pointer; padding: 0; }
+#bMute:hover { border-color: var(--line); color: var(--ink); }
+#bMute[aria-pressed="true"] { color: var(--err); }
+#bMute svg { width: 20px; height: 20px; fill: currentColor; }
+#bMute .x { display: none; }
+#bMute[aria-pressed="true"] .x { display: inline; }
+#bMute[aria-pressed="true"] .w { display: none; }
+.sleep { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 0.85rem; }
+.sleep select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--ink); }
+#sleepLeft { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+#qFilter { width: 100%; margin-bottom: 8px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.queue.filtering li.hid { display: grid; }
+.queue li.fhide, .queue.filtering li.fhide { display: none; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .left { position: static; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ctl, .btn { transition: background 0.15s, border-color 0.15s; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>iPlayer</h1>
+    <div class="hdr-tools">
+      <button class="btn theme" id="bTheme" type="button" data-i18n-aria="theme_aria" aria-label="Przełącz motyw jasny lub ciemny"></button>
+      <div class="seg" id="langSeg" role="group" data-i18n-aria="lang_aria" aria-label="Język">
+        <button class="btn theme" type="button" data-lang="pl" aria-pressed="true">PL</button>
+        <button class="btn theme" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="col left" data-i18n-aria="player_aria" aria-label="Odtwarzacz">
+    <div class="card">
+      <div class="screen">
+        <div id="yt"></div>
+        <div class="cover" id="cover" hidden>
+          <img id="coverImg" alt="" hidden>
+          <div class="src" id="coverSrc"></div>
+        </div>
+      </div>
+      <div class="now" aria-live="polite">
+        <div class="t" id="nowTitle">Nic nie gra</div>
+        <div class="s" id="nowSub">Wklej listę po prawej i wybierz „Wczytaj”.</div>
+      </div>
+      <div class="seek">
+        <span id="tCur">0:00</span>
+        <input type="range" id="seek" min="0" max="1000" value="0" data-i18n-aria="seek_aria" aria-label="Pozycja w utworze">
+        <span id="tDur">0:00</span>
+      </div>
+      <div class="controls" role="group" data-i18n-aria="ctrl_aria" aria-label="Sterowanie">
+        <button class="ctl" id="bPrev" data-i18n-aria="c_prev" aria-label="Poprzedni"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg><span data-i18n="c_prev">Poprzedni</span></button>
+        <button class="ctl" id="bPlay" data-i18n-aria="c_play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span data-i18n="c_play">Play</span></button>
+        <button class="ctl" id="bPause" data-i18n-aria="c_pause" aria-label="Pauza"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span data-i18n="c_pause">Pauza</span></button>
+        <button class="ctl" id="bStop" data-i18n-aria="c_stop" aria-label="Stop"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg><span data-i18n="c_stop">Stop</span></button>
+        <button class="ctl" id="bNext" data-i18n-aria="c_next" aria-label="Następny"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg><span data-i18n="c_next">Następny</span></button>
+      </div>
+      <div class="modes" role="group" data-i18n-aria="modes_aria" aria-label="Tryby odtwarzania">
+        <button class="btn tog" type="button" data-mode="shuf" aria-pressed="false" data-i18n-title="mode_shuf_t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 9.2L5.4 4 4 5.4l5.2 5.2zM14.5 4l2.0 2.0L4 18.6 5.4 20 17.9 7.4 20 9.5V4zM14.8 13.4l-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2z"/></svg><span data-i18n="mode_shuf">Losowo</span></button>
+        <button class="btn tog" type="button" data-mode="loop" aria-pressed="false" data-i18n-title="mode_loop_t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg><span data-i18n="mode_loop">Zapętlaj</span></button>
+        <button class="btn tog" type="button" data-mode="nextpl" aria-pressed="false" data-i18n-title="mode_next_t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h11v2H3zm0-4h11v2H3zm0 8h7v2H3zm13-1v8l6-4z"/></svg><span data-i18n="mode_next">Kolejna playlista</span></button>
+      </div>
+      <div class="vol"><span data-i18n="volume">Głośność</span> <input type="range" id="vol" min="0" max="100" value="80" data-i18n-aria="volume" aria-label="Głośność">
+        <button type="button" id="bMute" aria-pressed="false" data-i18n-title="mute_t" data-i18n-aria="mute_t" aria-label="Wycisz (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="w" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/><path class="x" d="M3 9v6h4l5 5V4L7 9zm12.6 3L18 9.6 16.6 8.2 14.2 10.6 11.8 8.2 10.4 9.6 12.8 12l-2.4 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4z" transform="translate(2.5 0)"/></svg>
+        </button>
+      </div>
+      <div class="sleep">
+        <label for="sleepSel" data-i18n="sleep_label">Wyłącz po</label>
+        <select id="sleepSel">
+          <option value="0" data-i18n="sleep_off">Wyłączony</option>
+          <option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option>
+          <option value="60">60 min</option><option value="90">90 min</option>
+          <option value="end" data-i18n="sleep_end">Po tym utworze</option>
+        </select>
+        <span id="sleepLeft"></span>
+      </div>
+      <div class="status" id="status" role="status"></div>
+    </div>
+  </section>
+
+  <main class="col">
+    <div class="notice" id="fileNotice" hidden data-i18n-html="file_notice">
+      Strona jest otwarta jako plik z dysku. YouTube często blokuje wtedy odtwarzanie (błąd 153).
+      Uruchom w folderze z tym plikiem polecenie <code>python3 -m http.server 8000</code> i otwórz <code>http://localhost:8000/wklej-i-sluchaj.html</code>.
+    </div>
+
+    <div class="card">
+      <div class="qhead">
+        <h2 data-i18n="paste_title">Wklej listę</h2>
+        <button class="btn" id="bClearPaste" type="button" data-i18n="paste_clear">Wyczyść listę</button>
+      </div>
+      <textarea id="paste" data-i18n-ph="paste_ph" placeholder="Jeden utwór w linii" spellcheck="false"></textarea>
+      <div class="row btnrow">
+        <button class="btn" id="bLoad" data-i18n="b_load">Wczytaj i graj</button>
+        <button class="btn" id="bLoadOnly" data-i18n="b_loadonly">Wczytaj bez grania</button>
+        <button class="btn" id="bAppend" data-i18n="b_append">Dodaj do kolejki</button>
+        <button class="btn" id="bAddFiles" type="button" data-i18n="b_addfiles">Dodaj pliki</button>
+        <button class="btn" id="bAddDir" type="button" data-i18n="b_adddir">Dodaj folder</button>
+        <input type="file" id="fileAdd" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.weba" multiple hidden>
+        <input type="file" id="dirAdd" webkitdirectory multiple hidden>
+      </div>
+      <details class="tips"><summary data-i18n="tips_title">Podpowiedzi</summary>
+        <p class="hint" data-i18n="paste_hint"></p>
+        <p class="hint" data-i18n="local_hint"></p>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="qhead">
+        <h2 id="qTitle">Kolejka</h2>
+        <div class="row" style="margin:0">
+          <button class="btn" id="bResolveAll" data-i18n="b_resolveall">Wyszukaj wszystkie teraz</button>
+          <button class="btn danger" id="bClear" data-i18n="b_clearq">Wyczyść kolejkę</button>
+        </div>
+      </div>
+      <div class="notice mb" id="missingBar" hidden>
+        <span id="missingMsg"></span>
+        <button class="btn" id="bRestoreSaved" type="button" hidden data-i18n="b_use_saved">Użyj zapamiętanych folderów</button>
+        <button class="btn primary" id="bRestorePick" type="button" data-i18n="b_pick_folder">Wskaż folder</button>
+      </div>
+      <input type="search" id="qFilter" data-i18n-ph="flt_ph" data-i18n-aria="flt_ph" placeholder="Filtruj kolejkę…" aria-label="Filtruj kolejkę" autocomplete="off" spellcheck="false">
+      <p class="hint" id="qNone" hidden data-i18n="flt_none">Nic nie pasuje do filtra.</p>
+      <ol class="queue" id="queue"></ol>
+      <p class="hint" data-i18n="q_hint"></p>
+      <div class="row">
+        <input type="text" id="plName" data-i18n-ph="pl_name_ph" data-i18n-aria="pl_name_ph" placeholder="Nazwa playlisty do zapisania" aria-label="Nazwa playlisty">
+        <button class="btn primary" id="bSave" data-i18n="b_save">Zapisz playlistę</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="saved_title">Zapisane playlisty</h2>
+      <ul class="saved" id="saved"></ul>
+      <div class="row">
+        <button class="btn" id="bExport" data-i18n="b_export">Eksport do pliku</button>
+        <button class="btn" id="bImport" data-i18n="b_import">Import z pliku</button>
+        <input type="file" id="fileImport" accept="application/json,.json" hidden>
+      </div>
+      <p class="hint" data-i18n="saved_hint"></p>
+    </div>
+
+    <div class="card">
+      <details id="settings">
+        <summary data-i18n="set_summary">Ustawienia wyszukiwania</summary>
+        <p class="hint" style="margin-top:0" data-i18n="set_hint1"></p>
+        <div class="row">
+          <input type="password" id="apiKey" data-i18n-ph="key_ph" data-i18n-aria="key_ph" placeholder="Klucz API YouTube" autocomplete="off" aria-label="Klucz API YouTube">
+          <button class="btn primary" id="bKey" data-i18n="b_key">Zapisz klucz</button>
+          <button class="btn" id="bKeyClear" data-i18n="b_keyclear">Usuń</button>
+        </div>
+        <p class="hint" data-i18n-html="set_hint2"></p>
+        <p class="hint" style="margin-top:14px"><strong data-i18n="set_fb_title">Gdy utworu nie ma na YouTube, szukaj też w:</strong></p>
+        <label class="chk"><input type="checkbox" id="fbAudius"> <span data-i18n="fb_audius"></span></label>
+        <label class="chk"><input type="checkbox" id="fbItunes"> <span data-i18n="fb_itunes"></span></label>
+        <p class="hint" data-i18n="set_hint3"></p>
+      </details>
+    </div>
+  </main>
+</div>
+
+<div id="dropHint" hidden data-i18n="drop_hint"></div>
+<div id="toast" role="status" hidden></div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ---------- pamięć lokalna ---------- */
+  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode" };
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* ---------- język (PL / EN) ---------- */
+  var LANG = store.get(KEYS.lang, "pl");
+  if (LANG !== "pl" && LANG !== "en") LANG = "pl";
+  var STR = {
+    pl: {
+      theme_aria: "Przełącz motyw jasny lub ciemny", lang_aria: "Język", player_aria: "Odtwarzacz",
+      seek_aria: "Pozycja w utworze", ctrl_aria: "Sterowanie",
+      c_prev: "Poprzedni", c_play: "Play", c_pause: "Pauza", c_stop: "Stop", c_next: "Następny", volume: "Głośność",
+      file_notice: "Strona jest otwarta jako plik z dysku. YouTube często blokuje wtedy odtwarzanie (błąd 153). Uruchom w folderze z tym plikiem polecenie <code>python3 -m http.server 8000</code> i otwórz <code>http://localhost:8000/wklej-i-sluchaj.html</code>.",
+      paste_title: "Wklej listę", paste_clear: "Wyczyść listę",
+      paste_ph: "Jeden utwór w linii, np.\nDisturbed - Sound of Silence\nNirvana - Where Did You Sleep Last Night (Live)\nBLACK SABBATH - \"Paranoid\"",
+      paste_hint: "Numery, punktory i cudzysłowy są usuwane automatycznie. Działa też lista skopiowana z tabeli. Możesz też wkleić linki z YouTube: link do utworu doda ten utwór bez szukania, a link do playlisty (youtube.com/playlist?list=…) doda wszystkie jej utwory.",
+      tips_title: "Podpowiedzi", b_load: "Wczytaj i graj", b_loadonly: "Wczytaj bez grania", b_append: "Dodaj do kolejki",
+      b_addfiles: "Dodaj pliki", b_adddir: "Dodaj folder",
+      local_hint: "Pliki audio z dysku możesz też przeciągnąć na stronę. Zapisana playlista pamięta nazwy plików, a po jej wczytaniu wskazujesz folder z muzyką (Chrome i Edge mogą zapamiętać folder).",
+      b_resolveall: "Wyszukaj wszystkie teraz", b_clearq: "Wyczyść kolejkę",
+      q_hint: "Zmiana kolejności: przeciągnij utwór myszką albo użyj strzałek ▲ ▼. X usuwa utwór z kolejki.",
+      pl_name_ph: "Nazwa playlisty do zapisania", b_save: "Zapisz playlistę",
+      missing_msg: "Brakujące pliki z dysku: {n}. Wskaż folder z muzyką, a odtwarzacz dopasuje je po nazwach.",
+      b_use_saved: "Użyj zapamiętanych folderów", b_pick_folder: "Wskaż folder",
+      saved_title: "Zapisane playlisty", b_export: "Eksport do pliku", b_import: "Import z pliku",
+      saved_hint: "Playlisty są zapisywane w tej przeglądarce. Eksport tworzy kopię, którą można przenieść na inny komputer.",
+      set_summary: "Ustawienia wyszukiwania",
+      set_hint1: "Najpewniej działa własny, darmowy klucz YouTube Data API v3 (około 100 wyszukań dziennie). Bez klucza odtwarzacz próbuje publicznych wyszukiwarek, ale bywają niedostępne.",
+      key_ph: "Klucz API YouTube", b_key: "Zapisz klucz", b_keyclear: "Usuń",
+      set_hint2: "Klucz utworzysz w <a href=\"https://console.cloud.google.com/apis/library/youtube.googleapis.com\" target=\"_blank\" rel=\"noopener\">Google Cloud Console</a> (włącz YouTube Data API v3, potem Dane logowania, Klucz API). Zostaje tylko w tej przeglądarce.",
+      set_fb_title: "Gdy utworu nie ma na YouTube, szukaj też w:",
+      fb_audius: "Audius: pełne utwory, ale głównie niezależni artyści",
+      fb_itunes: "Apple iTunes: tylko 30-sekundowe fragmenty, za to ogromny katalog",
+      set_hint3: "Utwory z tych serwisów grają bez teledysku, z okładką zamiast obrazu.",
+      drop_hint: "Upuść pliki lub foldery, aby dodać je do kolejki",
+      theme_light: "☀ Jasny motyw", theme_dark: "☾ Ciemny motyw",
+      now_none: "Nic nie gra", now_hint: "Wklej listę po prawej i wybierz „Wczytaj”.",
+      now_sub: "{i} z {n}", searched: " · szukano: {q}",
+      src_audius: "Audius (pełny utwór)", src_itunes: "iTunes (fragment 30 s)", src_yt: "YouTube", src_local: "Plik lokalny",
+      cover_nov: " · bez teledysku",
+      st_searching: "szukam…", st_error: "błąd", st_missing: "brak pliku",
+      err_noresults: "Brak wyników", err_embed: "osadzanie zablokowane", err_unavail: "niedostępny",
+      err_play: "nie można odtworzyć", err_search: "Błąd wyszukiwania",
+      q_empty: "Kolejka jest pusta. Wklej listę utworów albo wczytaj zapisaną playlistę.",
+      q_count: "Kolejka ({n})", q_title: "Kolejka",
+      act_up: "Przesuń wyżej", act_down: "Przesuń niżej", act_alt: "Inna wersja", act_del: "Usuń z kolejki",
+      warn_t: "Znaleziony tytuł słabo pasuje do wpisanej frazy. Jeśli to pomyłka, użyj ↻ (inna wersja).",
+      mute_t: "Wycisz (M)", sleep_left: "zostało {t}", sleep_label: "Wyłącz po", sleep_off: "Wyłączony", sleep_end: "Po tym utworze",
+      sleep_done: "Timer uśpienia: muzyka wyłączona.", flt_ph: "Filtruj kolejkę…", flt_none: "Nic nie pasuje do filtra.",
+      undo: "Cofnij", undo_track: "Usunięto utwór.", undo_group: "Usunięto folder „{n}”.", undo_clear: "Wyczyszczono kolejkę.",
+      act_fold: "Zwiń lub rozwiń folder", act_gup: "Przesuń folder wyżej", act_gdown: "Przesuń folder niżej", act_gdel: "Usuń cały folder z kolejki",
+      modes_aria: "Tryby odtwarzania", mode_shuf: "Losowo", mode_loop: "Zapętlaj", mode_next: "Kolejna playlista",
+      mode_shuf_t: "Odtwarzaj utwory z kolejki w losowej kolejności",
+      mode_loop_t: "Po ostatnim utworze zacznij od początku",
+      mode_next_t: "Po ostatnim utworze wczytaj następną zapisaną playlistę",
+      alt_busy: "Wyszukiwanie innej wersji trwa…", alt_search: "Szukam innej wersji…",
+      alt_none: "Nie znaleziono innych wersji tego utworu.", alt_done: "Inna wersja: {t}",
+      alt_fail: "Nie udało się zmienić wersji: {m}", unknown_err: "nieznany błąd",
+      fb_search: "Nie da się odtworzyć z YouTube. Szukam w innych serwisach…",
+      many_fail: "Kilka utworów z rzędu nie zadziałało. Zatrzymano.", skip_unavail: "Pomijam niedostępny utwór.",
+      yt_load_fail: "Nie udało się wczytać odtwarzacza YouTube. Sprawdź połączenie z internetem.",
+      yt_153: "YouTube odrzucił osadzenie (błąd {c}). Uruchom stronę z lokalnego serwera, a nie z pliku.",
+      searching_track: "Szukam utworu…", not_found: "Nie znaleziono: {q}",
+      none_found_any: "Nie udało się znaleźć żadnego utworu.", first_paste: "Najpierw wklej i wczytaj listę.",
+      end_list: "Koniec playlisty.", autoplay_blocked: "Przeglądarka zablokowała autoodtwarzanie. Naciśnij Play.",
+      paste_none: "Nie znaleziono żadnych utworów w wklejonym tekście.", pl_fetching: "Pobieram playlistę z YouTube…",
+      none_tracks: "Nie znaleziono żadnych utworów.", loaded: "Wczytano {c}.",
+      appended: "Dodano {c} na koniec kolejki (razem {n}).", resolve_prog: "Szukam {i} / {n}…",
+      search_done: "Wyszukiwanie zakończone.", sure: "Na pewno?", q_cleared: "Kolejka wyczyszczona.",
+      saved_none: "Nie ma jeszcze zapisanych playlist.", saved_meta: "{c} · {d}",
+      b_load_saved: "Wczytaj", b_delete: "Usuń", b_rename: "Zmień nazwę", b_ok: "Zapisz", b_cancel: "Anuluj", rename_exists: "Playlista o takiej nazwie już istnieje.", renamed: "Zmieniono nazwę playlisty na „{n}”.", pl_loaded: "Wczytano playlistę „{n}”.",
+      save_empty: "Nie ma czego zapisać. Najpierw wczytaj listę.", default_name: "Playlista {d}",
+      save_fail: "Nie udało się zapisać. Przeglądarka blokuje pamięć lokalną. Użyj eksportu do pliku.",
+      saved_ok: "Zapisano „{n}”.", saved_unres: "Do wyszukania przy odtwarzaniu: {c}.",
+      saved_local: "Utwory z dysku: {n} (po wczytaniu wskaż folder z muzyką).",
+      import_ok: "Zaimportowano playlist: {n}.", import_fail: "Nie udało się odczytać pliku.",
+      key_enter: "Wpisz klucz API.", key_saved: "Klucz zapisany. Kolejne wyszukiwania użyją YouTube API.",
+      key_removed: "Klucz usunięty.", restored_last: "Przywrócono ostatnią listę ({c}). Naciśnij Play.",
+      e_pl_notfound: "Nie znaleziono playlisty (jest prywatna albo link jest błędny).", e_api: "Błąd YouTube API",
+      e_ytnotloaded: "Odtwarzacz YouTube nie jest wczytany.", e_pl_none: "YouTube nie zwrócił playlisty (może być prywatna).",
+      e_pl_rejected: "YouTube odrzucił playlistę (prywatna albo nie można jej osadzać).",
+      e_pl_empty: "Playlista YouTube jest pusta albo niedostępna.", e_pl_fail: "Nie udało się pobrać playlisty z YouTube.",
+      e_quota: "Dzienny limit wyszukiwań YouTube API został wyczerpany.", e_badkey: "Klucz API jest nieprawidłowy.",
+      e_search_down: "Wyszukiwarka niedostępna. Dodaj klucz API w ustawieniach.",
+      local_added: "Dodano {c} z dysku (razem {n} w kolejce).",
+      local_none: "Nie znaleziono plików audio (MP3, M4A, FLAC, WAV, OGG, OPUS).",
+      local_scanning: "Przeszukuję foldery…",
+      local_restored: "Odnaleziono {a} z {b} brakujących plików.",
+      local_restore_none: "Nie znaleziono pasujących plików w wybranym folderze."
+    },
+    en: {
+      theme_aria: "Switch between light and dark theme", lang_aria: "Language", player_aria: "Player",
+      seek_aria: "Track position", ctrl_aria: "Controls",
+      c_prev: "Previous", c_play: "Play", c_pause: "Pause", c_stop: "Stop", c_next: "Next", volume: "Volume",
+      file_notice: "This page is opened as a file from disk. YouTube often blocks playback in that case (error 153). Run <code>python3 -m http.server 8000</code> in the folder with this file and open <code>http://localhost:8000/wklej-i-sluchaj.html</code>.",
+      paste_title: "Paste list", paste_clear: "Clear list",
+      paste_ph: "One track per line, e.g.\nDisturbed - Sound of Silence\nNirvana - Where Did You Sleep Last Night (Live)\nBLACK SABBATH - \"Paranoid\"",
+      paste_hint: "Numbers, bullets and quotes are removed automatically. A list copied from a table works too. You can also paste YouTube links: a video link adds that track without searching, and a playlist link (youtube.com/playlist?list=…) adds all of its tracks.",
+      tips_title: "Tips", b_load: "Load and play", b_loadonly: "Load without playing", b_append: "Add to queue",
+      b_addfiles: "Add files", b_adddir: "Add folder",
+      local_hint: "You can also drag audio files from your computer onto the page. A saved playlist remembers file names; after loading it you point to your music folder (Chrome and Edge can remember the folder).",
+      b_resolveall: "Search all now", b_clearq: "Clear queue",
+      q_hint: "To reorder, drag a track with the mouse or use the ▲ ▼ arrows. The X removes a track from the queue.",
+      pl_name_ph: "Name to save the playlist as", b_save: "Save playlist",
+      missing_msg: "Missing files from disk: {n}. Point to your music folder and the player will match them by name.",
+      b_use_saved: "Use remembered folders", b_pick_folder: "Choose folder",
+      saved_title: "Saved playlists", b_export: "Export to file", b_import: "Import from file",
+      saved_hint: "Playlists are saved in this browser. Export creates a copy you can move to another computer.",
+      set_summary: "Search settings",
+      set_hint1: "The most reliable option is your own free YouTube Data API v3 key (about 100 searches per day). Without a key the player tries public search services, but they are sometimes unavailable.",
+      key_ph: "YouTube API key", b_key: "Save key", b_keyclear: "Remove",
+      set_hint2: "Create the key in <a href=\"https://console.cloud.google.com/apis/library/youtube.googleapis.com\" target=\"_blank\" rel=\"noopener\">Google Cloud Console</a> (enable YouTube Data API v3, then Credentials, API key). It stays only in this browser.",
+      set_fb_title: "If a track isn't on YouTube, also search:",
+      fb_audius: "Audius: full tracks, but mostly independent artists",
+      fb_itunes: "Apple iTunes: only 30-second previews, but a huge catalog",
+      set_hint3: "Tracks from these services play without video, with cover art instead.",
+      drop_hint: "Drop files or folders to add them to the queue",
+      theme_light: "☀ Light theme", theme_dark: "☾ Dark theme",
+      now_none: "Nothing playing", now_hint: "Paste a list on the right and choose “Load”.",
+      now_sub: "{i} of {n}", searched: " · searched: {q}",
+      src_audius: "Audius (full track)", src_itunes: "iTunes (30 s preview)", src_yt: "YouTube", src_local: "Local file",
+      cover_nov: " · no video",
+      st_searching: "searching…", st_error: "error", st_missing: "file missing",
+      err_noresults: "No results", err_embed: "embedding blocked", err_unavail: "unavailable",
+      err_play: "can't play", err_search: "Search error",
+      q_empty: "The queue is empty. Paste a list of tracks or load a saved playlist.",
+      q_count: "Queue ({n})", q_title: "Queue",
+      act_up: "Move up", act_down: "Move down", act_alt: "Another version", act_del: "Remove from queue",
+      warn_t: "The found title doesn't match your text well. If it's wrong, use ↻ (another version).",
+      mute_t: "Mute (M)", sleep_left: "{t} left", sleep_label: "Turn off after", sleep_off: "Off", sleep_end: "After this track",
+      sleep_done: "Sleep timer: music turned off.", flt_ph: "Filter the queue…", flt_none: "Nothing matches the filter.",
+      undo: "Undo", undo_track: "Track removed.", undo_group: "Folder “{n}” removed.", undo_clear: "Queue cleared.",
+      act_fold: "Collapse or expand folder", act_gup: "Move folder up", act_gdown: "Move folder down", act_gdel: "Remove the whole folder from the queue",
+      modes_aria: "Playback modes", mode_shuf: "Shuffle", mode_loop: "Repeat", mode_next: "Next playlist",
+      mode_shuf_t: "Play the queue in random order",
+      mode_loop_t: "After the last track, start again from the beginning",
+      mode_next_t: "After the last track, load the next saved playlist",
+      alt_busy: "Still looking for another version…", alt_search: "Looking for another version…",
+      alt_none: "No other versions of this track found.", alt_done: "Another version: {t}",
+      alt_fail: "Couldn't change the version: {m}", unknown_err: "unknown error",
+      fb_search: "Can't play from YouTube. Searching other services…",
+      many_fail: "Several tracks in a row failed. Stopped.", skip_unavail: "Skipping unavailable track.",
+      yt_load_fail: "Couldn't load the YouTube player. Check your internet connection.",
+      yt_153: "YouTube refused to embed the video (error {c}). Run the page from a local server instead of opening the file.",
+      searching_track: "Searching for the track…", not_found: "Not found: {q}",
+      none_found_any: "Couldn't find any track.", first_paste: "Paste and load a list first.",
+      end_list: "End of playlist.", autoplay_blocked: "The browser blocked autoplay. Press Play.",
+      paste_none: "No tracks found in the pasted text.", pl_fetching: "Fetching the playlist from YouTube…",
+      none_tracks: "No tracks found.", loaded: "Loaded {c}.",
+      appended: "Added {c} to the end of the queue ({n} in total).", resolve_prog: "Searching {i} / {n}…",
+      search_done: "Search finished.", sure: "Sure?", q_cleared: "Queue cleared.",
+      saved_none: "No saved playlists yet.", saved_meta: "{c} · {d}",
+      b_load_saved: "Load", b_delete: "Delete", b_rename: "Rename", b_ok: "Save", b_cancel: "Cancel", rename_exists: "A playlist with that name already exists.", renamed: "Playlist renamed to “{n}”.", pl_loaded: "Loaded playlist “{n}”.",
+      save_empty: "Nothing to save. Load a list first.", default_name: "Playlist {d}",
+      save_fail: "Couldn't save. The browser blocks local storage. Use export to file.",
+      saved_ok: "Saved “{n}”.", saved_unres: "To be searched when played: {c}.",
+      saved_local: "Local files: {n} (point to your music folder after loading).",
+      import_ok: "Imported playlists: {n}.", import_fail: "Couldn't read the file.",
+      key_enter: "Enter an API key.", key_saved: "Key saved. Further searches will use the YouTube API.",
+      key_removed: "Key removed.", restored_last: "Restored the last list ({c}). Press Play.",
+      e_pl_notfound: "Playlist not found (it's private or the link is wrong).", e_api: "YouTube API error",
+      e_ytnotloaded: "The YouTube player isn't loaded.", e_pl_none: "YouTube returned no playlist (it may be private).",
+      e_pl_rejected: "YouTube rejected the playlist (private or can't be embedded).",
+      e_pl_empty: "The YouTube playlist is empty or unavailable.", e_pl_fail: "Couldn't fetch the playlist from YouTube.",
+      e_quota: "The daily YouTube API search quota is used up.", e_badkey: "The API key is invalid.",
+      e_search_down: "Search is unavailable. Add an API key in the settings.",
+      local_added: "Added {c} from disk ({n} in the queue).",
+      local_none: "No audio files found (MP3, M4A, FLAC, WAV, OGG, OPUS).",
+      local_scanning: "Scanning folders…",
+      local_restored: "Found {a} of {b} missing files.",
+      local_restore_none: "No matching files found in the chosen folder."
+    }
+  };
+  function tr(key, v) {
+    var s = STR[LANG] && STR[LANG][key];
+    if (s == null) s = STR.pl[key];
+    if (s == null) return key;
+    if (v) s = s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; });
+    return s;
+  }
+  function nTracks(n) {
+    if (LANG === "en") return n + (n === 1 ? " track" : " tracks");
+    var m10 = n % 10, m100 = n % 100;
+    var w = n === 1 ? "utwór" : (m10 >= 2 && m10 <= 4 && !(m100 >= 12 && m100 <= 14)) ? "utwory" : "utworów";
+    return n + " " + w;
+  }
+  function dateLoc() { return LANG === "en" ? "en-GB" : "pl-PL"; }
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+    each("[data-i18n]", function (el) { el.textContent = tr(el.getAttribute("data-i18n")); });
+    each("[data-i18n-html]", function (el) { el.innerHTML = tr(el.getAttribute("data-i18n-html")); });
+    each("[data-i18n-ph]", function (el) { el.placeholder = tr(el.getAttribute("data-i18n-ph")); });
+    each("[data-i18n-title]", function (el) { el.title = tr(el.getAttribute("data-i18n-title")); });
+    each("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", tr(el.getAttribute("data-i18n-aria"))); });
+    each("[data-lang]", function (el) { el.setAttribute("aria-pressed", el.getAttribute("data-lang") === LANG ? "true" : "false"); });
+    paintThemeBtn();
+    renderQueue(); renderSaved(); updateMeta();
+    if (lastStatus) setStatus(lastStatus.f, lastStatus.kind);
+  }
+  function setLang(l) {
+    if (l !== "pl" && l !== "en") return;
+    LANG = l; store.set(KEYS.lang, l);
+    applyLang();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+  });
+
+  /* ---------- stan ---------- */
+  var mode = (function () { var m = store.get(KEYS.mode, null) || {}; return { shuf: !!m.shuf, loop: !!m.loop, nextpl: !!m.nextpl && !m.loop }; })();
+  var shufPlayed = new WeakSet();   // utwory już zagrane w bieżącym losowaniu
+  var hist = [];                    // historia dla „Poprzedni” w trybie losowym
+  var curListName = null;           // nazwa ostatnio wczytanej zapisanej playlisty
+  var rows = [], heads = [];        // elementy kolejki: wiersze utworów (równolegle do tracks) i nagłówki folderów
+  var tracks = [];        // {q, vid, title, status: pending|search|ok|err, err}
+  var idx = -1;
+  var stopped = true;
+  var token = 0;
+  var failStreak = 0;
+  var player = null;
+  var pendingVid = null;
+  var playing = false;
+  var seeking = false;
+  var engine = "yt";          // który silnik gra: "yt" albo "audio"
+  var audio = new Audio();
+  audio.preload = "auto";
+  var ytDownUntil = 0;        // do kiedy pomijamy wyszukiwanie na YT po awarii
+
+  /* ---------- komunikaty ---------- */
+  var lastStatus = null;
+  function setStatus(msg, kind) {
+    lastStatus = (typeof msg === "function") ? { f: msg, kind: kind } : null;
+    var el = $("#status");
+    el.textContent = (typeof msg === "function" ? msg() : msg) || "";
+    el.className = "status" + (kind ? " " + kind : "");
+  }
+  function stK(key, vars, kind) { setStatus(function () { return tr(key, vars); }, kind); }
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+  function decodeHtml(s) {
+    var d = new DOMParser().parseFromString(s || "", "text/html");
+    return d.documentElement.textContent || s;
+  }
+
+  /* ---------- parsowanie wklejonej listy ---------- */
+  function parseList(text) {
+    var out = [];
+    String(text || "").split(/\r?\n/).forEach(function (raw) {
+      var lk = parseYtLink(raw);
+      if (lk) {
+        if (lk.vid) out.push({ q: lk.rest || ("YouTube " + lk.vid), vid: lk.vid, title: lk.rest || null, src: "yt", status: "ok", ph: !lk.rest });
+        else out.push({ q: "YouTube playlist", vid: null, title: null, status: "pending", plist: lk.list });
+        return;
+      }
+      var line = raw;
+      if (line.indexOf("\t") !== -1) {
+        line = line.split("\t").map(function (c) { return c.trim(); })
+          .filter(function (c) { return c && !/^#?\d{1,4}\.?$/.test(c); }).join(" - ");
+      }
+      line = line.trim()
+        .replace(/^(?:#?\d{1,4}\s*[.)\]:\-–]\s*|[-*•–·]\s+)/, "")
+        .replace(/^["„”“‘'«]+|["”“’'»]+$/g, "")
+        .replace(/\s+/g, " ").trim();
+      if (line.length >= 2) out.push({ q: line, vid: null, title: null, status: "pending" });
+    });
+    return out;
+  }
+
+  /* ---------- linki YouTube (utwór lub playlista) ---------- */
+  // Zwraca {vid, list, rest} albo null, jeśli w linii nie ma linku do filmu lub playlisty YouTube.
+  // Link do filmu (także z parametrem list=) dodaje sam film. Cała playlista tylko z linku /playlist?list=…
+  function parseYtLink(s) {
+    var m = String(s || "").match(/(?:https?:\/\/)?(?:[\w-]+\.)?(?:youtube\.com|youtube-nocookie\.com|youtu\.be)\/[^\s]*/i);
+    if (!m) return null;
+    var u;
+    try { u = new URL(/^https?:/i.test(m[0]) ? m[0] : "https://" + m[0]); } catch (e) { return null; }
+    var host = u.hostname.replace(/^www\./, "");
+    var vid = null, list = u.searchParams.get("list");
+    if (host === "youtu.be") vid = u.pathname.slice(1).split("/")[0];
+    else {
+      var pm = u.pathname.match(/^\/(?:shorts|embed|live|v)\/([\w-]{11})/);
+      if (pm) vid = pm[1];
+      else if (u.pathname === "/watch") vid = u.searchParams.get("v");
+    }
+    if (vid && !/^[\w-]{11}$/.test(vid)) vid = null;
+    if (list && !/^[\w-]{10,}$/.test(list)) list = null;
+    if (!vid && !list) return null;
+    var rest = String(s).replace(m[0], " ")
+      .replace(/^\s*(?:#?\d{1,4}\s*[.)\]:\-–]\s*|[-*•–·]\s+)/, "")
+      .replace(/^[\s"„”“‘'«\-–:]+|[\s"”“’'»\-–:]+$/g, "").replace(/\s+/g, " ").trim();
+    return { vid: vid, list: vid ? null : list, rest: rest.length >= 2 ? rest : "" };
+  }
+
+  function playlistViaApi(id, key) {
+    var items = [], pages = 0;
+    function page(tokenStr) {
+      var url = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=" + encodeURIComponent(id) +
+        (tokenStr ? "&pageToken=" + encodeURIComponent(tokenStr) : "") + "&key=" + encodeURIComponent(key);
+      return timedFetch(url, 10000).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.error) throw new Error(j.error.code === 404 ? tr("e_pl_notfound") : (j.error.message || tr("e_api")));
+        (j.items || []).forEach(function (x) {
+          var s = x.snippet || {}, v = s.resourceId && s.resourceId.videoId;
+          if (v && s.title !== "Private video" && s.title !== "Deleted video") items.push({ id: v, title: s.title || null });
+        });
+        pages++;
+        if (j.nextPageToken && pages < 4) return page(j.nextPageToken);
+        return items;
+      });
+    }
+    return page("");
+  }
+
+  // bez klucza API: ukryty odtwarzacz YouTube sam pobiera listę identyfikatorów filmów z playlisty
+  function playlistViaPlayer(id) {
+    return new Promise(function (resolve, reject) {
+      var waited = 0;
+      function go() {
+        if (!(window.YT && YT.Player)) {
+          if (++waited > 40) return reject(new Error(tr("e_ytnotloaded")));
+          return setTimeout(go, 250);
+        }
+        var box = document.createElement("div");
+        box.style.cssText = "position:fixed;left:-9999px;top:0;width:220px;height:220px;overflow:hidden";
+        var host = document.createElement("div");
+        box.appendChild(host); document.body.appendChild(box);
+        var p = null, done = false, timer;
+        function finish(ids, err) {
+          if (done) return; done = true; clearTimeout(timer);
+          try { if (p && p.destroy) p.destroy(); } catch (e) {}
+          box.remove();
+          if (err) reject(err); else resolve(ids.slice(0, 200).map(function (v) { return { id: v, title: null }; }));
+        }
+        timer = setTimeout(function () { finish(null, new Error(tr("e_pl_none"))); }, 12000);
+        function poll() {
+          if (done) return;
+          var ids = null;
+          try { ids = p.getPlaylist(); } catch (e) {}
+          if (ids && ids.length) finish(ids); else setTimeout(poll, 300);
+        }
+        var vars = { playsinline: 1 };
+        if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
+        p = new YT.Player(host, {
+          width: 220, height: 220, playerVars: vars,
+          events: {
+            onReady: function () { try { p.cuePlaylist({ listType: "playlist", list: id }); } catch (e) {} poll(); },
+            onError: function () { finish(null, new Error(tr("e_pl_rejected"))); }
+          }
+        });
+      }
+      go();
+    });
+  }
+
+  function fetchPlaylist(id) {
+    var key = store.get(KEYS.api, "");
+    return key ? playlistViaApi(id, key) : playlistViaPlayer(id);
+  }
+
+  // zamienia wpisy-playlisty na listę utworów; zwraca {list, notes}
+  async function expandPlaylists(list) {
+    var out = [], notes = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (!it.plist) { out.push(it); continue; }
+      try {
+        var got = await fetchPlaylist(it.plist);
+        if (!got.length) notes.push(tr("e_pl_empty"));
+        got.forEach(function (g) {
+          out.push({ q: g.title || ("YouTube " + g.id), vid: g.id, title: g.title || null, src: "yt", status: "ok", ph: !g.title });
+        });
+      } catch (e) {
+        notes.push(e.message || tr("e_pl_fail"));
+      }
+    }
+    return { list: out, notes: notes };
+  }
+
+  // uzupełnia tytuły utworów dodanych z linków (po cichu, w tle); niepowodzenie nie szkodzi, tytuł pojawi się przy odtwarzaniu
+  function applyTitle(t, title) {
+    if (!title || t.title) return;
+    t.title = title;
+    if (t.ph) { t.q = title; t.ph = false; }
+    paintTrack(t);
+  }
+  async function fillTitles(list) {
+    var need = list.filter(function (t) { return t.vid && !t.title; });
+    if (!need.length) return;
+    var key = store.get(KEYS.api, "");
+    try {
+      if (key) {
+        for (var i = 0; i < need.length; i += 50) {
+          var chunk = need.slice(i, i + 50);
+          var r = await timedFetch("https://www.googleapis.com/youtube/v3/videos?part=snippet&id=" +
+            chunk.map(function (t) { return t.vid; }).join(",") + "&key=" + encodeURIComponent(key), 10000);
+          var j = await r.json();
+          if (j.error) break;
+          var map = {};
+          (j.items || []).forEach(function (x) { map[x.id] = x.snippet && x.snippet.title; });
+          chunk.forEach(function (t) { applyTitle(t, map[t.vid]); });
+        }
+      } else {
+        var queue = need.slice(0, 60);
+        var worker = async function () {
+          while (queue.length) {
+            var t = queue.shift();
+            try {
+              var rr = await timedFetch("https://www.youtube.com/oembed?format=json&url=" +
+                encodeURIComponent("https://www.youtube.com/watch?v=" + t.vid), 7000);
+              if (!rr.ok) continue;
+              var jj = await rr.json();
+              applyTitle(t, jj.title);
+            } catch (e) { /* ignorujemy */ }
+          }
+        };
+        await Promise.all([worker(), worker(), worker(), worker()]);
+      }
+    } catch (e) { /* ignorujemy */ }
+    persistLast();
+  }
+
+  /* ---------- pliki lokalne (dodawanie, zapis, odnajdywanie po nazwach) ---------- */
+  var AUDIO_EXT = /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|weba)$/i;
+  function isAudioFile(f) { return AUDIO_EXT.test(f.name) || (!!f.type && f.type.indexOf("audio/") === 0); }
+  function natCmp(a, b) { return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }); }
+  var IMG_RE = /^(cover|front|folder)\.(jpe?g|png)$/i;
+  var folderArt = {};             // katalog (małe litery) -> {rank, file}
+  function dirOf(path) { var i = String(path || "").lastIndexOf("/"); return i < 0 ? "" : path.slice(0, i); }
+  function imgRank(name) {
+    var m = IMG_RE.exec(name); if (!m) return -1;
+    return ["cover", "front", "folder"].indexOf(m[1].toLowerCase()) * 2 + (/png/i.test(m[2]) ? 1 : 0);
+  }
+  function registerImages(entries) {
+    entries.forEach(function (e) {
+      if (!e || !e.file) return;
+      var r = imgRank(e.file.name); if (r < 0) return;
+      var d = dirOf(e.path).toLowerCase(), cur = folderArt[d];
+      if (!cur || r < cur.rank) folderArt[d] = { rank: r, file: e.file };
+    });
+  }
+  function folderCover(t) {
+    var d = String(t.dir || "").toLowerCase();
+    for (;;) {
+      if (folderArt[d]) return folderArt[d].file;
+      if (!d) return null;
+      var i = d.lastIndexOf("/"); d = i < 0 ? "" : d.slice(0, i);
+    }
+  }
+  var sessionFiles = [];          // [{file, path}] pliki dodane lub znalezione w tej sesji
+
+  function mkLocal(e) {
+    var f = e.file;
+    var base = f.name.replace(/\.[^.]+$/, "").replace(/_/g, " ").trim() || f.name;
+    return { q: base, vid: null, title: null, src: "local", status: "ok", file: f, dir: dirOf(e.path),
+             local: { path: e.path, name: f.name, size: f.size } };
+  }
+  function disposeTrack(t) {
+    if (t && t.artObj && t.art) { try { URL.revokeObjectURL(t.art); } catch (e) {} t.art = null; t.artObj = false; }
+  }
+  function disposeTracks(list) { (list || []).forEach(disposeTrack); }
+
+  // folder, pod który trafia utwór: najgłębszy katalog (album); podfoldery typu CD1, Disc 2 liczą się do albumu nad nimi
+  function groupDir(path) {
+    var parts = path.split("/"); parts.pop();
+    while (parts.length > 1 && /^(cd|disc|disk|dysk)[\s._-]*\d+$/i.test(parts[parts.length - 1])) parts.pop();
+    return parts.length ? parts.join("/") : "";
+  }
+  function addLocal(entries) {
+    registerImages(entries || []);
+    entries = (entries || []).filter(function (e) { return e && e.file && isAudioFile(e.file); });
+    if (!entries.length) { stK("local_none", null, "warn"); return; }
+    entries.sort(function (a, b) { return natCmp(a.path, b.path); });
+    entries.forEach(function (e) { sessionFiles.push(e); });
+    var add = entries.map(mkLocal);
+    var gmap = Object.create(null);
+    add.forEach(function (t, k) {
+      var gd = groupDir(String(entries[k].path || ""));
+      if (gd) t.g = gmap[gd] || (gmap[gd] = newGroup(gd.slice(gd.lastIndexOf("/") + 1)));
+    });
+    tracks = tracks.concat(add);
+    var total = tracks.length, cnt = add.length;
+    renderQueue(); persistLast(); paintState();
+    setStatus(function () { return tr("local_added", { c: nTracks(cnt), n: total }); });
+    readTagsBg(add);
+  }
+
+  // --- przeszukiwanie folderów ---
+  async function walkHandle(dir, prefix, out) {
+    out = out || [];
+    for await (var pair of dir.entries()) {
+      var name = pair[0], h = pair[1];
+      if (h.kind === "file") {
+        if (AUDIO_EXT.test(name) || IMG_RE.test(name)) { try { out.push({ file: await h.getFile(), path: prefix + "/" + name }); } catch (e) {} }
+      } else if (h.kind === "directory") {
+        await walkHandle(h, prefix + "/" + name, out);
+      }
+      if (out.length > 20000) break;
+    }
+    return out;
+  }
+  function readAllEntries(reader) {
+    return new Promise(function (resolve) {
+      var all = [];
+      (function more() {
+        reader.readEntries(function (es) {
+          if (!es.length) return resolve(all);
+          all = all.concat(Array.prototype.slice.call(es));
+          more();
+        }, function () { resolve(all); });
+      })();
+    });
+  }
+  function entryFiles(entry) {
+    if (entry.isFile) {
+      return new Promise(function (resolve) {
+        entry.file(function (f) {
+          resolve((isAudioFile(f) || IMG_RE.test(f.name)) ? [{ file: f, path: String(entry.fullPath || ("/" + f.name)).replace(/^\//, "") }] : []);
+        }, function () { resolve([]); });
+      });
+    }
+    if (entry.isDirectory) {
+      return readAllEntries(entry.createReader()).then(function (list) {
+        return Promise.all(list.map(entryFiles));
+      }).then(function (arr) { return [].concat.apply([], arr); });
+    }
+    return Promise.resolve([]);
+  }
+
+  // --- zapamiętane foldery (tylko Chrome i Edge) ---
+  function idbOpen() {
+    return new Promise(function (res, rej) {
+      var r = indexedDB.open("wis", 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("dirs", { keyPath: "id" }); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  async function idbAllHandles() {
+    try {
+      var db = await idbOpen();
+      return await new Promise(function (res, rej) {
+        var q = db.transaction("dirs").objectStore("dirs").getAll();
+        q.onsuccess = function () { res(q.result || []); };
+        q.onerror = function () { rej(q.error); };
+      });
+    } catch (e) { return []; }
+  }
+  async function rememberHandle(h) {
+    try {
+      var all = await idbAllHandles();
+      for (var i = 0; i < all.length; i++) { try { if (await all[i].handle.isSameEntry(h)) return; } catch (e) {} }
+      var db = await idbOpen();
+      var tx = db.transaction("dirs", "readwrite");
+      var st = tx.objectStore("dirs");
+      st.put({ id: Date.now() + "-" + Math.random().toString(36).slice(2), name: h.name, handle: h });
+      all.sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+      while (all.length >= 8) st.delete(all.shift().id);
+    } catch (e) {}
+  }
+
+  function pickDirectoryInput() {
+    return new Promise(function (resolve) {
+      var inp = $("#dirAdd");
+      inp.value = "";
+      inp.onchange = function () {
+        var files = Array.prototype.slice.call(inp.files || []);
+        inp.value = "";
+        resolve(files.map(function (f) { return { file: f, path: f.webkitRelativePath || f.name }; }));
+      };
+      inp.oncancel = function () { resolve(null); };
+      inp.click();
+    });
+  }
+  // zwraca listę {file, path} albo null, gdy użytkownik anulował
+  async function pickDirectory() {
+    if (window.showDirectoryPicker) {
+      try {
+        var h = await window.showDirectoryPicker({ id: "wis-music", mode: "read" });
+        stK("local_scanning");
+        var entries = await walkHandle(h, h.name);
+        rememberHandle(h);
+        return entries;
+      } catch (e) {
+        if (e && e.name === "AbortError") return null;
+        // inny błąd (np. folder systemowy): próbujemy zwykłego okna wyboru
+      }
+    }
+    return pickDirectoryInput();
+  }
+
+  // --- brakujące pliki z zapisanych playlist ---
+  function missingCount() { return tracks.filter(function (t) { return t.local && !t.file; }).length; }
+  async function updateMissingBar() {
+    try {
+      var n = missingCount();
+      var bar = $("#missingBar");
+      bar.hidden = (n === 0);
+      if (!n) return;
+      $("#missingMsg").textContent = tr("missing_msg", { n: n });
+      var hs = window.showDirectoryPicker ? await idbAllHandles() : [];
+      $("#bRestoreSaved").hidden = !hs.length;
+    } catch (e) {}
+  }
+  function suffixScore(a, b) {
+    var x = a.toLowerCase().split("/"), y = b.toLowerCase().split("/"), n = 0;
+    while (n < x.length && n < y.length && x[x.length - 1 - n] === y[y.length - 1 - n]) n++;
+    return n;
+  }
+  // dopasowuje brakujące utwory do znalezionych plików (po nazwie, a przy powtórzeniach po ścieżce i rozmiarze)
+  function matchMissing(entries) {
+    registerImages(entries);
+    var byName = {};
+    entries.forEach(function (e) {
+      if (!e.file || !isAudioFile(e.file)) return;
+      var k = e.file.name.toLowerCase();
+      (byName[k] = byName[k] || []).push(e);
+    });
+    var n = 0;
+    tracks.forEach(function (t) {
+      if (!t.local || t.file) return;
+      var c = byName[t.local.name.toLowerCase()];
+      if (!c) return;
+      var best = null, bs = -1;
+      c.forEach(function (e) {
+        var sc = suffixScore(t.local.path, e.path) * 2 + (e.file.size === t.local.size ? 1 : 0);
+        if (sc > bs) { bs = sc; best = e; }
+      });
+      if (best) { t.file = best.file; t.dir = dirOf(best.path); t.status = "ok"; n++; }
+    });
+    return n;
+  }
+  async function restoreFromHandles(interactive) {
+    if (!window.showDirectoryPicker || !missingCount()) return;
+    var hs = await idbAllHandles();
+    for (var i = 0; i < hs.length && missingCount(); i++) {
+      var h = hs[i].handle;
+      try {
+        var perm = await h.queryPermission({ mode: "read" });
+        if (perm !== "granted" && interactive) perm = await h.requestPermission({ mode: "read" });
+        if (perm !== "granted") continue;
+        matchMissing(await walkHandle(h, h.name));
+      } catch (e) {}
+    }
+  }
+  async function autoRestoreLocal() {
+    var before = missingCount();
+    if (!before) return;
+    matchMissing(sessionFiles);
+    await restoreFromHandles(false);
+    var found = before - missingCount();
+    renderQueue();
+    if (found > 0) setStatus(function () { return tr("local_restored", { a: found, b: before }); });
+  }
+  function reportRestore(before) {
+    var found = before - missingCount();
+    renderQueue();
+    if (found > 0) setStatus(function () { return tr("local_restored", { a: found, b: before }); });
+    else stK("local_restore_none", null, "warn");
+  }
+  $("#bRestoreSaved").addEventListener("click", async function () {
+    var before = missingCount();
+    stK("local_scanning");
+    await restoreFromHandles(true);
+    reportRestore(before);
+  });
+  $("#bRestorePick").addEventListener("click", async function () {
+    var entries = await pickDirectory();
+    if (!entries) return;
+    var before = missingCount();
+    matchMissing(entries);
+    reportRestore(before);
+  });
+
+  // --- przyciski i przeciąganie ---
+  $("#bAddFiles").addEventListener("click", function () { $("#fileAdd").click(); });
+  $("#fileAdd").addEventListener("change", function () {
+    var files = Array.prototype.slice.call(this.files || []);
+    this.value = "";
+    addLocal(files.map(function (f) { return { file: f, path: f.name }; }));
+  });
+  $("#bAddDir").addEventListener("click", async function () {
+    var entries = await pickDirectory();
+    if (entries) addLocal(entries);
+  });
+
+  var dragDepth = 0;
+  function hasFiles(e) {
+    var t = e.dataTransfer && e.dataTransfer.types;
+    return !!t && Array.prototype.indexOf.call(t, "Files") >= 0;
+  }
+  document.addEventListener("dragenter", function (e) { if (!hasFiles(e)) return; dragDepth++; $("#dropHint").hidden = false; });
+  document.addEventListener("dragover", function (e) { if (hasFiles(e)) e.preventDefault(); });
+  document.addEventListener("dragleave", function (e) {
+    if (!hasFiles(e)) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) $("#dropHint").hidden = true;
+  });
+  document.addEventListener("drop", function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth = 0; $("#dropHint").hidden = true;
+    var items = e.dataTransfer.items ? Array.prototype.slice.call(e.dataTransfer.items) : [];
+    var ents = items.map(function (it) { return it.webkitGetAsEntry ? it.webkitGetAsEntry() : null; }).filter(Boolean);
+    if (ents.length) {
+      stK("local_scanning");
+      Promise.all(ents.map(entryFiles)).then(function (arr) { addLocal([].concat.apply([], arr)); });
+    } else {
+      addLocal(Array.prototype.slice.call(e.dataTransfer.files || []).map(function (f) { return { file: f, path: f.name }; }));
+    }
+  });
+
+  // --- tagi ID3 (MP3): wykonawca, tytuł, okładka ---
+  function syncsafe(b, o) { return ((b[o] & 0x7f) << 21) | ((b[o + 1] & 0x7f) << 14) | ((b[o + 2] & 0x7f) << 7) | (b[o + 3] & 0x7f); }
+  function decodeText(bytes, enc) {
+    try {
+      var txt;
+      if (enc === 1 || enc === 2) {
+        var le = true, st = 0;
+        if (bytes.length >= 2) {
+          if (bytes[0] === 0xFF && bytes[1] === 0xFE) { le = true; st = 2; }
+          else if (bytes[0] === 0xFE && bytes[1] === 0xFF) { le = false; st = 2; }
+          else if (enc === 2) le = false;
+        }
+        txt = new TextDecoder(le ? "utf-16le" : "utf-16be").decode(bytes.subarray(st));
+      } else {
+        txt = new TextDecoder(enc === 3 ? "utf-8" : "windows-1252").decode(bytes);
+      }
+      return txt.replace(/\0+$/g, "").replace(/\0/g, " / ").trim();
+    } catch (e) { return ""; }
+  }
+  function parsePic(d, v2) {
+    var enc = d[0], p = 1, mime = "image/jpeg";
+    if (v2) {
+      mime = String.fromCharCode(d[1], d[2], d[3]).toLowerCase() === "png" ? "image/png" : "image/jpeg";
+      p = 4;
+    } else {
+      var e = p;
+      while (e < d.length && d[e] !== 0) e++;
+      var m = String.fromCharCode.apply(null, d.subarray(p, e)).toLowerCase();
+      mime = m.indexOf("/") > 0 ? m : (m === "png" ? "image/png" : "image/jpeg");
+      if (mime === "image/jpg") mime = "image/jpeg";
+      p = e + 1;
+    }
+    p += 1;                                                     // typ obrazka
+    if (enc === 1 || enc === 2) { while (p + 1 < d.length && !(d[p] === 0 && d[p + 1] === 0)) p += 2; p += 2; }
+    else { while (p < d.length && d[p] !== 0) p++; p += 1; }    // opis zakończony zerem
+    if (p >= d.length) return null;
+    return new Blob([d.subarray(p)], { type: mime });
+  }
+  // full = false: czyta tylko początek tagu (wystarczy na tekst), full = true: cały tag razem z okładką
+  async function readId3(file, full) {
+    var head = new Uint8Array(await file.slice(0, 10).arrayBuffer());
+    if (head.length < 10 || head[0] !== 0x49 || head[1] !== 0x44 || head[2] !== 0x33) return null;
+    var ver = head[3], flags = head[5];
+    var size = syncsafe(head, 6);
+    var len = Math.min(size, full ? 12 * 1024 * 1024 : 200 * 1024);
+    var b = new Uint8Array(await file.slice(10, 10 + len).arrayBuffer());
+    var pos = 0;
+    if (flags & 0x40) pos = ver === 4 ? syncsafe(b, 0) : ((((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]) >>> 0) + 4);
+    var v2 = ver === 2, idL = v2 ? 3 : 4, hL = v2 ? 6 : 10;
+    var out = { title: "", artist: "", album: "", art: null };
+    while (pos + hL <= b.length) {
+      if (b[pos] === 0) break;
+      var id = "";
+      for (var k = 0; k < idL; k++) id += String.fromCharCode(b[pos + k]);
+      var fs = v2 ? ((b[pos + 3] << 16) | (b[pos + 4] << 8) | b[pos + 5])
+        : (ver === 4 ? syncsafe(b, pos + 4) : (((b[pos + 4] << 24) | (b[pos + 5] << 16) | (b[pos + 6] << 8) | b[pos + 7]) >>> 0));
+      var st = pos + hL, en = st + fs;
+      if (fs <= 0 || en > b.length) break;
+      var d = b.subarray(st, en);
+      if (id === "TIT2" || id === "TT2") out.title = decodeText(d.subarray(1), d[0]);
+      else if (id === "TPE1" || id === "TP1") out.artist = decodeText(d.subarray(1), d[0]);
+      else if (id === "TALB" || id === "TAL") out.album = decodeText(d.subarray(1), d[0]);
+      else if ((id === "APIC" || id === "PIC") && !out.art) out.art = parsePic(d, v2);
+      pos = en;
+    }
+    return out;
+  }
+
+  // --- FLAC ---
+  function le32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
+  function be32(b, o) { return ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0; }
+  function u8(s) { try { return new TextDecoder("utf-8").decode(s); } catch (e) { return ""; } }
+  function vorbisComments(b, o, out, full) {
+    // b: bajty, o: początek bloku komentarzy (długość producenta, producent, liczba, komentarze)
+    if (o + 4 > b.length) return;
+    o += 4 + le32(b, o);
+    if (o + 4 > b.length) return;
+    var n = le32(b, o); o += 4;
+    for (var i = 0; i < n && o + 4 <= b.length; i++) {
+      var l = le32(b, o); o += 4;
+      if (o + l > b.length) break;
+      var raw = b.subarray(o, o + l); o += l;
+      var eq = -1;
+      for (var k = 0; k < raw.length && k < 40; k++) if (raw[k] === 0x3d) { eq = k; break; }
+      if (eq < 0) continue;
+      var key = u8(raw.subarray(0, eq)).toUpperCase();
+      if (key === "TITLE" && !out.title) out.title = u8(raw.subarray(eq + 1)).trim();
+      else if ((key === "ARTIST" || key === "ALBUMARTIST") && !out.artist) out.artist = u8(raw.subarray(eq + 1)).trim();
+      else if (key === "ALBUM" && !out.album) out.album = u8(raw.subarray(eq + 1)).trim();
+      else if (key === "METADATA_BLOCK_PICTURE" && full && !out.art) {
+        try {
+          var bin = atob(u8(raw.subarray(eq + 1)).replace(/\s+/g, ""));
+          var pb = new Uint8Array(bin.length);
+          for (var j = 0; j < bin.length; j++) pb[j] = bin.charCodeAt(j);
+          out.art = flacPicture(pb, 0);
+        } catch (e) {}
+      }
+    }
+  }
+  function flacPicture(b, o) {
+    // typ(4) mime(4+n) opis(4+n) szer wys głęb kolorów (4*4) dane(4+n), wszystko big-endian
+    var ml = be32(b, o + 4), mime = u8(b.subarray(o + 8, o + 8 + ml)) || "image/jpeg";
+    var p = o + 8 + ml, dl = be32(b, p); p += 4 + dl + 16;
+    var len = be32(b, p); p += 4;
+    if (p + len > b.length || len <= 0) return null;
+    return new Blob([b.subarray(p, p + len)], { type: mime });
+  }
+  async function readFlac(file, full) {
+    var out = { title: "", artist: "", album: "", art: null }, off = 4, guard = 0;
+    while (off + 4 <= file.size && guard++ < 200) {
+      var h = new Uint8Array(await file.slice(off, off + 4).arrayBuffer());
+      var last = h[0] & 0x80, type = h[0] & 0x7f, len = (h[1] << 16) | (h[2] << 8) | h[3];
+      if (type === 4 && len < 4 * 1024 * 1024) {
+        vorbisComments(new Uint8Array(await file.slice(off + 4, off + 4 + len).arrayBuffer()), 0, out, false);
+      } else if (type === 6 && full && !out.art && len < 12 * 1024 * 1024) {
+        out.art = flacPicture(new Uint8Array(await file.slice(off + 4, off + 4 + len).arrayBuffer()), 0);
+      }
+      off += 4 + len;
+      if (last) break;
+    }
+    return out;
+  }
+  // --- OGG (Vorbis, Opus, FLAC w OGG pomijamy) ---
+  async function readOgg(file, full) {
+    var b = new Uint8Array(await file.slice(0, full ? 12 * 1024 * 1024 : 256 * 1024).arrayBuffer());
+    var out = { title: "", artist: "", album: "", art: null };
+    var pos = 0, pages = [], guard = 0;
+    while (pos + 27 <= b.length && guard++ < 4000) {
+      if (b[pos] !== 0x4f || b[pos + 1] !== 0x67 || b[pos + 2] !== 0x67 || b[pos + 3] !== 0x53) break;
+      var ns = b[pos + 26], body = 0;
+      for (var i = 0; i < ns; i++) body += b[pos + 27 + i];
+      var st = pos + 27 + ns;
+      pages.push(b.subarray(st, Math.min(st + body, b.length)));
+      pos = st + body;
+      if (pages.length >= 2 && !full) { if (pos > 200 * 1024) break; }
+    }
+    if (pages.length < 2) return out;
+    var tot = 0; for (var q = 1; q < pages.length; q++) tot += pages[q].length;
+    var cat = new Uint8Array(tot), w = 0;
+    for (q = 1; q < pages.length; q++) { cat.set(pages[q], w); w += pages[q].length; }
+    var head = String.fromCharCode.apply(null, cat.subarray(0, 8));
+    if (head === "OpusTags") vorbisComments(cat, 8, out, full);
+    else if (cat[0] === 3 && head.slice(1, 7) === "vorbis") vorbisComments(cat, 7, out, full);
+    return out;
+  }
+  // --- MP4 / M4A ---
+  async function mp4Children(file, start, end) {
+    var res = [], off = start, guard = 0;
+    while (off + 8 <= end && guard++ < 5000) {
+      var h = new Uint8Array(await file.slice(off, Math.min(off + 16, end)).arrayBuffer());
+      var size = be32(h, 0), type = String.fromCharCode(h[4], h[5], h[6], h[7]), hl = 8;
+      if (size === 1 && h.length >= 16) { size = be32(h, 8) * 4294967296 + be32(h, 12); hl = 16; }
+      else if (size === 0) size = end - off;
+      if (size < hl) break;
+      res.push({ type: type, start: off + hl, end: Math.min(off + size, end) });
+      off += size;
+    }
+    return res;
+  }
+  async function readMp4(file, full) {
+    var out = { title: "", artist: "", album: "", art: null };
+    var top = await mp4Children(file, 0, file.size);
+    var moov = top.filter(function (a) { return a.type === "moov"; })[0];
+    if (!moov) return out;
+    var udta = (await mp4Children(file, moov.start, moov.end)).filter(function (a) { return a.type === "udta"; })[0];
+    if (!udta) return out;
+    var meta = (await mp4Children(file, udta.start, udta.end)).filter(function (a) { return a.type === "meta"; })[0];
+    if (!meta) return out;
+    var ilst = (await mp4Children(file, meta.start + 4, meta.end)).filter(function (a) { return a.type === "ilst"; })[0];
+    if (!ilst) return out;
+    var items = await mp4Children(file, ilst.start, ilst.end);
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i], t = it.type;
+      var isTxt = t === "©nam" || t === "©ART" || t === "aART" || t === "©alb";
+      var isArt = t === "covr";
+      if (!isTxt && !(isArt && full)) continue;
+      if (it.end - it.start > 12 * 1024 * 1024) continue;
+      var d = new Uint8Array(await file.slice(it.start, it.end).arrayBuffer());
+      if (d.length < 16 || String.fromCharCode(d[4], d[5], d[6], d[7]) !== "data") continue;
+      var dsz = be32(d, 0), flag = be32(d, 8) & 0xffffff, payload = d.subarray(16, Math.min(dsz, d.length));
+      if (isTxt) {
+        var v = u8(payload).trim();
+        if (t === "©nam") out.title = v;
+        else if (t === "©ART") out.artist = v;
+        else if (t === "aART") { if (!out.artist) out.artist = v; }
+        else out.album = v;
+      } else if (!out.art && payload.length) {
+        out.art = new Blob([payload], { type: flag === 14 ? "image/png" : "image/jpeg" });
+      }
+    }
+    return out;
+  }
+  // wybiera czytnik po sygnaturze pliku, a nie po rozszerzeniu
+  async function readMeta(file, full) {
+    var h = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    var s4 = String.fromCharCode(h[0], h[1], h[2], h[3]);
+    if (s4.slice(0, 3) === "ID3") return readId3(file, full);
+    if (s4 === "fLaC") return readFlac(file, full);
+    if (s4 === "OggS") return readOgg(file, full);
+    if (String.fromCharCode(h[4], h[5], h[6], h[7]) === "ftyp") return readMp4(file, full);
+    return null;
+  }
+  async function readTagsBg(list) {
+    var q = list.filter(function (t) { return t.file; });
+    var worker = async function () {
+      while (q.length) {
+        var t = q.shift();
+        try {
+          var r = await readMeta(t.file, false);
+          if (r && r.title) {
+            t.title = (r.artist ? r.artist + " - " : "") + r.title;
+            t.q = t.title;
+            paintTrack(t);
+          }
+        } catch (e) {}
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+    persistLast();
+  }
+  // okładka wczytywana dopiero przy odtwarzaniu (z całego tagu)
+  function loadLocalArt(t) {
+    if (t.art || t.artTried || !t.file) return;
+    t.artTried = true;
+    var done = function (blob) {
+      if (!blob) return false;
+      t.art = URL.createObjectURL(blob); t.artObj = true;
+      if (tracks[idx] === t && engine === "audio") showCover(t);
+      return true;
+    };
+    readMeta(t.file, true).then(function (r) { return done(r && r.art); }, function () { return false; })
+      .then(function (ok) { if (!ok) done(folderCover(t)); }).catch(function () {});
+  }
+
+  /* ---------- wyszukiwanie ---------- */
+  var FREE = [
+    { type: "piped", base: "https://pipedapi.kavin.rocks" },
+    { type: "piped", base: "https://api.piped.private.coffee" },
+    { type: "invidious", base: "https://yewtu.be" },
+    { type: "invidious", base: "https://inv.nadeko.net" }
+  ];
+  var freeOk = 0;
+
+  function timedFetch(url, ms) {
+    var ctl = new AbortController();
+    var to = setTimeout(function () { ctl.abort(); }, ms);
+    return fetch(url, { signal: ctl.signal }).then(function (r) { clearTimeout(to); return r; },
+      function (e) { clearTimeout(to); throw e; });
+  }
+
+  function searchApi(q, key) {
+    var url = "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&safeSearch=none&maxResults=8&q=" +
+      encodeURIComponent(q) + "&key=" + encodeURIComponent(key);
+    return timedFetch(url, 10000).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.error) {
+        var e = new Error(j.error.message || tr("e_api"));
+        var reason = j.error.errors && j.error.errors[0] && j.error.errors[0].reason;
+        e.fatal = true;
+        if (reason === "quotaExceeded") e.message = tr("e_quota");
+        else if (reason === "keyInvalid" || reason === "badRequest") e.message = tr("e_badkey");
+        throw e;
+      }
+      return (j.items || []).filter(function (it) { return it.id && it.id.videoId; })
+        .map(function (it) { return { id: it.id.videoId, title: decodeHtml(it.snippet.title), channel: decodeHtml(it.snippet.channelTitle || "") }; });
+    });
+  }
+
+  function searchFreeOne(inst, q) {
+    var url = inst.type === "piped"
+      ? inst.base + "/search?q=" + encodeURIComponent(q) + "&filter=videos"
+      : inst.base + "/api/v1/search?q=" + encodeURIComponent(q) + "&type=video";
+    return timedFetch(url, 7000).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (inst.type === "piped") {
+        return (j.items || []).filter(function (x) { return x.url && x.url.indexOf("/watch?v=") === 0; })
+          .slice(0, 8).map(function (x) { return { id: x.url.split("v=")[1].split("&")[0], title: x.title, channel: x.uploaderName || "" }; });
+      }
+      return (Array.isArray(j) ? j : []).filter(function (x) { return x.videoId; })
+        .slice(0, 8).map(function (x) { return { id: x.videoId, title: x.title, channel: x.author || "" }; });
+    });
+  }
+
+  function searchFree(q) {
+    var order = FREE.slice(freeOk).concat(FREE.slice(0, freeOk));
+    var i = 0;
+    function next() {
+      if (i >= order.length) {
+        var e = new Error(tr("e_search_down"));
+        e.fatal = true; throw e;
+      }
+      var inst = order[i++];
+      return searchFreeOne(inst, q).then(function (res) {
+        freeOk = FREE.indexOf(inst);
+        return res;
+      }, next);
+    }
+    return Promise.resolve().then(next);
+  }
+
+  // zwraca listę kandydatów z YouTube (może być pusta)
+  function searchMany(q) {
+    var key = store.get(KEYS.api, "");
+    return key ? searchApi(q, key) : searchFree(q);
+  }
+  // pierwszy wynik albo null
+  function search(q) {
+    return searchMany(q).then(function (l) { return (l && l[0]) || null; });
+  }
+
+  function resolve(i) {
+    var t = tracks[i];
+    if (!t) return Promise.resolve(null);
+    if (t.local && !t.file) return Promise.resolve(null);      // brakujący plik lokalny: nie szukamy go w internecie
+    if (isReady(t)) return Promise.resolve(t);
+    if (t.status === "err") return Promise.resolve(null);
+    if (t.pending) return t.pending;
+    t.status = "search"; t.errKey = null; paintTrack(t);
+    t.pending = findSource(t).then(function (r) {
+      if (r) applySource(t, r);
+      else { t.status = "err"; t.err = null; t.errKey = "err_noresults"; }
+    }, function (e) {
+      t.status = "err"; t.err = e.message || null; t.errKey = e.message ? null : "err_search"; t.fatal = !!e.fatal;
+    }).then(function () {
+      t.pending = null; paintTrack(t); persistLast();
+      return isReady(t) ? t : null;
+    });
+    return t.pending;
+  }
+
+  /* ---------- motyw ---------- */
+  function effectiveTheme() {
+    var d = document.documentElement.getAttribute("data-theme");
+    if (d === "dark" || d === "light") return d;
+    return (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  function paintThemeBtn() {
+    $("#bTheme").textContent = effectiveTheme() === "dark" ? tr("theme_light") : tr("theme_dark");
+  }
+  $("#bTheme").addEventListener("click", function () {
+    var next = effectiveTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    store.set(KEYS.theme, next);
+    paintThemeBtn();
+  });
+  paintThemeBtn();
+
+  /* ---------- pomocnicy utworów ---------- */
+  function isReady(t) { return !!t && (!!t.vid || !!t.url || !!t.file); }
+  function paintTrack(t) { paintRow(tracks.indexOf(t)); }
+  function srcLabel(t) {
+    if (t.src === "audius") return tr("src_audius");
+    if (t.src === "itunes") return tr("src_itunes");
+    if (t.src === "local") return tr("src_local");
+    return tr("src_yt");
+  }
+  function applySource(t, r) {
+    t.src = r.src; t.vid = r.vid || null; t.url = r.url || null; t.art = r.art || null;
+    t.title = r.title; t.channel = r.channel || null; t.preview = !!r.preview; t.status = "ok"; t.err = null; t.errKey = null;
+  }
+  function newGroup(name) {
+    return { id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, collapsed: false };
+  }
+  function fromSaved0(x) {
+    if (x.local) return { q: x.q, src: "local", vid: null, title: x.title || null, local: x.local, file: null, status: "ok" };
+    return { q: x.q, src: x.vid ? "yt" : (x.src || null), vid: x.vid || null, title: x.title || null, channel: x.channel || null,
+             skipYt: !!x.skipYt, status: x.vid ? "ok" : "pending" };
+  }
+  function savedLoader() {
+    var gm = Object.create(null);
+    return function (x) {
+      var t = fromSaved0(x);
+      if (x.g && typeof x.g === "string") {
+        t.g = gm[x.g] || (gm[x.g] = { id: x.g, name: String(x.gn || ""), collapsed: !!x.gc });
+      }
+      return t;
+    };
+  }
+  function toSaved0(t) {
+    if (t.local) return { q: t.q, title: t.title || null, local: t.local };
+    if (t.vid) return { q: t.q, vid: t.vid, title: t.title, channel: t.channel || undefined };
+    var nonYt = !!t.src && t.src !== "yt";
+    return { q: t.q, title: nonYt ? t.title : null, skipYt: nonYt || !!t.skipYt };
+  }
+  function toSaved(t) {
+    var o = toSaved0(t);
+    if (t.g) { o.g = t.g.id; o.gn = t.g.name; if (t.g.collapsed || t.g.autoOpened) o.gc = 1; }
+    return o;
+  }
+
+  /* ---------- serwisy zapasowe (gdy nie ma na YouTube) ---------- */
+  function fbSettings() {
+    var f = store.get(KEYS.fb, null) || {};
+    return { audius: f.audius !== false, itunes: f.itunes !== false };
+  }
+
+  function norm(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/ł/g, "l").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  var STOPW = { official: 1, video: 1, audio: 1, lyrics: 1, feat: 1, ft: 1, featuring: 1, the: 1, and: 1, remastered: 1, hd: 1 };
+  function toks(s) { return norm(s).split(" ").filter(function (w) { return w && !STOPW[w]; }); }
+  function rel1(q, title, artist) {
+    var qt = toks(q), tt = toks(title), pool = tt.concat(toks(artist || ""));
+    if (!qt.length || !tt.length) return false;
+    var cover = qt.filter(function (w) { return pool.indexOf(w) >= 0; }).length / qt.length;
+    var tin = tt.filter(function (w) { return qt.indexOf(w) >= 0; }).length / tt.length;
+    return cover >= 0.7 && tin >= 0.6;
+  }
+  // czy wynik pasuje do wpisanej frazy (żeby nie grać przypadkowych utworów)
+  function relevant(q, title, artist) {
+    var t = String(title || "");
+    var short = t.replace(/[\(\[].*?[\)\]]/g, "").replace(/\s+-\s+.*$/, "");
+    return rel1(q, t, artist) || rel1(q, short, artist);
+  }
+
+  // Gdy pełna fraza nic nie zwraca (np. przez wulgarne słowo w tytule), próbuje jej wersji bez jednego słowa,
+  // a wynik przyjmuje tylko wtedy, gdy tytuł zawiera większość słów z oryginalnej frazy.
+  // Zwraca {list, ok}: ok = przynajmniej jedno zapytanie wariantowe przeszło (nawet z pustym wynikiem),
+  // czyli wyszukiwarka działa i odrzuca tylko pełną frazę.
+  var BAD_RE = /pussy|cock|dick|fuck|shit|bitch|cunt|whore|slut|nigg|kurw|chuj|pizd|jeb|pierdol|suk|cip[aąeę]|spierd|dup[aąeę]/i;
+  async function searchLoose(q) {
+    var out = { list: [], ok: false };
+    var words = q.split(/\s+/).filter(Boolean);
+    if (words.length < 3) return out;
+    var dash = words.indexOf("-");
+    var order = [], k;
+    for (k = 0; k < words.length; k++) if (BAD_RE.test(words[k])) order.push(k);   // najpierw słowa wyglądające na wulgarne
+    for (k = dash + 1; k < words.length; k++) if (order.indexOf(k) < 0) order.push(k);   // potem reszta tytułu (po myślniku)
+    for (k = 0; k <= dash && k < words.length; k++) if (order.indexOf(k) < 0) order.push(k);
+    var qt = toks(q), tries = 0, fails = 0;
+    for (var o = 0; o < order.length && tries < 8; o++) {
+      var drop = order[o];
+      if (!norm(words[drop])) continue;                          // pomijamy same myślniki i znaki
+      var variant = words.filter(function (_, i) { return i !== drop; }).join(" ");
+      tries++;
+      try {
+        var res = await searchMany(variant);
+        out.ok = true; fails = 0;
+        var good = (res || []).filter(function (x) {
+          var tt = toks(x.title);
+          return qt.length && qt.filter(function (w) { return tt.indexOf(w) >= 0; }).length / qt.length >= 0.6;
+        });
+        if (good.length) { out.list = good; return out; }
+      } catch (e) {
+        if (++fails >= 2) return out;                            // prawdziwa awaria, nie ma sensu dalej próbować
+      }
+    }
+    return out;
+  }
+
+  var audiusBase = null;
+  async function searchAudius(q) {
+    var bases = audiusBase ? [audiusBase] : ["https://api.audius.co", "https://discoveryprovider.audius.co"];
+    var lastErr = null;
+    for (var bi = 0; bi < bases.length; bi++) {
+      var b = bases[bi];
+      try {
+        var r = await timedFetch(b + "/v1/tracks/search?query=" + encodeURIComponent(q) + "&app_name=iPlayer", 8000);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        var j = await r.json();
+        audiusBase = b;
+        var list = j.data || [];
+        for (var k = 0; k < list.length; k++) {
+          var x = list[k];
+          var who = x.user && x.user.name;
+          if (relevant(q, x.title, who)) {
+            return {
+              src: "audius",
+              url: b + "/v1/tracks/" + x.id + "/stream?app_name=iPlayer",
+              art: (x.artwork && (x.artwork["480x480"] || x.artwork["150x150"])) || null,
+              title: (who ? who + " - " : "") + x.title,
+              preview: false
+            };
+          }
+        }
+        return null;
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error("Audius unavailable");
+  }
+
+  async function searchItunes(q) {
+    var r = await timedFetch("https://itunes.apple.com/search?media=music&entity=song&limit=8&country=PL&term=" + encodeURIComponent(q), 8000);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    var j = await r.json();
+    var list = j.results || [];
+    for (var k = 0; k < list.length; k++) {
+      var x = list[k];
+      if (x.previewUrl && relevant(q, x.trackName, x.artistName)) {
+        return {
+          src: "itunes", url: x.previewUrl,
+          art: (x.artworkUrl100 || "").replace("100x100", "300x300") || null,
+          title: x.artistName + " - " + x.trackName, preview: true
+        };
+      }
+    }
+    return null;
+  }
+
+  async function searchFallback(q) {
+    var f = fbSettings();
+    if (f.audius) { try { var a = await searchAudius(q); if (a) return a; } catch (e) {} }
+    if (f.itunes) { try { var b = await searchItunes(q); if (b) return b; } catch (e) {} }
+    return null;
+  }
+
+  async function findSource(t) {
+    var ytErr = null, triedFb = false;
+    if (t.skipYt) {
+      var f0 = await searchFallback(t.q);
+      if (f0) return f0;
+      triedFb = true;
+    }
+    if (Date.now() >= ytDownUntil) {
+      var list = null, mainErr = null;
+      try { list = await searchMany(t.q); } catch (e) { mainErr = e; }
+      if (!list || !list.length) {
+        // pełna fraza nic nie dała albo została odrzucona (np. przez wulgarne słowo): próbujemy wariantów
+        var loose = await searchLoose(t.q);
+        if (loose.list.length) { list = loose.list; mainErr = null; }
+        else if (loose.ok) mainErr = null;     // wyszukiwarka działa, po prostu nie ma wyników
+      }
+      if (list && list.length) {
+        t.alts = list;
+        t.tried = [list[0].id];
+        return { src: "yt", vid: list[0].id, title: list[0].title, channel: list[0].channel };
+      }
+      if (mainErr) {
+        ytErr = mainErr;
+        if (mainErr.fatal) ytDownUntil = Date.now() + 60000;
+      }
+    }
+    if (!triedFb) {
+      var f1 = await searchFallback(t.q);
+      if (f1) return f1;
+    }
+    if (ytErr) throw ytErr;
+    return null;
+  }
+
+  /* ---------- silniki odtwarzania: YouTube i zwykłe audio ---------- */
+  function curTime() {
+    if (engine === "audio") return audio.currentTime || 0;
+    return (player && player.getCurrentTime) ? player.getCurrentTime() : 0;
+  }
+  function duration() {
+    if (engine === "audio") return isFinite(audio.duration) ? audio.duration : 0;
+    return (player && player.getDuration) ? player.getDuration() : 0;
+  }
+  function seekTo(s) {
+    if (engine === "audio") { try { audio.currentTime = s; } catch (e) {} }
+    else if (player && player.seekTo) player.seekTo(s, true);
+  }
+  function stopEngines() {
+    if (player && player.stopVideo) { try { player.stopVideo(); } catch (e) {} }
+    audio.pause();
+    try { audio.currentTime = 0; } catch (e) {}
+  }
+
+  function showCover(t) {
+    $("#cover").hidden = false;
+    var img = $("#coverImg");
+    if (t.art) { img.src = t.art; img.hidden = false; }
+    else { img.removeAttribute("src"); img.hidden = true; }
+    $("#coverSrc").textContent = srcLabel(t) + (t.src === "local" ? "" : tr("cover_nov"));
+  }
+  function hideCover() { $("#cover").hidden = true; }
+
+  var curObjUrl = null;
+  function startTrack(t) {
+    var prevObj = curObjUrl; curObjUrl = null;
+    if (t.vid && !t.url && !t.file) {
+      engine = "yt";
+      audio.pause();
+      hideCover();
+      if (player && player.loadVideoById) player.loadVideoById(t.vid);
+      else pendingVid = t.vid;
+    } else {
+      engine = "audio";
+      pendingVid = null;
+      if (player && player.stopVideo) { try { player.stopVideo(); } catch (e) {} }
+      var src = t.url;
+      if (t.file) { curObjUrl = URL.createObjectURL(t.file); src = curObjUrl; loadLocalArt(t); }
+      showCover(t);
+      audio.src = src;
+      audio.volume = Number($("#vol").value) / 100;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        if (err && err.name === "NotAllowedError") {
+          playing = false; paintState();
+          stK("autoplay_blocked", null, "warn");
+          return;
+        }
+        handlePlayFail("err_play", false);
+      });
+    }
+    if (prevObj) { try { URL.revokeObjectURL(prevObj); } catch (e) {} }
+    paintState();
+  }
+
+  audio.addEventListener("playing", function () {
+    if (engine !== "audio") return;
+    failStreak = 0; playing = true; paintState();
+  });
+  audio.addEventListener("pause", function () {
+    if (engine !== "audio" || audio.ended) return;
+    playing = false; paintState();
+  });
+  audio.addEventListener("ended", function () {
+    if (engine !== "audio") return;
+    playing = false; playNext(true);
+  });
+  audio.addEventListener("error", function () {
+    if (engine !== "audio" || !audio.src) return;
+    handlePlayFail("err_play", false);
+  });
+
+  // zamienia wersję utworu na kolejny wynik z YouTube (po wyczerpaniu listy zaczyna od początku)
+  async function otherVersion(i) {
+    var t = tracks[i];
+    if (!t || t.local) return;
+    if (t.altBusy) { toast(tr("alt_busy")); return; }
+    t.altBusy = true;
+    try {
+      setAltBtn(t, true);
+      stK("alt_search");
+      toast(tr("alt_search"));
+      if (!t.tried) t.tried = t.vid ? [t.vid] : [];
+      var untried = function (list) {
+        return (list || []).filter(function (c) { return t.tried.indexOf(c.id) < 0; })[0] || null;
+      };
+      var pick = untried(t.alts);
+      if (!pick) {
+        var list = await searchMany(t.q);
+        t.alts = list;
+        pick = untried(list);
+        if (!pick && list.length > 1) {
+          t.tried = t.vid ? [t.vid] : [];   // przeszliśmy wszystkie wyniki, zaczynamy od nowa
+          pick = untried(list);
+        }
+      }
+      if (!pick) { stK("alt_none", null, "warn"); toast(tr("alt_none")); return; }
+      t.tried.push(pick.id);
+      applySource(t, { src: "yt", vid: pick.id, title: pick.title, channel: pick.channel });
+      t.fbTried = false; t.skipYt = false;
+      persistLast();
+      var at = tracks.indexOf(t);
+      if (at < 0) return;                    // utwór usunięto w trakcie szukania
+      paintRow(at);
+      failStreak = 0;
+      var done = function () { stK("alt_done", { t: pick.title }); toast(tr("alt_done", { t: pick.title })); };
+      if (at === idx) { token++; stopped = false; startTrack(t); done(); }
+      else playIndex(at, 1, 0).then(done);
+    } catch (e) {
+      if (window.console) console.error(e);
+      var msg = tr("alt_fail", { m: (e && e.message) ? e.message : tr("unknown_err") });
+      setStatus(msg, "err"); toast(msg);
+    } finally {
+      t.altBusy = false;
+      setAltBtn(t, false);
+    }
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("#toast");
+    el.textContent = msg; el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 3500);
+  }
+  var undoState = null;
+  function offerUndo(msg, fn) {
+    undoState = { fn: fn, at: Date.now() };
+    var el = $("#toast");
+    el.textContent = msg + " ";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = tr("undo");
+    b.addEventListener("click", doUndo);
+    el.appendChild(b); el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 4000);
+  }
+  function doUndo() {
+    if (!undoState || Date.now() - undoState.at > 120000) return;
+    var f = undoState.fn; undoState = null;
+    $("#toast").hidden = true;
+    f();
+  }
+  function restoreItems(items, listName) {
+    var cur = tracks[idx];
+    items.forEach(function (it) {
+      it.t.art = null; it.t.artObj = false; it.t.artTried = false;
+      tracks.splice(Math.min(it.i, tracks.length), 0, it.t);
+    });
+    idx = cur ? tracks.indexOf(cur) : -1;
+    if (listName !== undefined && !curListName) curListName = listName;
+    renderQueue(); persistLast(); paintState();
+  }
+  function setAltBtn(t, busy) {
+    var li = rows[tracks.indexOf(t)];
+    var b = li && li.querySelector('[data-act="alt"]');
+    if (!b) return;
+    b.disabled = busy;
+    b.textContent = busy ? "…" : "↻";
+  }
+
+  // utwór z YouTube nie zagrał: spróbuj w serwisach zapasowych, a jeśli to nic nie da, pomiń
+  function handlePlayFail(reasonKey, canFallback) {
+    var t = tracks[idx];
+    if (!t) return;
+    var my = token;
+    var f = fbSettings();
+    if (canFallback && !t.local && !t.fbTried && (f.audius || f.itunes)) {
+      t.fbTried = true;
+      stK("fb_search", null, "warn");
+      searchFallback(t.q).then(function (r) {
+        if (my !== token) return;
+        if (r) { applySource(t, r); persistLast(); paintTrack(t); setStatus(""); startTrack(t); }
+        else skipFailed(t, reasonKey);
+      }, function () { if (my === token) skipFailed(t, reasonKey); });
+      return;
+    }
+    skipFailed(t, reasonKey);
+  }
+  function skipFailed(t, reasonKey) {
+    t.status = "err"; t.err = null; t.errKey = reasonKey; paintTrack(t);
+    failStreak++;
+    if (failStreak >= 6) { stK("many_fail", null, "err"); playing = false; paintState(); return; }
+    stK("skip_unavail", null, "warn");
+    advanceAuto();
+  }
+
+  /* ---------- kolejka (render) ---------- */
+  function errText(t) { return t.errKey ? tr(t.errKey) : (t.err || tr("st_error")); }
+  function statusOf(t) {
+    if (t.local && !t.file) return { label: tr("st_missing"), cls: "err" };
+    if (t.status === "search") return { label: tr("st_searching"), cls: "" };
+    if (t.status === "err") return { label: errText(t), cls: "err" };
+    if (t.status === "ok" && t.src && t.src !== "yt" && t.src !== "local") return { label: srcLabel(t), cls: "" };
+    return null;
+  }
+
+  function iconBtn(act, label, glyph) {
+    var b = document.createElement("button");
+    b.className = "ib"; b.type = "button"; b.dataset.act = act;
+    b.setAttribute("aria-label", label); b.title = label; b.textContent = glyph;
+    return b;
+  }
+
+  var dragFrom = -1;
+
+  function clearDragMarks() {
+    var kids = $("#queue").children;
+    for (var k = 0; k < kids.length; k++) kids[k].classList.remove("over-t", "over-b");
+  }
+
+  function buildRow(i) {
+    var li = document.createElement("li");
+    li.draggable = true;
+    var n = document.createElement("span"); n.className = "n";
+    var tt = document.createElement("span"); tt.className = "tt";
+    var acts = document.createElement("span"); acts.className = "acts";
+    var up = iconBtn("up", tr("act_up"), "▲");
+    var dn = iconBtn("down", tr("act_down"), "▼");
+    var alt = iconBtn("alt", tr("act_alt"), "↻");
+    var rm = iconBtn("del", tr("act_del"), "✕");
+    acts.appendChild(alt); acts.appendChild(up); acts.appendChild(dn); acts.appendChild(rm);
+    li.appendChild(n); li.appendChild(tt); li.appendChild(acts);
+
+    li.addEventListener("click", function () { playIndex(i, 1, 0); });
+    alt.addEventListener("click", function (e) { e.stopPropagation(); otherVersion(i); });
+    up.addEventListener("click", function (e) { e.stopPropagation(); moveTrack(i, i - 1, "up"); });
+    dn.addEventListener("click", function (e) { e.stopPropagation(); moveTrack(i, i + 1, "down"); });
+    rm.addEventListener("click", function (e) { e.stopPropagation(); removeTrack(i); });
+
+    // przeglądarki potrafią zamienić kliknięcie przycisku w rozpoczęcie przeciągania wiersza
+    li.addEventListener("mousedown", function (e) { li.draggable = !(e.target.closest && e.target.closest("button")); });
+    li.addEventListener("dragstart", function (e) {
+      dragFrom = i; li.classList.add("drag");
+      e.dataTransfer.effectAllowed = "move";
+      try { e.dataTransfer.setData("text/plain", String(i)); } catch (x) {}
+    });
+    li.addEventListener("dragover", function (e) {
+      if (dragFrom < 0) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      var r = li.getBoundingClientRect();
+      var below = e.clientY > r.top + r.height / 2;
+      li.classList.toggle("over-b", below);
+      li.classList.toggle("over-t", !below);
+    });
+    li.addEventListener("dragleave", function () { li.classList.remove("over-t", "over-b"); });
+    li.addEventListener("drop", function (e) {
+      if (dragFrom < 0) return;
+      e.preventDefault();
+      var r = li.getBoundingClientRect();
+      var to = i + (e.clientY > r.top + r.height / 2 ? 1 : 0);
+      if (dragFrom < to) to--;
+      var from = dragFrom; dragFrom = -1;
+      moveTrack(from, to);
+    });
+    li.addEventListener("dragend", function () { dragFrom = -1; li.classList.remove("drag"); clearDragMarks(); });
+    return li;
+  }
+
+  var filterQ = "";
+  function norm(x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").replace(/Ł/g, "L").toLowerCase(); }
+  function matchTrack(t) {
+    if (!filterQ) return true;
+    return norm([t.title, t.q, t.local && t.local.name, t.g && t.g.name].join(" ")).indexOf(filterQ) >= 0;
+  }
+  // wynik z YouTube, którego tytuł słabo pasuje do wpisanej frazy (możliwa pomyłka)
+  function suspect(t) {
+    return t.src === "yt" && !!t.vid && !!t.title && !t.ph && t.title !== t.q && !relevant(t.q, t.title, t.channel);
+  }
+  function paintRow(i) {
+    var li = rows[i];
+    var t = tracks[i];
+    if (!li || !t) return;
+    li.children[0].textContent = (i === idx && playing) ? "▶" : String(numIn(i));
+    var tt = li.children[1];
+    tt.textContent = "";
+    tt.appendChild(document.createTextNode(t.q));
+    var bad = suspect(t);
+    if ((t.title && t.title !== t.q) || t.channel) {
+      var sm = document.createElement("small");
+      sm.textContent = (bad ? "⚠ " : "") + [(t.title && t.title !== t.q) ? t.title : "", t.channel || ""].filter(Boolean).join(" · ");
+      if (bad) { sm.className = "warn"; sm.title = tr("warn_t"); }
+      tt.appendChild(sm);
+    }
+    var s = statusOf(t);
+    if (s) {
+      var st = document.createElement("small"); st.textContent = s.label;
+      if (s.cls) st.className = s.cls;
+      tt.appendChild(st);
+    }
+    li.children[2].querySelector('[data-act="up"]').disabled = (i === 0);
+    li.children[2].querySelector('[data-act="down"]').disabled = (i === tracks.length - 1);
+    var altb = li.children[2].querySelector('[data-act="alt"]');
+    if (altb && !t.altBusy) altb.disabled = !!t.local;
+    li.className = (i === idx ? "cur" : "") + (t.g ? " ing" + (t.g.collapsed ? " hid" : "") : "") + (matchTrack(t) ? "" : " fhide");
+    paintHeads();
+  }
+  function paintHeads() {
+    heads.forEach(function (h) { h.el.classList.toggle("cur", h.g.collapsed && idx >= h.a && idx <= h.b); });
+  }
+  // numer w obrębie folderu (albo w obrębie luźnych utworów obok siebie)
+  function numIn(i) {
+    var g = tracks[i].g, k = i;
+    while (k > 0 && tracks[k - 1].g === g) k--;
+    return i - k + 1;
+  }
+  function runOf(i) {
+    var g = tracks[i] && tracks[i].g;
+    if (!g) return [i, i];
+    var a = i, b = i;
+    while (a > 0 && tracks[a - 1].g === g) a--;
+    while (b < tracks.length - 1 && tracks[b + 1].g === g) b++;
+    return [a, b];
+  }
+  function buildHead(a, b) {
+    var g = tracks[a].g, li = document.createElement("li");
+    li.className = "ghead";
+    var fold = iconBtn("fold", tr("act_fold"), g.collapsed ? "▸" : "▾");
+    var tt = document.createElement("span"); tt.className = "tt";
+    var ico = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    ico.setAttribute("viewBox", "0 0 24 24"); ico.setAttribute("class", "fico"); ico.setAttribute("aria-hidden", "true");
+    var ip = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    ip.setAttribute("d", "M3 6.5A1.5 1.5 0 0 1 4.5 5h4.7c.4 0 .8.2 1.1.5L11.8 7H19.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z");
+    ico.appendChild(ip);
+    tt.appendChild(ico);
+    tt.appendChild(document.createTextNode(g.name));
+    var sm = document.createElement("small"); sm.textContent = nTracks(b - a + 1); tt.appendChild(sm);
+    var acts = document.createElement("span"); acts.className = "acts";
+    var up = iconBtn("gup", tr("act_gup"), "▲"), dn = iconBtn("gdown", tr("act_gdown"), "▼"), rm = iconBtn("gdel", tr("act_gdel"), "✕");
+    up.disabled = (a === 0); dn.disabled = (b === tracks.length - 1);
+    acts.appendChild(up); acts.appendChild(dn); acts.appendChild(rm);
+    li.appendChild(fold); li.appendChild(tt); li.appendChild(acts);
+    var toggle = function () { g.collapsed = !g.collapsed; g.autoOpened = false; renderQueue(); persistLast(); };
+    li.addEventListener("click", toggle);
+    fold.addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
+    up.addEventListener("click", function (e) { e.stopPropagation(); moveGroup(a, b, -1); });
+    dn.addEventListener("click", function (e) { e.stopPropagation(); moveGroup(a, b, 1); });
+    rm.addEventListener("click", function (e) { e.stopPropagation(); removeGroup(a, b); });
+    li.addEventListener("dragover", function (e) { if (dragFrom < 0) return; e.preventDefault(); li.classList.add("over-t"); });
+    li.addEventListener("dragleave", function () { li.classList.remove("over-t"); });
+    li.addEventListener("drop", function (e) {
+      if (dragFrom < 0) return;
+      e.preventDefault();
+      var to = a; if (dragFrom < to) to--;
+      var from = dragFrom; dragFrom = -1;
+      moveTrack(from, to);
+    });
+    if (filterQ) { var any = false; for (var m = a; m <= b; m++) if (matchTrack(tracks[m])) { any = true; break; } if (!any) li.classList.add("fhide"); }
+    heads.push({ el: li, a: a, b: b, g: g });
+    return li;
+  }
+
+  function renderQueue() {
+    var q = $("#queue");
+    var keep = q.scrollTop;
+    q.textContent = "";
+    rows = []; heads = [];
+    q.classList.toggle("filtering", !!filterQ);
+    $("#qNone").hidden = !(filterQ && tracks.length && !tracks.some(matchTrack));
+    if (!tracks.length) {
+      var li = document.createElement("li");
+      li.className = "empty"; li.style.cursor = "default"; li.style.display = "block";
+      li.textContent = tr("q_empty");
+      q.appendChild(li);
+    } else {
+      for (var i = 0; i < tracks.length; i++) {
+        var g = tracks[i].g;
+        if (g && (i === 0 || tracks[i - 1].g !== g)) { var r = runOf(i); q.appendChild(buildHead(r[0], r[1])); }
+        rows[i] = buildRow(i); q.appendChild(rows[i]); paintRow(i);
+      }
+    }
+    q.scrollTop = keep;
+    $("#qTitle").textContent = tracks.length ? tr("q_count", { n: tracks.length }) : tr("q_title");
+    updateMissingBar();
+  }
+
+  function moveTrack(from, to, focusAct) {
+    if (from === to || from < 0 || to < 0 || from >= tracks.length || to >= tracks.length) return;
+    var cur = tracks[idx];
+    var t = tracks.splice(from, 1)[0];
+    tracks.splice(to, 0, t);
+    // przynależność do folderu: między dwoma utworami tego samego folderu wchodzi do niego, poza folderem go opuszcza
+    var pv = tracks[to - 1], nx = tracks[to + 1];
+    if (pv && nx && pv.g && pv.g === nx.g) t.g = pv.g;
+    else if (t.g && !((pv && pv.g === t.g) || (nx && nx.g === t.g))) t.g = null;
+    idx = cur ? tracks.indexOf(cur) : -1;
+    renderQueue(); persistLast(); updateMeta();
+    if (focusAct) {
+      var b = rows[to] && rows[to].querySelector('[data-act="' + focusAct + '"]');
+      if (b && !b.disabled) b.focus();
+    }
+  }
+
+  function moveGroup(a, b, dir) {
+    var len = b - a + 1, cur = tracks[idx], blk;
+    if (dir < 0) {
+      if (a === 0) return;
+      var ps = runOf(a - 1)[0];
+      blk = tracks.splice(a, len);
+      Array.prototype.splice.apply(tracks, [ps, 0].concat(blk));
+    } else {
+      if (b >= tracks.length - 1) return;
+      var ne = runOf(b + 1)[1];
+      blk = tracks.splice(a, len);
+      Array.prototype.splice.apply(tracks, [ne - len + 1, 0].concat(blk));
+    }
+    idx = cur ? tracks.indexOf(cur) : -1;
+    renderQueue(); persistLast(); updateMeta();
+  }
+  function removeGroup(a, b) {
+    var cnt = b - a + 1, curIn = (idx >= a && idx <= b);
+    var wasActive = playing || (tracks[idx] && !!tracks[idx].pending);
+    var gone = tracks.splice(a, cnt), gname = gone[0] && gone[0].g ? gone[0].g.name : "";
+    disposeTracks(gone);
+    offerUndo(tr("undo_group", { n: gname }), function () { restoreItems(gone.map(function (t, k) { return { t: t, i: a + k }; })); });
+    if (idx > b) idx -= cnt;
+    else if (curIn) {
+      token++;
+      if (wasActive && a < tracks.length) { renderQueue(); persistLast(); playIndex(a, 1, 0); return; }
+      stopEngines();
+      stopped = true; playing = false; pendingVid = null; idx = -1;
+      $("#seek").value = 0; $("#tCur").textContent = "0:00"; $("#tDur").textContent = "0:00";
+    }
+    renderQueue(); persistLast(); paintState();
+  }
+
+  function removeTrack(i) {
+    var t = tracks[i];
+    if (!t) return;
+    var wasCur = (i === idx);
+    var wasActive = playing || !!t.pending;
+    tracks.splice(i, 1);
+    disposeTrack(t);
+    offerUndo(tr("undo_track"), function () { restoreItems([{ t: t, i: i }]); });
+    if (i < idx) {
+      idx--;
+    } else if (wasCur) {
+      token++;
+      if (wasActive && i < tracks.length) {
+        renderQueue(); persistLast();
+        playIndex(i, 1, 0);
+        return;
+      }
+      stopEngines();
+      stopped = true; playing = false; pendingVid = null; idx = -1;
+      $("#seek").value = 0; $("#tCur").textContent = "0:00"; $("#tDur").textContent = "0:00";
+    }
+    renderQueue(); persistLast(); paintState();
+  }
+
+  function paintAllRows() { for (var i = 0; i < tracks.length; i++) paintRow(i); }
+
+  function scrollToCurrent() {
+    var li = rows[idx];
+    if (li && li.classList.contains("hid")) li = heads.filter(function (h) { return idx >= h.a && idx <= h.b; }).map(function (h) { return h.el; })[0];
+    if (li && li.scrollIntoView) li.scrollIntoView({ block: "nearest" });
+  }
+
+  function persistLast() {
+    store.set(KEYS.last, tracks.map(toSaved));
+  }
+
+  /* ---------- player YouTube ---------- */
+  function loadYT() {
+    if (window.YT && window.YT.Player) { createPlayer(); return; }
+    window.onYouTubeIframeAPIReady = createPlayer;
+    var s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = function () { stK("yt_load_fail", null, "err"); };
+    document.head.appendChild(s);
+  }
+
+  function createPlayer() {
+    var vars = { playsinline: 1, rel: 0, modestbranding: 1 };
+    if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
+    player = new YT.Player("yt", {
+      width: "100%", height: "100%", playerVars: vars,
+      events: { onReady: onReady, onStateChange: onState, onError: onError }
+    });
+  }
+
+  function onReady() {
+    player.setVolume(Number($("#vol").value));
+    if (pendingVid) { var v = pendingVid; pendingVid = null; player.loadVideoById(v); }
+  }
+
+  function onState(e) {
+    if (engine !== "yt") return;
+    var S = YT.PlayerState;
+    if (e.data === S.PLAYING) {
+      failStreak = 0;
+      var d = player.getVideoData && player.getVideoData();
+      if (d && d.title && tracks[idx]) {
+        tracks[idx].title = d.title;
+        if (tracks[idx].ph) { tracks[idx].q = d.title; tracks[idx].ph = false; persistLast(); }
+        paintRow(idx);
+      }
+    }
+    if (e.data === S.ENDED) { playNext(true); return; }
+    playing = (e.data === S.PLAYING || e.data === S.BUFFERING);
+    paintState();
+  }
+
+  function onError(e) {
+    if (engine !== "yt") return;
+    var code = e.data;
+    if (code === 153 || code === 152) {
+      stK("yt_153", { c: code }, "err");
+      $("#fileNotice").hidden = false;
+      return;
+    }
+    handlePlayFail((code === 101 || code === 150) ? "err_embed" : "err_unavail", true);
+  }
+
+  function paintState() {
+    if (idx < 0) hideCover();
+    $("#bPlay").classList.toggle("on", playing);
+    $("#bPause").classList.toggle("on", !playing && !stopped && idx >= 0);
+    $("#bStop").classList.toggle("on", stopped && idx >= 0);
+    paintRow(idx);
+    updateMeta();
+  }
+
+  function updateMeta() {
+    var t = tracks[idx];
+    $("#nowTitle").textContent = t ? (t.title || t.q) : tr("now_none");
+    $("#nowSub").textContent = t
+      ? tr("now_sub", { i: idx + 1, n: tracks.length }) + (t.src && t.src !== "yt" ? " · " + srcLabel(t) : (t.title && t.title !== t.q ? tr("searched", { q: t.q }) : ""))
+      : tr("now_hint");
+    if ("mediaSession" in navigator && t && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: t.title || t.q, artist: "iPlayer" });
+    }
+  }
+
+  /* ---------- sterowanie ---------- */
+  function playIndex(i, dir, depth) {
+    if (i < 0 || i >= tracks.length) { doStop(); return Promise.resolve(); }
+    idx = i; stopped = false;
+    var my = ++token;
+    var trk = tracks[i];
+    shufPlayed.add(trk);
+    autoFold(trk);
+    paintAllRows(); updateMeta(); scrollToCurrent();
+    if (isReady(trk) || trk.local) setStatus(""); else stK("searching_track");
+    return resolve(i).then(function (rt) {
+      if (my !== token) return;
+      if (!rt) {
+        var t = trk;
+        if (t.fatal) { setStatus(errText(t), "err"); playing = false; paintState(); return; }
+        if (depth < tracks.length - 1) { stK("not_found", { q: t.q }, "warn"); return playIndex(tracks.indexOf(trk) + dir, dir, depth + 1); }
+        stK("none_found_any", null, "err"); return;
+      }
+      setStatus("");
+      startTrack(rt);
+      var at = tracks.indexOf(trk);
+      if (at >= 0 && at + 1 < tracks.length) resolve(at + 1);
+      paintState();
+    });
+  }
+
+  function doPlay() {
+    if (!tracks.length) { stK("first_paste", null, "warn"); return; }
+    if (idx < 0) { playIndex(startIndex(), 1, 0); return; }
+    if (stopped || !isReady(tracks[idx]) || (engine === "yt" && (!player || !player.playVideo))) { playIndex(idx, 1, 0); return; }
+    if (engine === "audio") { var pp = audio.play(); if (pp && pp.catch) pp.catch(function () {}); }
+    else player.playVideo();
+  }
+  function doPause() {
+    if (stopped) return;
+    if (engine === "audio") audio.pause();
+    else if (player && player.pauseVideo) player.pauseVideo();
+  }
+  function doStop() {
+    stopped = true; token++;
+    stopEngines();
+    playing = false; pendingVid = null;
+    $("#seek").value = 0; $("#tCur").textContent = "0:00";
+    paintState();
+  }
+  // zwinięty folder, w którym zaczął grać utwór, rozwija się sam; poprzedni rozwinięty w ten sposób zwija się z powrotem
+  function autoFold(trk) {
+    var changed = false, g = trk && trk.g;
+    tracks.forEach(function (t) {
+      var h = t.g;
+      if (h && h !== g && h.autoOpened) { h.collapsed = true; h.autoOpened = false; changed = true; }
+    });
+    if (g && g.collapsed) { g.collapsed = false; g.autoOpened = true; changed = true; }
+    if (changed) renderQueue();
+  }
+  function startIndex() { return (mode.shuf && tracks.length) ? Math.floor(Math.random() * tracks.length) : 0; }
+  function resetOrder() { shufPlayed = new WeakSet(); hist = []; }
+  // następny indeks według trybów (losowo / zapętlaj); -1 = koniec kolejki
+  function pickNext() {
+    var n = tracks.length;
+    if (!n) return -1;
+    if (mode.shuf) {
+      var cur = tracks[idx], c = [], i;
+      if (cur) shufPlayed.add(cur);
+      for (i = 0; i < n; i++) if (!shufPlayed.has(tracks[i])) c.push(i);
+      if (!c.length) {
+        if (!mode.loop) return -1;
+        shufPlayed = new WeakSet(); if (cur) shufPlayed.add(cur);
+        for (i = 0; i < n; i++) if (tracks[i] !== cur) c.push(i);
+        if (!c.length) c.push(0);
+      }
+      return c[Math.floor(Math.random() * c.length)];
+    }
+    if (idx + 1 < n) return idx + 1;
+    return mode.loop ? 0 : -1;
+  }
+  function playNextSaved() {
+    var lists = getLists();
+    if (!lists.length) return false;
+    var k = -1;
+    for (var i = 0; i < lists.length; i++) if (lists[i].name === curListName) { k = i; break; }
+    loadSaved((k + 1) % lists.length);
+    return true;
+  }
+  function endOfList() {
+    if (mode.nextpl && playNextSaved()) return;
+    doStop(); stK("end_list");
+  }
+  function goTo(i) {
+    if (mode.shuf && tracks[idx]) { hist.push(tracks[idx]); if (hist.length > 300) hist.shift(); }
+    playIndex(i, 1, 0);
+  }
+  function sleepGate() {
+    if (!sleepEnd) return false;
+    resetSleep(); doStop(); stK("sleep_done");
+    return true;
+  }
+  function advanceAuto() {
+    if (sleepGate()) return;
+    var i = pickNext();
+    if (i < 0) endOfList(); else goTo(i);
+  }
+  function playNext(auto) {
+    if (!tracks.length) return;
+    if (auto && sleepGate()) return;
+    var i = pickNext();
+    if (i < 0) { if (auto) endOfList(); return; }
+    goTo(i);
+  }
+  function playPrev() {
+    if (!tracks.length) return;
+    if (!stopped && curTime() > 3) { seekTo(0); return; }
+    if (mode.shuf) {
+      while (hist.length) {
+        var pi = tracks.indexOf(hist.pop());
+        if (pi >= 0) { playIndex(pi, -1, 0); return; }
+      }
+    }
+    playIndex(Math.max(idx - 1, 0), -1, 0);
+  }
+
+  function paintModes() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (b) {
+      b.setAttribute("aria-pressed", mode[b.getAttribute("data-mode")] ? "true" : "false");
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-mode");
+      mode[k] = !mode[k];
+      if (k === "loop" && mode.loop) mode.nextpl = false;
+      if (k === "nextpl" && mode.nextpl) mode.loop = false;
+      if (k === "shuf") { shufPlayed = new WeakSet(); hist = []; if (tracks[idx]) shufPlayed.add(tracks[idx]); }
+      store.set(KEYS.mode, mode);
+      paintModes();
+    });
+  });
+  paintModes();
+
+  $("#bPlay").addEventListener("click", doPlay);
+  $("#bPause").addEventListener("click", doPause);
+  $("#bStop").addEventListener("click", doStop);
+  $("#bNext").addEventListener("click", function () { playNext(false); });
+  $("#bPrev").addEventListener("click", playPrev);
+
+  $("#qFilter").addEventListener("input", function () { filterQ = norm(this.value.trim()); renderQueue(); });
+  $("#qFilter").addEventListener("keydown", function (e) { if (e.key === "Escape") { this.value = ""; filterQ = ""; renderQueue(); } });
+
+  /* ---------- wyciszenie ---------- */
+  var muted = false;
+  function applyMute() {
+    audio.muted = muted;
+    if (player && player.mute) { if (muted) player.mute(); else player.unMute(); }
+    $("#bMute").setAttribute("aria-pressed", muted ? "true" : "false");
+  }
+  function toggleMute() { muted = !muted; applyMute(); }
+  $("#bMute").addEventListener("click", toggleMute);
+
+  /* ---------- timer uśpienia ---------- */
+  var sleepAt = 0, sleepEnd = false;
+  function paintSleep() {
+    var el = $("#sleepLeft");
+    if (sleepAt) el.textContent = tr("sleep_left", { t: fmt(Math.ceil((sleepAt - Date.now()) / 1000)) });
+    else el.textContent = "";
+  }
+  function resetSleep() { sleepAt = 0; sleepEnd = false; $("#sleepSel").value = "0"; paintSleep(); }
+  $("#sleepSel").addEventListener("change", function () {
+    sleepAt = 0; sleepEnd = false;
+    if (this.value === "end") sleepEnd = true;
+    else if (Number(this.value) > 0) sleepAt = Date.now() + Number(this.value) * 60000;
+    paintSleep();
+  });
+  setInterval(function () {
+    if (!sleepAt) return;
+    if (Date.now() >= sleepAt) { resetSleep(); doPause(); stK("sleep_done"); }
+    else paintSleep();
+  }, 1000);
+
+  $("#vol").addEventListener("input", function () {
+    if (muted) { muted = false; applyMute(); }
+    var v = Number(this.value);
+    if (player && player.setVolume) player.setVolume(v);
+    audio.volume = v / 100;
+    store.set(KEYS.vol, v);
+  });
+
+  var seekEl = $("#seek");
+  seekEl.addEventListener("input", function () { seeking = true; });
+  seekEl.addEventListener("change", function () {
+    var dd = duration();
+    if (dd > 0) seekTo(dd * Number(seekEl.value) / 1000);
+    seeking = false;
+  });
+  setInterval(function () {
+    if (seeking || stopped) return;
+    var cur = curTime(), dur = duration();
+    $("#tCur").textContent = fmt(cur);
+    $("#tDur").textContent = fmt(dur);
+    if (dur > 0) seekEl.value = Math.round(cur / dur * 1000);
+  }, 500);
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "textarea" || tag === "select") return;
+    if (tag === "input" && e.target.type !== "range") return;
+    if (tag === "input" && e.code !== "KeyM") return;          // suwaki: strzałki należą do suwaka
+    if (tag === "button" && (e.code === "Space" || e.code === "Enter")) return;
+    if ((e.ctrlKey || e.metaKey) && e.code === "KeyZ") { e.preventDefault(); doUndo(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === "Space") { e.preventDefault(); if (playing) doPause(); else doPlay(); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); playNext(false); }
+    else if (e.code === "ArrowLeft") { e.preventDefault(); playPrev(); }
+    else if (e.code === "KeyM") toggleMute();
+  });
+
+  if ("mediaSession" in navigator) {
+    var ms = navigator.mediaSession;
+    try {
+      ms.setActionHandler("play", doPlay);
+      ms.setActionHandler("pause", doPause);
+      ms.setActionHandler("previoustrack", playPrev);
+      ms.setActionHandler("nexttrack", function () { playNext(false); });
+    } catch (e) {}
+  }
+
+  /* ---------- wczytywanie listy ---------- */
+  var listBusy = false;
+  // wczytuje wklejony tekst; linki do playlist YouTube są po drodze zamieniane na utwory
+  async function readPasted() {
+    var list = parseList($("#paste").value);
+    if (!list.length) { stK("paste_none", null, "warn"); return null; }
+    var notes = [];
+    if (list.some(function (x) { return x.plist; })) {
+      stK("pl_fetching");
+      var ex = await expandPlaylists(list);
+      list = ex.list; notes = ex.notes;
+      if (!list.length) {
+        var nn = notes.join(" ");
+        if (nn) setStatus(nn, "warn"); else stK("none_tracks", null, "warn");
+        return null;
+      }
+    }
+    return { list: list, notes: notes };
+  }
+  async function loadFromText(autoplay) {
+    if (listBusy) return;
+    listBusy = true;
+    try {
+      var got = await readPasted();
+      if (!got) return;
+      var list = got.list;
+      token++;
+      disposeTracks(tracks);
+      resetOrder(); curListName = null;
+      tracks = list; idx = -1; stopped = true; playing = false; failStreak = 0;
+      renderQueue(); persistLast(); paintState();
+      var nn = got.notes.join(" "), cnt = list.length;
+      setStatus(function () { return tr("loaded", { c: nTracks(cnt) }) + (nn ? " " + nn : ""); }, nn ? "warn" : "");
+      if (autoplay) playIndex(startIndex(), 1, 0);
+      fillTitles(list);
+    } finally { listBusy = false; }
+  }
+  // dopisuje utwory na koniec kolejki, nie przerywając tego, co gra
+  async function appendFromText() {
+    if (listBusy) return;
+    listBusy = true;
+    try {
+      var got = await readPasted();
+      if (!got) return;
+      tracks = tracks.concat(got.list);
+      renderQueue(); persistLast(); paintState();
+      var nn = got.notes.join(" "), cnt = got.list.length, total = tracks.length;
+      setStatus(function () { return tr("appended", { c: nTracks(cnt), n: total }) + (nn ? " " + nn : ""); }, nn ? "warn" : "");
+      fillTitles(got.list);
+    } finally { listBusy = false; }
+  }
+  $("#bAppend").addEventListener("click", appendFromText);
+  $("#bClearPaste").addEventListener("click", function () { var ta = $("#paste"); ta.value = ""; ta.focus(); });
+  $("#bLoad").addEventListener("click", function () { loadFromText(true); });
+  $("#bLoadOnly").addEventListener("click", function () { loadFromText(false); });
+
+  $("#bResolveAll").addEventListener("click", function () {
+    if (!tracks.length) return;
+    var btn = this; btn.disabled = true;
+    var i = 0;
+    (function step() {
+      while (i < tracks.length && (isReady(tracks[i]) || tracks[i].local || tracks[i].status === "err")) i++;
+      if (i >= tracks.length) { btn.disabled = false; btn.textContent = tr("b_resolveall"); stK("search_done"); return; }
+      btn.textContent = tr("resolve_prog", { i: i + 1, n: tracks.length });
+      var cur = i;
+      resolve(cur).then(function () {
+        if (tracks[cur] && tracks[cur].fatal) { btn.disabled = false; btn.textContent = tr("b_resolveall"); setStatus(errText(tracks[cur]), "err"); return; }
+        setTimeout(step, 120);
+      });
+    })();
+  });
+
+  $("#bClear").addEventListener("click", function () {
+    var b = this;
+    if (!tracks.length) return;
+    if (!b.classList.contains("armed")) {
+      b.classList.add("armed"); b.textContent = tr("sure");
+      setTimeout(function () { b.classList.remove("armed"); b.textContent = tr("b_clearq"); }, 3000);
+      return;
+    }
+    b.classList.remove("armed"); b.textContent = tr("b_clearq");
+    var wasList = curListName, all = tracks;
+    doStop(); disposeTracks(tracks); tracks = []; idx = -1; resetOrder(); curListName = null;
+    renderQueue(); persistLast(); paintState();
+    stK("q_cleared");
+    offerUndo(tr("undo_clear"), function () { restoreItems(all.map(function (t, k) { return { t: t, i: k }; }), wasList); });
+  });
+
+  /* ---------- zapisane playlisty ---------- */
+  function getLists() { var l = store.get(KEYS.lists, []); return Array.isArray(l) ? l : []; }
+
+  var editingK = -1;
+  function doRename(k, v) {
+    v = (v || "").trim();
+    var all = getLists();
+    if (!all[k]) { editingK = -1; renderSaved(); return; }
+    if (!v || v === all[k].name) { editingK = -1; renderSaved(); return; }
+    if (all.some(function (p, j) { return j !== k && p.name === v; })) { stK("rename_exists", null, "warn"); return; }
+    var old = all[k].name;
+    all[k].name = v;
+    store.set(KEYS.lists, all);
+    if (curListName === old) curListName = v;
+    if ($("#plName").value === old) $("#plName").value = v;
+    editingK = -1; renderSaved();
+    stK("renamed", { n: v });
+  }
+  function renderSaved() {
+    var ul = $("#saved");
+    ul.textContent = "";
+    var lists = getLists();
+    if (!lists.length) {
+      var li = document.createElement("li");
+      li.style.display = "block"; li.className = "empty"; li.textContent = tr("saved_none");
+      ul.appendChild(li); return;
+    }
+    lists.forEach(function (pl, k) {
+      var li = document.createElement("li");
+      if (k === editingK) {
+        var inp = document.createElement("input"); inp.type = "text"; inp.value = pl.name; inp.setAttribute("aria-label", tr("b_rename"));
+        inp.style.flex = "1 1 180px"; inp.style.minWidth = "0";
+        var ea = document.createElement("div"); ea.className = "acts";
+        var ok = document.createElement("button"); ok.className = "btn primary"; ok.textContent = tr("b_ok");
+        var cn = document.createElement("button"); cn.className = "btn"; cn.textContent = tr("b_cancel");
+        ok.addEventListener("click", function () { doRename(k, inp.value); });
+        cn.addEventListener("click", function () { editingK = -1; renderSaved(); });
+        inp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") doRename(k, inp.value);
+          else if (e.key === "Escape") { editingK = -1; renderSaved(); }
+        });
+        ea.appendChild(ok); ea.appendChild(cn);
+        li.appendChild(inp); li.appendChild(ea); ul.appendChild(li);
+        setTimeout(function () { inp.focus(); inp.select(); }, 0);
+        return;
+      }
+      var nm = document.createElement("div"); nm.className = "nm";
+      nm.appendChild(document.createTextNode(pl.name));
+      var sm = document.createElement("small");
+      sm.textContent = tr("saved_meta", { c: nTracks(pl.items.length), d: new Date(pl.saved).toLocaleDateString(dateLoc()) });
+      nm.appendChild(sm);
+      var acts = document.createElement("div"); acts.className = "acts";
+      var bl = document.createElement("button"); bl.className = "btn"; bl.textContent = tr("b_load_saved");
+      bl.addEventListener("click", function () { loadSaved(k); });
+      var bd = document.createElement("button"); bd.className = "btn danger"; bd.textContent = tr("b_delete");
+      bd.addEventListener("click", function () {
+        if (!bd.classList.contains("armed")) {
+          bd.classList.add("armed"); bd.textContent = tr("sure");
+          setTimeout(function () { bd.classList.remove("armed"); bd.textContent = tr("b_delete"); }, 3000);
+          return;
+        }
+        var all = getLists(); all.splice(k, 1); store.set(KEYS.lists, all); renderSaved();
+      });
+      var br = document.createElement("button"); br.className = "btn"; br.textContent = tr("b_rename");
+      br.addEventListener("click", function () { editingK = k; renderSaved(); });
+      acts.appendChild(bl); acts.appendChild(br); acts.appendChild(bd);
+      li.appendChild(nm); li.appendChild(acts);
+      ul.appendChild(li);
+    });
+  }
+
+  async function loadSaved(k) {
+    var pl = getLists()[k];
+    if (!pl) return;
+    token++;
+    disposeTracks(tracks);
+    resetOrder(); curListName = pl.name;
+    tracks = pl.items.map(savedLoader());
+    idx = -1; stopped = true; playing = false; failStreak = 0;
+    $("#plName").value = pl.name;
+    renderQueue(); persistLast(); paintState();
+    var nm = pl.name;
+    setStatus(function () { return tr("pl_loaded", { n: nm }); });
+    if (missingCount()) await autoRestoreLocal();      // pliki z dysku: spróbuj odnaleźć po cichu
+    playIndex(startIndex(), 1, 0);
+  }
+
+  $("#bSave").addEventListener("click", function () {
+    if (!tracks.length) { stK("save_empty", null, "warn"); return; }
+    var name = $("#plName").value.trim() || tr("default_name", { d: new Date().toLocaleDateString(dateLoc()) });
+    var items = tracks.map(toSaved);
+    var all = getLists();
+    var at = all.findIndex(function (p) { return p.name === name; });
+    var rec = { name: name, saved: Date.now(), items: items };
+    if (at >= 0) all[at] = rec; else all.unshift(rec);
+    if (!store.set(KEYS.lists, all)) { stK("save_fail", null, "err"); return; }
+    $("#plName").value = name;
+    renderSaved();
+    var unresolved = items.filter(function (x) { return !x.vid && !x.local; }).length;   // szukane przy odtwarzaniu
+    var nLocal = items.filter(function (x) { return !!x.local; }).length;
+    setStatus(function () {
+      return tr("saved_ok", { n: name }) + (unresolved ? " " + tr("saved_unres", { c: nTracks(unresolved) }) : "") +
+        (nLocal ? " " + tr("saved_local", { n: nLocal }) : "");
+    });
+  });
+
+  $("#bExport").addEventListener("click", function () {
+    var data = JSON.stringify({ app: "wklej-i-sluchaj", version: 1, lists: getLists() }, null, 2);
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+    a.download = "playlisty.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $("#bImport").addEventListener("click", function () { $("#fileImport").click(); });
+  $("#fileImport").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var j = JSON.parse(rd.result);
+        var incoming = (j.lists || []).filter(function (p) { return p && p.name && Array.isArray(p.items); });
+        var all = getLists();
+        incoming.forEach(function (p) {
+          var at = all.findIndex(function (x) { return x.name === p.name; });
+          if (at >= 0) all[at] = p; else all.push(p);
+        });
+        store.set(KEYS.lists, all); renderSaved();
+        stK("import_ok", { n: incoming.length });
+      } catch (e) { stK("import_fail", null, "err"); }
+    };
+    rd.readAsText(f);
+    this.value = "";
+  });
+
+  /* ---------- ustawienia ---------- */
+  $("#apiKey").value = store.get(KEYS.api, "");
+  var fbInit = fbSettings();
+  $("#fbAudius").checked = fbInit.audius;
+  $("#fbItunes").checked = fbInit.itunes;
+  function saveFb() { store.set(KEYS.fb, { audius: $("#fbAudius").checked, itunes: $("#fbItunes").checked }); }
+  $("#fbAudius").addEventListener("change", saveFb);
+  $("#fbItunes").addEventListener("change", saveFb);
+  $("#bKey").addEventListener("click", function () {
+    var v = $("#apiKey").value.trim();
+    if (!v) { stK("key_enter", null, "warn"); return; }
+    store.set(KEYS.api, v); stK("key_saved");
+    tracks.forEach(function (t, i) { if (t.status === "err" && !t.vid) { t.status = "pending"; t.fatal = false; paintRow(i); } });
+  });
+  $("#bKeyClear").addEventListener("click", function () {
+    store.del(KEYS.api); $("#apiKey").value = ""; stK("key_removed");
+  });
+
+  /* ---------- start ---------- */
+  if (location.protocol === "file:") $("#fileNotice").hidden = false;
+  var savedVol = store.get(KEYS.vol, 80);
+  $("#vol").value = savedVol;
+
+  var last = store.get(KEYS.last, []);
+  if (Array.isArray(last) && last.length) {
+    tracks = last.map(savedLoader());
+    var nLast = tracks.length;
+    setStatus(function () { return tr("restored_last", { c: nTracks(nLast) }); });
+  }
+  applyLang(); paintState();
+  if (!store.get(KEYS.api, "")) $("#settings").open = false;
+  autoRestoreLocal();
+  loadYT();
+})();
+</script>
+</body>
+</html>
