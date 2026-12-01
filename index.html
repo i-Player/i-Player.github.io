@@ -132,9 +132,6 @@ label.chk input { margin-top: 4px; accent-color: var(--accent); }
 .queue .tt { min-width: 0; overflow-wrap: anywhere; }
 .queue .tt small { display: block; color: var(--muted); }
 .queue .tt small.err { color: var(--err); }
-.queue .tt small.warn { color: var(--warn, #b7791f); }
-:root[data-theme="dark"] .queue .tt small.warn { color: var(--warn, #e0a83a); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .queue .tt small.warn { color: var(--warn, #e0a83a); } }
 .queue .acts { display: flex; gap: 2px; }
 .ib { width: 32px; height: 32px; border: 1px solid transparent; background: transparent; border-radius: 6px; color: var(--muted); cursor: pointer; font-size: 0.8rem; line-height: 1; padding: 0; }
 .ib:hover:not(:disabled) { border-color: var(--line); background: var(--surface); color: var(--ink); }
@@ -389,7 +386,6 @@ details[open] summary { margin-bottom: 10px; }
       q_empty: "Kolejka jest pusta. Wklej listę utworów albo wczytaj zapisaną playlistę.",
       q_count: "Kolejka ({n})", q_title: "Kolejka",
       act_up: "Przesuń wyżej", act_down: "Przesuń niżej", act_alt: "Inna wersja", act_del: "Usuń z kolejki",
-      warn_t: "Znaleziony tytuł słabo pasuje do wpisanej frazy. Jeśli to pomyłka, użyj ↻ (inna wersja).",
       mute_t: "Wycisz (M)", sleep_left: "zostało {t}", sleep_label: "Wyłącz po", sleep_off: "Wyłączony", sleep_end: "Po tym utworze",
       sleep_done: "Timer uśpienia: muzyka wyłączona.", flt_ph: "Filtruj kolejkę…", flt_none: "Nic nie pasuje do filtra.",
       undo: "Cofnij", undo_track: "Usunięto utwór.", undo_group: "Usunięto folder „{n}”.", undo_clear: "Wyczyszczono kolejkę.",
@@ -471,7 +467,6 @@ details[open] summary { margin-bottom: 10px; }
       q_empty: "The queue is empty. Paste a list of tracks or load a saved playlist.",
       q_count: "Queue ({n})", q_title: "Queue",
       act_up: "Move up", act_down: "Move down", act_alt: "Another version", act_del: "Remove from queue",
-      warn_t: "The found title doesn't match your text well. If it's wrong, use ↻ (another version).",
       mute_t: "Mute (M)", sleep_left: "{t} left", sleep_label: "Turn off after", sleep_off: "Off", sleep_end: "After this track",
       sleep_done: "Sleep timer: music turned off.", flt_ph: "Filter the queue…", flt_none: "Nothing matches the filter.",
       undo: "Undo", undo_track: "Track removed.", undo_group: "Folder “{n}” removed.", undo_clear: "Queue cleared.",
@@ -1319,7 +1314,7 @@ details[open] summary { margin-bottom: 10px; }
         throw e;
       }
       return (j.items || []).filter(function (it) { return it.id && it.id.videoId; })
-        .map(function (it) { return { id: it.id.videoId, title: decodeHtml(it.snippet.title), channel: decodeHtml(it.snippet.channelTitle || "") }; });
+        .map(function (it) { return { id: it.id.videoId, title: decodeHtml(it.snippet.title) }; });
     });
   }
 
@@ -1333,10 +1328,10 @@ details[open] summary { margin-bottom: 10px; }
     }).then(function (j) {
       if (inst.type === "piped") {
         return (j.items || []).filter(function (x) { return x.url && x.url.indexOf("/watch?v=") === 0; })
-          .slice(0, 8).map(function (x) { return { id: x.url.split("v=")[1].split("&")[0], title: x.title, channel: x.uploaderName || "" }; });
+          .slice(0, 8).map(function (x) { return { id: x.url.split("v=")[1].split("&")[0], title: x.title }; });
       }
       return (Array.isArray(j) ? j : []).filter(function (x) { return x.videoId; })
-        .slice(0, 8).map(function (x) { return { id: x.videoId, title: x.title, channel: x.author || "" }; });
+        .slice(0, 8).map(function (x) { return { id: x.videoId, title: x.title }; });
     });
   }
 
@@ -1415,14 +1410,14 @@ details[open] summary { margin-bottom: 10px; }
   }
   function applySource(t, r) {
     t.src = r.src; t.vid = r.vid || null; t.url = r.url || null; t.art = r.art || null;
-    t.title = r.title; t.channel = r.channel || null; t.preview = !!r.preview; t.status = "ok"; t.err = null; t.errKey = null;
+    t.title = r.title; t.preview = !!r.preview; t.status = "ok"; t.err = null; t.errKey = null;
   }
   function newGroup(name) {
     return { id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, collapsed: false };
   }
   function fromSaved0(x) {
     if (x.local) return { q: x.q, src: "local", vid: null, title: x.title || null, local: x.local, file: null, status: "ok" };
-    return { q: x.q, src: x.vid ? "yt" : (x.src || null), vid: x.vid || null, title: x.title || null, channel: x.channel || null,
+    return { q: x.q, src: x.vid ? "yt" : (x.src || null), vid: x.vid || null, title: x.title || null,
              skipYt: !!x.skipYt, status: x.vid ? "ok" : "pending" };
   }
   function savedLoader() {
@@ -1437,7 +1432,7 @@ details[open] summary { margin-bottom: 10px; }
   }
   function toSaved0(t) {
     if (t.local) return { q: t.q, title: t.title || null, local: t.local };
-    if (t.vid) return { q: t.q, vid: t.vid, title: t.title, channel: t.channel || undefined };
+    if (t.vid) return { q: t.q, vid: t.vid, title: t.title };
     var nonYt = !!t.src && t.src !== "yt";
     return { q: t.q, title: nonYt ? t.title : null, skipYt: nonYt || !!t.skipYt };
   }
@@ -1583,7 +1578,7 @@ details[open] summary { margin-bottom: 10px; }
       if (list && list.length) {
         t.alts = list;
         t.tried = [list[0].id];
-        return { src: "yt", vid: list[0].id, title: list[0].title, channel: list[0].channel };
+        return { src: "yt", vid: list[0].id, title: list[0].title };
       }
       if (mainErr) {
         ytErr = mainErr;
@@ -1702,7 +1697,7 @@ details[open] summary { margin-bottom: 10px; }
       }
       if (!pick) { stK("alt_none", null, "warn"); toast(tr("alt_none")); return; }
       t.tried.push(pick.id);
-      applySource(t, { src: "yt", vid: pick.id, title: pick.title, channel: pick.channel });
+      applySource(t, { src: "yt", vid: pick.id, title: pick.title });
       t.fbTried = false; t.skipYt = false;
       persistLast();
       var at = tracks.indexOf(t);
@@ -1868,10 +1863,6 @@ details[open] summary { margin-bottom: 10px; }
     if (!filterQ) return true;
     return norm([t.title, t.q, t.local && t.local.name, t.g && t.g.name].join(" ")).indexOf(filterQ) >= 0;
   }
-  // wynik z YouTube, którego tytuł słabo pasuje do wpisanej frazy (możliwa pomyłka)
-  function suspect(t) {
-    return t.src === "yt" && !!t.vid && !!t.title && !t.ph && t.title !== t.q && !relevant(t.q, t.title, t.channel);
-  }
   function paintRow(i) {
     var li = rows[i];
     var t = tracks[i];
@@ -1880,12 +1871,8 @@ details[open] summary { margin-bottom: 10px; }
     var tt = li.children[1];
     tt.textContent = "";
     tt.appendChild(document.createTextNode(t.q));
-    var bad = suspect(t);
-    if ((t.title && t.title !== t.q) || t.channel) {
-      var sm = document.createElement("small");
-      sm.textContent = (bad ? "⚠ " : "") + [(t.title && t.title !== t.q) ? t.title : "", t.channel || ""].filter(Boolean).join(" · ");
-      if (bad) { sm.className = "warn"; sm.title = tr("warn_t"); }
-      tt.appendChild(sm);
+    if (t.title && t.title !== t.q) {
+      var sm = document.createElement("small"); sm.textContent = t.title; tt.appendChild(sm);
     }
     var s = statusOf(t);
     if (s) {
