@@ -151,10 +151,15 @@ label.chk input { margin-top: 4px; accent-color: var(--accent); }
 .queue li.ing { padding-left: 22px; }
 .queue .fico { width: 1.05em; height: 1.05em; fill: var(--accent); vertical-align: -0.15em; margin-right: 6px; }
 .queue li.hid { display: none; }
+.sel { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.sel select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--ink); }
 .qtl { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
 #qTitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28ch; }
 #bCompact { padding: 4px 8px; display: inline-flex; align-items: center; }
-#bCompact svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+#bCompact svg, #bFoldAll svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+#bFoldAll { padding: 4px 8px; display: inline-flex; align-items: center; }
+#bFoldAll[hidden] { display: none; }
+#bFoldAll[data-state="collapse"] .i-exp, #bFoldAll[data-state="expand"] .i-col { display: none; }
 .queue.compact li { padding-top: 1px; padding-bottom: 1px; gap: 6px; }
 .queue.compact .tt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
 .queue.compact .tt small { display: inline; margin-left: 10px; }
@@ -164,6 +169,14 @@ label.chk input { margin-top: 4px; accent-color: var(--accent); }
 /* zapisane */
 .saved { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .saved li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+#plSearch[hidden] { display: none; }
+#plSearch .row { margin-top: 0; }
+#plSearch input[type=search] { flex: 1 1 200px; min-width: 0; }
+.plres { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.plres li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.plres .nm { min-width: 0; overflow-wrap: anywhere; }
+.plres .nm small { color: var(--muted); display: block; }
+.plres .acts { display: flex; gap: 6px; }
 .saved .nm { min-width: 0; overflow-wrap: anywhere; }
 .saved .nm small { color: var(--muted); display: block; }
 .saved .acts { display: flex; gap: 6px; }
@@ -279,6 +292,14 @@ details[open] summary { margin-bottom: 10px; }
         <input type="file" id="fileAdd" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.weba" multiple hidden>
         <input type="file" id="dirAdd" webkitdirectory multiple hidden>
       </div>
+      <details class="tips" id="plSearch" hidden><summary data-i18n="pls_summary">Szukaj playlisty na YouTube</summary>
+        <div class="row">
+          <input type="search" id="plsQ" data-i18n-ph="pls_ph" data-i18n-aria="pls_ph" placeholder="Fraza, np. Pink Floyd best of" aria-label="Fraza" autocomplete="off" spellcheck="false">
+          <button class="btn" id="plsGo" type="button" data-i18n="pls_go">Szukaj</button>
+        </div>
+        <p class="hint" id="plsMsg" hidden></p>
+        <ul class="plres" id="plsRes"></ul>
+      </details>
       <details class="tips"><summary data-i18n="tips_title">Podpowiedzi</summary>
         <p class="hint" data-i18n="paste_hint"></p>
         <p class="hint" data-i18n="local_hint"></p>
@@ -289,6 +310,7 @@ details[open] summary { margin-bottom: 10px; }
       <div class="qhead">
         <div class="qtl">
           <button class="btn tog" id="bCompact" type="button" aria-pressed="false" data-i18n-title="compact_t" data-i18n-aria="compact_t" aria-label="Zwarty widok kolejki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zm0 4h18v2H3zm0 4h18v2H3zm0 4h18v2H3z"/></svg></button>
+          <button class="btn tog" id="bFoldAll" type="button" hidden data-state="collapse" aria-label="Zwiń wszystkie belki"><svg class="i-col" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 18.59L8.83 20 12 16.83 15.17 20l1.41-1.41L12 14zm9.18-13.18L15.17 4 12 7.17 8.83 4 7.41 5.41 12 10z"/></svg><svg class="i-exp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15z"/></svg></button>
           <h2 id="qTitle">Kolejka</h2>
         </div>
         <div class="row" style="margin:0">
@@ -336,6 +358,21 @@ details[open] summary { margin-bottom: 10px; }
         <label class="chk"><input type="checkbox" id="fbAudius"> <span data-i18n="fb_audius"></span></label>
         <label class="chk"><input type="checkbox" id="fbItunes"> <span data-i18n="fb_itunes"></span></label>
         <p class="hint" data-i18n="set_hint3"></p>
+        <p class="hint" style="margin-top:14px"><strong data-i18n="set_speed_title">Szybkość wyszukiwania</strong></p>
+        <div class="row">
+          <label class="sel"><span data-i18n="opt_ahead">Szukaj z wyprzedzeniem</span>
+            <select id="optAhead"><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="all" data-i18n="opt_all">wszystkie</option></select></label>
+          <label class="sel"><span data-i18n="opt_par">Wyszukiwań naraz</span>
+            <select id="optPar"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="optCache"> <span data-i18n="opt_cache">Pamiętaj wyniki wyszukiwań między playlistami</span></label>
+        <div class="row">
+          <button class="btn" id="bCacheClear" type="button" data-i18n="cache_clear">Wyczyść pamięć wyszukiwań</button>
+          <span class="hint" id="cacheCount" style="margin:0"></span>
+        </div>
+        <p class="hint" data-i18n="set_hint4"></p>
+        <p class="hint" style="margin-top:14px"><strong data-i18n="set_pls_title">Playlisty z YouTube</strong></p>
+        <label class="chk"><input type="checkbox" id="optPls"> <span data-i18n="opt_pls">Pokaż wyszukiwanie playlist YouTube</span></label>
       </details>
     </div>
   </main>
@@ -349,7 +386,7 @@ details[open] summary { margin-bottom: 10px; }
   var $ = function (s) { return document.querySelector(s); };
 
   /* ---------- pamięć lokalna ---------- */
-  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode", compact: "wis_compact", curlist: "wis_curlist" };
+  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode", compact: "wis_compact", curlist: "wis_curlist", ahead: "wis_ahead", par: "wis_par", cache: "wis_cache", sc: "wis_sc", pls: "wis_pls", plsopen: "wis_plsopen" };
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
@@ -386,6 +423,13 @@ details[open] summary { margin-bottom: 10px; }
       fb_audius: "Audius: pełne utwory, ale głównie niezależni artyści",
       fb_itunes: "Apple iTunes: tylko 30-sekundowe fragmenty, za to ogromny katalog",
       set_hint3: "Utwory z tych serwisów grają bez teledysku, z okładką zamiast obrazu.",
+      set_speed_title: "Szybkość wyszukiwania", opt_ahead: "Szukaj z wyprzedzeniem", opt_all: "wszystkie", opt_par: "Wyszukiwań naraz",
+      opt_cache: "Pamiętaj wyniki wyszukiwań między playlistami", cache_clear: "Wyczyść pamięć wyszukiwań", cache_count: "Zapamiętane frazy: {n}", cache_cleared: "Wyczyszczono pamięć wyszukiwań.",
+      set_pls_title: "Playlisty z YouTube", opt_pls: "Pokaż wyszukiwanie playlist YouTube",
+      pls_summary: "Szukaj playlisty na YouTube", pls_ph: "Fraza, np. Pink Floyd best of", pls_go: "Szukaj",
+      pls_searching: "Szukam playlist…", pls_none: "Nie znaleziono playlist.", pls_fail: "Nie udało się wyszukać playlist: {e}",
+      pls_load: "Wczytaj", pls_add: "Dodaj do kolejki", pls_by: "{a}", pls_n: "{n}",
+      set_hint4: "Więcej utworów szukanych naraz skraca czekanie, ale darmowe serwery częściej odmawiają, a klucz API szybciej zużywa dzienny limit (jedno wyszukiwanie to 100 z 10 000 jednostek). Pamięć wyszukiwań działa osobno od zapisanych playlist: nie zmienia ich, a jej wyczyszczenie niczego z nich nie usuwa.",
       drop_hint: "Upuść pliki lub foldery, aby dodać je do kolejki",
       theme_light: "☀ Jasny motyw", theme_dark: "☾ Ciemny motyw",
       now_none: "Nic nie gra", now_hint: "Wklej listę po prawej i wybierz „Wczytaj”.",
@@ -397,12 +441,13 @@ details[open] summary { margin-bottom: 10px; }
       err_play: "nie można odtworzyć", err_search: "Błąd wyszukiwania",
       q_empty: "Kolejka jest pusta. Wklej listę utworów albo wczytaj zapisaną playlistę.",
       q_count: "Kolejka ({n})", q_title: "Kolejka",
-      act_up: "Przesuń wyżej", act_down: "Przesuń niżej", act_alt: "Inna wersja", act_del: "Usuń z kolejki", compact_t: "Zwarty widok kolejki",
+      act_up: "Przesuń wyżej", act_down: "Przesuń niżej", act_alt: "Inna wersja", act_del: "Usuń z kolejki", fold_all_t: "Zwiń wszystkie belki", unfold_all_t: "Rozwiń wszystkie belki", compact_t: "Zwarty widok kolejki",
       mute_t: "Wycisz (M)", sleep_left: "zostało {t}", sleep_label: "Wyłącz po", sleep_off: "Wyłączony", sleep_end: "Po tym utworze",
       sleep_done: "Timer uśpienia: muzyka wyłączona.", flt_ph: "Filtruj kolejkę…", flt_none: "Nic nie pasuje do filtra.",
       undo: "Cofnij", undo_track: "Usunięto utwór.", undo_group: "Usunięto folder „{n}”.", undo_clear: "Wyczyszczono kolejkę.",
       act_fold: "Zwiń lub rozwiń folder", act_gup: "Przesuń folder wyżej", act_gdown: "Przesuń folder niżej", act_gdel: "Usuń cały folder z kolejki",
       modes_aria: "Tryby odtwarzania", mode_shuf: "Losowo", mode_loop: "Zapętlaj", mode_next: "Kolejna playlista",
+      mode_one: "Utwór", mode_one_t: "Po zakończeniu utworu zagraj go ponownie",
       mode_shuf_t: "Odtwarzaj utwory z kolejki w losowej kolejności",
       mode_loop_t: "Po ostatnim utworze zacznij od początku",
       mode_next_t: "Po ostatnim utworze wczytaj następną zapisaną playlistę",
@@ -467,6 +512,13 @@ details[open] summary { margin-bottom: 10px; }
       fb_audius: "Audius: full tracks, but mostly independent artists",
       fb_itunes: "Apple iTunes: only 30-second previews, but a huge catalog",
       set_hint3: "Tracks from these services play without video, with cover art instead.",
+      set_speed_title: "Search speed", opt_ahead: "Search ahead", opt_all: "all", opt_par: "Searches at once",
+      opt_cache: "Remember search results across playlists", cache_clear: "Clear search memory", cache_count: "Remembered phrases: {n}", cache_cleared: "Search memory cleared.",
+      set_pls_title: "YouTube playlists", opt_pls: "Show YouTube playlist search",
+      pls_summary: "Search YouTube for a playlist", pls_ph: "Phrase, e.g. Pink Floyd best of", pls_go: "Search",
+      pls_searching: "Searching playlists…", pls_none: "No playlists found.", pls_fail: "Playlist search failed: {e}",
+      pls_load: "Load", pls_add: "Add to queue", pls_by: "{a}", pls_n: "{n}",
+      set_hint4: "Searching more tracks at once cuts waiting, but the free servers refuse more often and an API key uses up its daily quota faster (one search costs 100 of 10,000 units). Search memory is separate from saved playlists: it doesn't change them, and clearing it removes nothing from them.",
       drop_hint: "Drop files or folders to add them to the queue",
       theme_light: "☀ Light theme", theme_dark: "☾ Dark theme",
       now_none: "Nothing playing", now_hint: "Paste a list on the right and choose “Load”.",
@@ -478,12 +530,13 @@ details[open] summary { margin-bottom: 10px; }
       err_play: "can't play", err_search: "Search error",
       q_empty: "The queue is empty. Paste a list of tracks or load a saved playlist.",
       q_count: "Queue ({n})", q_title: "Queue",
-      act_up: "Move up", act_down: "Move down", act_alt: "Another version", act_del: "Remove from queue", compact_t: "Compact queue view",
+      act_up: "Move up", act_down: "Move down", act_alt: "Another version", act_del: "Remove from queue", fold_all_t: "Collapse all groups", unfold_all_t: "Expand all groups", compact_t: "Compact queue view",
       mute_t: "Mute (M)", sleep_left: "{t} left", sleep_label: "Turn off after", sleep_off: "Off", sleep_end: "After this track",
       sleep_done: "Sleep timer: music turned off.", flt_ph: "Filter the queue…", flt_none: "Nothing matches the filter.",
       undo: "Undo", undo_track: "Track removed.", undo_group: "Folder “{n}” removed.", undo_clear: "Queue cleared.",
       act_fold: "Collapse or expand folder", act_gup: "Move folder up", act_gdown: "Move folder down", act_gdel: "Remove the whole folder from the queue",
       modes_aria: "Playback modes", mode_shuf: "Shuffle", mode_loop: "Repeat", mode_next: "Next playlist",
+      mode_one: "Repeat track", mode_one_t: "Play the current track again when it ends",
       mode_shuf_t: "Play the queue in random order",
       mode_loop_t: "After the last track, start again from the beginning",
       mode_next_t: "After the last track, load the next saved playlist",
@@ -543,6 +596,7 @@ details[open] summary { margin-bottom: 10px; }
     each("[data-i18n]", function (el) { el.textContent = tr(el.getAttribute("data-i18n")); });
     each("[data-i18n-html]", function (el) { el.innerHTML = tr(el.getAttribute("data-i18n-html")); });
     each("[data-i18n-ph]", function (el) { el.placeholder = tr(el.getAttribute("data-i18n-ph")); });
+    paintSc();
     each("[data-i18n-title]", function (el) { el.title = tr(el.getAttribute("data-i18n-title")); });
     each("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", tr(el.getAttribute("data-i18n-aria"))); });
     each("[data-lang]", function (el) { el.setAttribute("aria-pressed", el.getAttribute("data-lang") === LANG ? "true" : "false"); });
@@ -560,7 +614,7 @@ details[open] summary { margin-bottom: 10px; }
   });
 
   /* ---------- stan ---------- */
-  var mode = (function () { var m = store.get(KEYS.mode, null) || {}; return { shuf: !!m.shuf, loop: !!m.loop, nextpl: !!m.nextpl && !m.loop }; })();
+  var mode = (function () { var m = store.get(KEYS.mode, null) || {}; return { shuf: !!m.shuf, loop: !!m.loop, one: !!m.one && !m.loop, nextpl: !!m.nextpl && !m.loop && !m.one }; })();
   var shufPlayed = new WeakSet();   // utwory już zagrane w bieżącym losowaniu
   var hist = [];                    // historia dla „Poprzedni” w trybie losowym
   var dirty = true;                 // w kolejce są zmiany, których nie ma w zapisanej playliście
@@ -1376,6 +1430,97 @@ details[open] summary { margin-bottom: 10px; }
     return searchMany(q).then(function (l) { return (l && l[0]) || null; });
   }
 
+  /* ---------- wyszukiwanie playlist ---------- */
+  function searchPlApi(q, key) {
+    var url = "https://www.googleapis.com/youtube/v3/search?part=snippet&type=playlist&maxResults=10&q=" +
+      encodeURIComponent(q) + "&key=" + encodeURIComponent(key);
+    return timedFetch(url, 10000).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.error) {
+        var reason = j.error.errors && j.error.errors[0] && j.error.errors[0].reason;
+        throw new Error(reason === "quotaExceeded" ? tr("e_quota") : (j.error.message || tr("e_api")));
+      }
+      return (j.items || []).filter(function (it) { return it.id && it.id.playlistId; })
+        .map(function (it) { return { id: it.id.playlistId, title: decodeHtml(it.snippet.title), by: it.snippet.channelTitle || "", n: null }; });
+    });
+  }
+  function searchPlFreeOne(inst, q) {
+    var url = inst.type === "piped"
+      ? inst.base + "/search?q=" + encodeURIComponent(q) + "&filter=playlists"
+      : inst.base + "/api/v1/search?q=" + encodeURIComponent(q) + "&type=playlist";
+    return timedFetch(url, 7000).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (inst.type === "piped") {
+        return (j.items || []).filter(function (x) { return x.url && /[?&]list=[\w-]+/.test(x.url); }).slice(0, 10)
+          .map(function (x) { return { id: x.url.match(/[?&]list=([\w-]+)/)[1], title: x.name || "", by: x.uploaderName || "", n: x.videos > 0 ? x.videos : null }; });
+      }
+      return (Array.isArray(j) ? j : []).filter(function (x) { return x.playlistId; }).slice(0, 10)
+        .map(function (x) { return { id: x.playlistId, title: x.title || "", by: x.author || "", n: x.videoCount > 0 ? x.videoCount : null }; });
+    });
+  }
+  function searchPlaylists(q) {
+    var key = store.get(KEYS.api, "");
+    if (key) return searchPlApi(q, key);
+    var order = FREE.slice(freeOk).concat(FREE.slice(0, freeOk)), i = 0;
+    function next() {
+      if (i >= order.length) throw new Error(tr("e_search_down"));
+      var inst = order[i++];
+      return searchPlFreeOne(inst, q).then(function (res) { freeOk = FREE.indexOf(inst); return res; }, next);
+    }
+    return Promise.resolve().then(next);
+  }
+
+  /* ---------- pamięć wyszukiwań (osobna od zapisanych playlist) ---------- */
+  var scMap = new Map();
+  (function () {
+    var a = store.get(KEYS.sc, []);
+    if (Array.isArray(a)) a.forEach(function (e) { if (e && e.k && e.v && e.v.vid) scMap.set(e.k, e.v); });
+  })();
+  var scTimer = null;
+  function scOn() { return store.get(KEYS.cache, false) === true; }
+  function scKey(q) { return String(q || "").trim().toLowerCase().replace(/\s+/g, " "); }
+  function paintSc() { if (scMap && $("#cacheCount")) $("#cacheCount").textContent = tr("cache_count", { n: scMap.size }); }
+  function scSave() {
+    clearTimeout(scTimer);
+    scTimer = setTimeout(function () {
+      var arr = []; scMap.forEach(function (v, k) { arr.push({ k: k, v: v }); });
+      store.set(KEYS.sc, arr); paintSc();
+    }, 400);
+  }
+  function scPut(q, r) {
+    if (!scOn() || !r || r.src !== "yt" || !r.vid) return;
+    var k = scKey(q); if (!k) return;
+    scMap.delete(k); scMap.set(k, { vid: r.vid, title: r.title || null });
+    while (scMap.size > 1000) scMap.delete(scMap.keys().next().value);
+    scSave();
+  }
+  function scGet(t) { return (scOn() && !t.skipYt) ? (scMap.get(scKey(t.q)) || null) : null; }
+
+  /* ---------- wyszukiwanie z wyprzedzeniem ---------- */
+  var prefToken = 0;
+  function optNum(key, def) { var v = parseInt(store.get(key, def), 10); return v > 0 ? v : def; }
+  function prefetchAhead(at) {
+    var ahead = store.get(KEYS.ahead, 1), end = (ahead === "all") ? tracks.length : Math.min(tracks.length, at + 1 + optNum(KEYS.ahead, 1));
+    var list = [];
+    for (var j = at + 1; j < end; j++) {
+      var t = tracks[j];
+      if (t && !isReady(t) && !t.local && t.status !== "err") list.push(t);
+    }
+    if (!list.length) return;
+    var my = ++prefToken, par = optNum(KEYS.par, 1), stop = false;
+    var worker = function () {
+      if (stop || my !== prefToken || !list.length) return Promise.resolve();
+      var t = list.shift(), ix = tracks.indexOf(t);
+      if (ix < 0) return worker();
+      return resolve(ix).then(function () {
+        if (t.fatal) { stop = true; return; }
+        return new Promise(function (r) { setTimeout(r, 120); }).then(worker);
+      });
+    };
+    for (var w = 0; w < par; w++) worker();
+  }
+
   function resolve(i) {
     var t = tracks[i];
     if (!t) return Promise.resolve(null);
@@ -1383,9 +1528,15 @@ details[open] summary { margin-bottom: 10px; }
     if (isReady(t)) return Promise.resolve(t);
     if (t.status === "err") return Promise.resolve(null);
     if (t.pending) return t.pending;
+    var hit = scGet(t);
+    if (hit) {
+      applySource(t, { src: "yt", vid: hit.vid, title: hit.title });
+      paintTrack(t); persistLast();
+      return Promise.resolve(t);
+    }
     t.status = "search"; t.errKey = null; paintTrack(t);
     t.pending = findSource(t).then(function (r) {
-      if (r) applySource(t, r);
+      if (r) { applySource(t, r); scPut(t.q, r); }
       else { t.status = "err"; t.err = null; t.errKey = "err_noresults"; }
     }, function (e) {
       t.status = "err"; t.err = e.message || null; t.errKey = e.message ? null : "err_search"; t.fatal = !!e.fatal;
@@ -1712,6 +1863,7 @@ details[open] summary { margin-bottom: 10px; }
       if (!pick) { stK("alt_none", null, "warn"); toast(tr("alt_none")); return; }
       t.tried.push(pick.id);
       applySource(t, { src: "yt", vid: pick.id, title: pick.title });
+      scPut(t.q, { src: "yt", vid: pick.id, title: pick.title });
       t.fbTried = false; t.skipYt = false;
       persistLast();
       var at = tracks.indexOf(t);
@@ -1981,7 +2133,7 @@ details[open] summary { margin-bottom: 10px; }
     q.scrollTop = keep;
     var ttl = curListName ? curListName + " (" + tracks.length + ")" : (tracks.length ? tr("q_count", { n: tracks.length }) : tr("q_title"));
     $("#qTitle").textContent = ttl; $("#qTitle").title = ttl;
-    paintSaveBtn();
+    paintSaveBtn(); paintFoldBtn();
     updateMissingBar();
   }
 
@@ -2074,6 +2226,19 @@ details[open] summary { margin-bottom: 10px; }
   function persistLast() {
     store.set(KEYS.last, tracks.map(toSaved));
     store.set(KEYS.curlist, { name: curListName, dirty: dirty });
+  }
+  function allGroups() {
+    var out = [];
+    tracks.forEach(function (t) { if (t.g && out.indexOf(t.g) < 0) out.push(t.g); });
+    return out;
+  }
+  function paintFoldBtn() {
+    var gs = allGroups(), b = $("#bFoldAll");
+    b.hidden = !gs.length;
+    var anyOpen = gs.some(function (g) { return !g.collapsed; });
+    b.setAttribute("data-state", anyOpen ? "collapse" : "expand");
+    var tx = tr(anyOpen ? "fold_all_t" : "unfold_all_t");
+    b.title = tx; b.setAttribute("aria-label", tx);
   }
   function paintSaveBtn() { $("#bSave").classList.toggle("primary", tracks.length > 0 && dirty); }
   function markDirty() { dirty = true; paintSaveBtn(); store.set(KEYS.curlist, { name: curListName, dirty: dirty }); }
@@ -2178,7 +2343,7 @@ details[open] summary { margin-bottom: 10px; }
       setStatus("");
       startTrack(rt);
       var at = tracks.indexOf(trk);
-      if (at >= 0 && at + 1 < tracks.length) resolve(at + 1);
+      if (at >= 0 && at + 1 < tracks.length) prefetchAhead(at);
       paintState();
     });
   }
@@ -2259,9 +2424,21 @@ details[open] summary { margin-bottom: 10px; }
     var i = pickNext();
     if (i < 0) endOfList(); else goTo(i);
   }
+  // powtarzanie jednego utworu: ten sam film lub plik od początku, bez ponownego szukania
+  function restartCurrent() {
+    try {
+      if (engine === "audio") {
+        audio.currentTime = 0;
+        var pr = audio.play();
+        if (pr && pr.catch) pr.catch(function () { playIndex(idx, 1, 0); });
+      } else if (player && player.seekTo) { player.seekTo(0, true); player.playVideo(); }
+      else playIndex(idx, 1, 0);
+    } catch (e) { playIndex(idx, 1, 0); }
+  }
   function playNext(auto) {
     if (!tracks.length) return;
     if (auto && sleepGate()) return;
+    if (auto && mode.one && tracks[idx]) { restartCurrent(); return; }
     var i = pickNext();
     if (i < 0) { if (auto) endOfList(); return; }
     goTo(i);
@@ -2278,17 +2455,32 @@ details[open] summary { margin-bottom: 10px; }
     playIndex(Math.max(idx - 1, 0), -1, 0);
   }
 
+  var PATH_LOOP = "M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z";
+  var PATH_ONE = PATH_LOOP + "m-4-2V9h-1l-2 1v1h1.5v4z";
   function paintModes() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (b) {
-      b.setAttribute("aria-pressed", mode[b.getAttribute("data-mode")] ? "true" : "false");
+      var k = b.getAttribute("data-mode");
+      b.setAttribute("aria-pressed", (k === "loop" ? (mode.loop || mode.one) : mode[k]) ? "true" : "false");
     });
+    var lb = document.querySelector('[data-mode="loop"]'), sp = lb.querySelector("span");
+    sp.setAttribute("data-i18n", mode.one ? "mode_one" : "mode_loop");
+    sp.textContent = tr(mode.one ? "mode_one" : "mode_loop");
+    lb.setAttribute("data-i18n-title", mode.one ? "mode_one_t" : "mode_loop_t");
+    lb.title = tr(mode.one ? "mode_one_t" : "mode_loop_t");
+    lb.querySelector("path").setAttribute("d", mode.one ? PATH_ONE : PATH_LOOP);
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (b) {
     b.addEventListener("click", function () {
       var k = b.getAttribute("data-mode");
-      mode[k] = !mode[k];
-      if (k === "loop" && mode.loop) mode.nextpl = false;
-      if (k === "nextpl" && mode.nextpl) mode.loop = false;
+      if (k === "loop") {            // wyłączony → zapętlaj kolejkę → powtarzaj utwór → wyłączony
+        if (!mode.loop && !mode.one) mode.loop = true;
+        else if (mode.loop) { mode.loop = false; mode.one = true; }
+        else mode.one = false;
+        if (mode.loop || mode.one) mode.nextpl = false;
+      } else {
+        mode[k] = !mode[k];
+        if (k === "nextpl" && mode.nextpl) { mode.loop = false; mode.one = false; }
+      }
       if (k === "shuf") { shufPlayed = new WeakSet(); hist = []; if (tracks[idx]) shufPlayed.add(tracks[idx]); }
       store.set(KEYS.mode, mode);
       paintModes();
@@ -2308,6 +2500,11 @@ details[open] summary { margin-bottom: 10px; }
     if (e.clientX > r.right - 26 && e.clientY > r.bottom - 26) {
       this.style.maxHeight = "90vh"; this.style.minHeight = "120px";
     }
+  });
+  $("#bFoldAll").addEventListener("click", function () {
+    var gs = allGroups(), collapse = gs.some(function (g) { return !g.collapsed; });
+    gs.forEach(function (g) { g.collapsed = collapse; g.autoOpened = false; });
+    renderQueue(); persistLast();
   });
   function paintCompact() {
     var on = store.get(KEYS.compact, false) === true;
@@ -2402,8 +2599,8 @@ details[open] summary { margin-bottom: 10px; }
   /* ---------- wczytywanie listy ---------- */
   var listBusy = false;
   // wczytuje wklejony tekst; linki do playlist YouTube są po drodze zamieniane na utwory
-  async function readPasted() {
-    var list = parseList($("#paste").value);
+  async function readPasted(src) {
+    var list = src || parseList($("#paste").value);
     if (!list.length) { stK("paste_none", null, "warn"); return null; }
     var notes = [];
     if (list.some(function (x) { return x.plist; })) {
@@ -2418,17 +2615,18 @@ details[open] summary { margin-bottom: 10px; }
     }
     return { list: list, notes: notes };
   }
-  async function loadFromText(autoplay) {
+  async function loadFromText(autoplay, src, nameHint) {
     if (listBusy) return;
     listBusy = true;
     try {
-      var got = await readPasted();
+      var got = await readPasted(src);
       if (!got) return;
       var list = got.list;
       token++;
       disposeTracks(tracks);
       resetOrder(); curListName = null; dirty = true;
       tracks = list; idx = -1; stopped = true; playing = false; failStreak = 0;
+      if (nameHint) $("#plName").value = nameHint;
       renderQueue(); persistLast(); paintState();
       var nn = got.notes.join(" "), cnt = list.length;
       setStatus(function () { return tr("loaded", { c: nTracks(cnt) }) + (nn ? " " + nn : ""); }, nn ? "warn" : "");
@@ -2437,11 +2635,11 @@ details[open] summary { margin-bottom: 10px; }
     } finally { listBusy = false; }
   }
   // dopisuje utwory na koniec kolejki, nie przerywając tego, co gra
-  async function appendFromText() {
+  async function appendFromText(src) {
     if (listBusy) return;
     listBusy = true;
     try {
-      var got = await readPasted();
+      var got = await readPasted(src);
       if (!got) return;
       tracks = tracks.concat(got.list);
       dirty = true;
@@ -2451,7 +2649,59 @@ details[open] summary { margin-bottom: 10px; }
       fillTitles(got.list);
     } finally { listBusy = false; }
   }
-  $("#bAppend").addEventListener("click", appendFromText);
+  $("#bAppend").addEventListener("click", function () { appendFromText(); });
+
+  /* ---------- szukanie playlist: interfejs ---------- */
+  function plsOn() { return store.get(KEYS.pls, false) === true; }
+  function paintPls() {
+    var on = plsOn(), d = $("#plSearch");
+    d.hidden = !on;
+    if (!on) { $("#plsRes").innerHTML = ""; $("#plsMsg").hidden = true; }
+  }
+  function plsMsg(text) { var m = $("#plsMsg"); m.textContent = text || ""; m.hidden = !text; }
+  function plsItem(it) {
+    var li = document.createElement("li");
+    var nm = document.createElement("div"); nm.className = "nm";
+    nm.appendChild(document.createTextNode(it.title || "YouTube"));
+    var meta = [it.by, it.n ? nTracks(it.n) : ""].filter(Boolean).join(" · ");
+    if (meta) { var sm = document.createElement("small"); sm.textContent = meta; nm.appendChild(sm); }
+    var acts = document.createElement("div"); acts.className = "acts";
+    function mk(key, fn) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = tr(key);
+      b.addEventListener("click", fn); acts.appendChild(b);
+    }
+    var mkList = function () { return [{ q: "YouTube playlist", vid: null, title: null, status: "pending", plist: it.id }]; };
+    mk("pls_load", function () { loadFromText(true, mkList(), it.title); });
+    mk("pls_add", function () { appendFromText(mkList()); });
+    li.appendChild(nm); li.appendChild(acts);
+    return li;
+  }
+  var plsBusy = false;
+  async function plsSearch() {
+    var q = $("#plsQ").value.trim();
+    if (q.length < 2 || plsBusy) return;
+    plsBusy = true; $("#plsGo").disabled = true;
+    var ul = $("#plsRes"); ul.innerHTML = ""; plsMsg(tr("pls_searching"));
+    try {
+      var res = await searchPlaylists(q);
+      if (!plsOn()) return;
+      plsMsg(res.length ? "" : tr("pls_none"));
+      res.forEach(function (it) { ul.appendChild(plsItem(it)); });
+    } catch (e) {
+      plsMsg(tr("pls_fail", { e: e.message || "?" }));
+    } finally { plsBusy = false; $("#plsGo").disabled = false; }
+  }
+  $("#plsGo").addEventListener("click", plsSearch);
+  $("#plsQ").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); plsSearch(); } });
+  $("#plSearch").addEventListener("toggle", function () { store.set(KEYS.plsopen, this.open); });
+  $("#optPls").checked = plsOn();
+  $("#optPls").addEventListener("change", function () {
+    store.set(KEYS.pls, this.checked);
+    paintPls();
+    if (this.checked) { $("#plSearch").open = true; }
+  });
+  $("#plSearch").open = store.get(KEYS.plsopen, false) === true;
+  paintPls();
   $("#bClearPaste").addEventListener("click", function () { var ta = $("#paste"); ta.value = ""; ta.focus(); });
   $("#bLoad").addEventListener("click", function () { loadFromText(true); });
   $("#bLoadOnly").addEventListener("click", function () { loadFromText(false); });
@@ -2459,17 +2709,23 @@ details[open] summary { margin-bottom: 10px; }
   $("#bResolveAll").addEventListener("click", function () {
     if (!tracks.length) return;
     var btn = this; btn.disabled = true;
-    var i = 0;
-    (function step() {
-      while (i < tracks.length && (isReady(tracks[i]) || tracks[i].local || tracks[i].status === "err")) i++;
-      if (i >= tracks.length) { btn.disabled = false; btn.textContent = tr("b_resolveall"); stK("search_done"); return; }
-      btn.textContent = tr("resolve_prog", { i: i + 1, n: tracks.length });
-      var cur = i;
-      resolve(cur).then(function () {
-        if (tracks[cur] && tracks[cur].fatal) { btn.disabled = false; btn.textContent = tr("b_resolveall"); setStatus(errText(tracks[cur]), "err"); return; }
-        setTimeout(step, 120);
+    var list = tracks.filter(function (t) { return !isReady(t) && !t.local && t.status !== "err"; });
+    var total = list.length, started = 0, par = optNum(KEYS.par, 1), stop = false;
+    var finish = function () { btn.disabled = false; btn.textContent = tr("b_resolveall"); };
+    if (!total) { finish(); stK("search_done"); return; }
+    var worker = function () {
+      if (stop || !list.length) return Promise.resolve();
+      var t = list.shift(); started++;
+      btn.textContent = tr("resolve_prog", { i: started, n: total });
+      var ix = tracks.indexOf(t);
+      if (ix < 0) return worker();
+      return resolve(ix).then(function () {
+        if (t.fatal) { stop = true; setStatus(errText(t), "err"); return; }
+        return new Promise(function (r) { setTimeout(r, 120); }).then(worker);
       });
-    })();
+    };
+    var ws = []; for (var w = 0; w < par; w++) ws.push(worker());
+    Promise.all(ws).then(function () { finish(); if (!stop) stK("search_done"); });
   });
 
   $("#bClear").addEventListener("click", function () {
@@ -2482,10 +2738,10 @@ details[open] summary { margin-bottom: 10px; }
     }
     b.classList.remove("armed"); b.textContent = tr("b_clearq");
     var wasList = curListName, all = tracks;
-    doStop(); disposeTracks(tracks); tracks = []; idx = -1; resetOrder(); curListName = null; dirty = true;
+    doStop(); disposeTracks(tracks); tracks = []; idx = -1; resetOrder(); curListName = null; dirty = true; $("#plName").value = "";
     renderQueue(); persistLast(); paintState();
     stK("q_cleared");
-    offerUndo(tr("undo_clear"), function () { restoreItems(all.map(function (t, k) { return { t: t, i: k }; }), wasList); });
+    offerUndo(tr("undo_clear"), function () { if (wasList) $("#plName").value = wasList; restoreItems(all.map(function (t, k) { return { t: t, i: k }; }), wasList); });
   });
 
   /* ---------- zapisane playlisty ---------- */
@@ -2641,6 +2897,16 @@ details[open] summary { margin-bottom: 10px; }
   var fbInit = fbSettings();
   $("#fbAudius").checked = fbInit.audius;
   $("#fbItunes").checked = fbInit.itunes;
+  $("#optAhead").value = String(store.get(KEYS.ahead, 1));
+  $("#optPar").value = String(store.get(KEYS.par, 1));
+  $("#optCache").checked = scOn();
+  $("#optAhead").addEventListener("change", function () { store.set(KEYS.ahead, this.value === "all" ? "all" : Number(this.value)); });
+  $("#optPar").addEventListener("change", function () { store.set(KEYS.par, Number(this.value)); });
+  $("#optCache").addEventListener("change", function () { store.set(KEYS.cache, this.checked); });
+  $("#bCacheClear").addEventListener("click", function () {
+    scMap.clear(); store.set(KEYS.sc, []); paintSc(); toast(tr("cache_cleared"));
+  });
+  paintSc();
   function saveFb() { store.set(KEYS.fb, { audius: $("#fbAudius").checked, itunes: $("#fbItunes").checked }); }
   $("#fbAudius").addEventListener("change", saveFb);
   $("#fbItunes").addEventListener("change", saveFb);
