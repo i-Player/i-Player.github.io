@@ -120,7 +120,7 @@ label.chk input { margin-top: 4px; accent-color: var(--accent); }
 
 /* kolejka */
 .qhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-.queue { list-style: none; margin: 0; padding: 0; max-height: 440px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+.queue { resize: vertical; list-style: none; margin: 0; padding: 0; max-height: 440px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
 .queue li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 8px 6px 10px; border-bottom: 1px solid var(--line); cursor: pointer; min-width: 0; }
 .queue li:last-child { border-bottom: 0; }
 .queue li:hover { background: var(--surface-2); }
@@ -151,6 +151,14 @@ label.chk input { margin-top: 4px; accent-color: var(--accent); }
 .queue li.ing { padding-left: 22px; }
 .queue .fico { width: 1.05em; height: 1.05em; fill: var(--accent); vertical-align: -0.15em; margin-right: 6px; }
 .queue li.hid { display: none; }
+.qtl { display: flex; align-items: center; gap: 10px; }
+#bCompact { padding: 4px 8px; display: inline-flex; align-items: center; }
+#bCompact svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+.queue.compact li { padding-top: 1px; padding-bottom: 1px; gap: 6px; }
+.queue.compact .tt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+.queue.compact .tt small { display: inline; margin-left: 10px; }
+.queue.compact .ib { width: 26px; height: 26px; font-size: 0.7rem; }
+.queue.compact { font-size: 0.92rem; }
 
 /* zapisane */
 .saved { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
@@ -278,7 +286,10 @@ details[open] summary { margin-bottom: 10px; }
 
     <div class="card">
       <div class="qhead">
-        <h2 id="qTitle">Kolejka</h2>
+        <div class="qtl">
+          <h2 id="qTitle">Kolejka</h2>
+          <button class="btn tog" id="bCompact" type="button" aria-pressed="false" data-i18n-title="compact_t" data-i18n-aria="compact_t" aria-label="Zwarty widok kolejki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zm0 4h18v2H3zm0 4h18v2H3zm0 4h18v2H3z"/></svg></button>
+        </div>
         <div class="row" style="margin:0">
           <button class="btn" id="bResolveAll" data-i18n="b_resolveall">Wyszukaj wszystkie teraz</button>
           <button class="btn danger" id="bClear" data-i18n="b_clearq">Wyczyść kolejkę</button>
@@ -337,7 +348,7 @@ details[open] summary { margin-bottom: 10px; }
   var $ = function (s) { return document.querySelector(s); };
 
   /* ---------- pamięć lokalna ---------- */
-  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode" };
+  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode", compact: "wis_compact" };
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
@@ -385,7 +396,7 @@ details[open] summary { margin-bottom: 10px; }
       err_play: "nie można odtworzyć", err_search: "Błąd wyszukiwania",
       q_empty: "Kolejka jest pusta. Wklej listę utworów albo wczytaj zapisaną playlistę.",
       q_count: "Kolejka ({n})", q_title: "Kolejka",
-      act_up: "Przesuń wyżej", act_down: "Przesuń niżej", act_alt: "Inna wersja", act_del: "Usuń z kolejki",
+      act_up: "Przesuń wyżej", act_down: "Przesuń niżej", act_alt: "Inna wersja", act_del: "Usuń z kolejki", compact_t: "Zwarty widok kolejki",
       mute_t: "Wycisz (M)", sleep_left: "zostało {t}", sleep_label: "Wyłącz po", sleep_off: "Wyłączony", sleep_end: "Po tym utworze",
       sleep_done: "Timer uśpienia: muzyka wyłączona.", flt_ph: "Filtruj kolejkę…", flt_none: "Nic nie pasuje do filtra.",
       undo: "Cofnij", undo_track: "Usunięto utwór.", undo_group: "Usunięto folder „{n}”.", undo_clear: "Wyczyszczono kolejkę.",
@@ -466,7 +477,7 @@ details[open] summary { margin-bottom: 10px; }
       err_play: "can't play", err_search: "Search error",
       q_empty: "The queue is empty. Paste a list of tracks or load a saved playlist.",
       q_count: "Queue ({n})", q_title: "Queue",
-      act_up: "Move up", act_down: "Move down", act_alt: "Another version", act_del: "Remove from queue",
+      act_up: "Move up", act_down: "Move down", act_alt: "Another version", act_del: "Remove from queue", compact_t: "Compact queue view",
       mute_t: "Mute (M)", sleep_left: "{t} left", sleep_label: "Turn off after", sleep_off: "Off", sleep_end: "After this track",
       sleep_done: "Sleep timer: music turned off.", flt_ph: "Filter the queue…", flt_none: "Nothing matches the filter.",
       undo: "Undo", undo_track: "Track removed.", undo_group: "Folder “{n}” removed.", undo_clear: "Queue cleared.",
@@ -1871,6 +1882,7 @@ details[open] summary { margin-bottom: 10px; }
     var tt = li.children[1];
     tt.textContent = "";
     tt.appendChild(document.createTextNode(t.q));
+    tt.title = t.q + (t.title && t.title !== t.q ? " — " + t.title : "");
     if (t.title && t.title !== t.q) {
       var sm = document.createElement("small"); sm.textContent = t.title; tt.appendChild(sm);
     }
@@ -2269,6 +2281,23 @@ details[open] summary { margin-bottom: 10px; }
   $("#bNext").addEventListener("click", function () { playNext(false); });
   $("#bPrev").addEventListener("click", playPrev);
 
+  // uchwyt w prawym dolnym rogu: przy pierwszym złapaniu zdejmujemy limit 440 px (po odświeżeniu strony wysokość wraca do domyślnej)
+  $("#queue").addEventListener("pointerdown", function (e) {
+    var r = this.getBoundingClientRect();
+    if (e.clientX > r.right - 26 && e.clientY > r.bottom - 26) {
+      this.style.maxHeight = "90vh"; this.style.minHeight = "120px";
+    }
+  });
+  function paintCompact() {
+    var on = store.get(KEYS.compact, false) === true;
+    $("#queue").classList.toggle("compact", on);
+    $("#bCompact").setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  $("#bCompact").addEventListener("click", function () {
+    store.set(KEYS.compact, !(store.get(KEYS.compact, false) === true));
+    paintCompact();
+  });
+  paintCompact();
   $("#qFilter").addEventListener("input", function () { filterQ = norm(this.value.trim()); renderQueue(); });
   $("#qFilter").addEventListener("keydown", function (e) { if (e.key === "Escape") { this.value = ""; filterQ = ""; renderQueue(); } });
 
