@@ -151,7 +151,8 @@ label.chk input { margin-top: 4px; accent-color: var(--accent); }
 .queue li.ing { padding-left: 22px; }
 .queue .fico { width: 1.05em; height: 1.05em; fill: var(--accent); vertical-align: -0.15em; margin-right: 6px; }
 .queue li.hid { display: none; }
-.qtl { display: flex; align-items: center; gap: 10px; }
+.qtl { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
+#qTitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28ch; }
 #bCompact { padding: 4px 8px; display: inline-flex; align-items: center; }
 #bCompact svg { width: 1.1em; height: 1.1em; fill: currentColor; }
 .queue.compact li { padding-top: 1px; padding-bottom: 1px; gap: 6px; }
@@ -287,8 +288,8 @@ details[open] summary { margin-bottom: 10px; }
     <div class="card">
       <div class="qhead">
         <div class="qtl">
-          <h2 id="qTitle">Kolejka</h2>
           <button class="btn tog" id="bCompact" type="button" aria-pressed="false" data-i18n-title="compact_t" data-i18n-aria="compact_t" aria-label="Zwarty widok kolejki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zm0 4h18v2H3zm0 4h18v2H3zm0 4h18v2H3z"/></svg></button>
+          <h2 id="qTitle">Kolejka</h2>
         </div>
         <div class="row" style="margin:0">
           <button class="btn" id="bResolveAll" data-i18n="b_resolveall">Wyszukaj wszystkie teraz</button>
@@ -306,7 +307,7 @@ details[open] summary { margin-bottom: 10px; }
       <p class="hint" data-i18n="q_hint"></p>
       <div class="row">
         <input type="text" id="plName" data-i18n-ph="pl_name_ph" data-i18n-aria="pl_name_ph" placeholder="Nazwa playlisty do zapisania" aria-label="Nazwa playlisty">
-        <button class="btn primary" id="bSave" data-i18n="b_save">Zapisz playlistę</button>
+        <button class="btn" id="bSave" data-i18n="b_save">Zapisz playlistę</button>
       </div>
     </div>
 
@@ -348,7 +349,7 @@ details[open] summary { margin-bottom: 10px; }
   var $ = function (s) { return document.querySelector(s); };
 
   /* ---------- pamięć lokalna ---------- */
-  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode", compact: "wis_compact" };
+  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode", compact: "wis_compact", curlist: "wis_curlist" };
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
@@ -562,6 +563,7 @@ details[open] summary { margin-bottom: 10px; }
   var mode = (function () { var m = store.get(KEYS.mode, null) || {}; return { shuf: !!m.shuf, loop: !!m.loop, nextpl: !!m.nextpl && !m.loop }; })();
   var shufPlayed = new WeakSet();   // utwory już zagrane w bieżącym losowaniu
   var hist = [];                    // historia dla „Poprzedni” w trybie losowym
+  var dirty = true;                 // w kolejce są zmiany, których nie ma w zapisanej playliście
   var curListName = null;           // nazwa ostatnio wczytanej zapisanej playlisty
   var rows = [], heads = [];        // elementy kolejki: wiersze utworów (równolegle do tracks) i nagłówki folderów
   var tracks = [];        // {q, vid, title, status: pending|search|ok|err, err}
@@ -831,6 +833,7 @@ details[open] summary { margin-bottom: 10px; }
       if (gd) t.g = gmap[gd] || (gmap[gd] = newGroup(gd.slice(gd.lastIndexOf("/") + 1)));
     });
     tracks = tracks.concat(add);
+    dirty = true;
     var total = tracks.length, cnt = add.length;
     renderQueue(); persistLast(); paintState();
     setStatus(function () { return tr("local_added", { c: nTracks(cnt), n: total }); });
@@ -1436,7 +1439,7 @@ details[open] summary { margin-bottom: 10px; }
     return function (x) {
       var t = fromSaved0(x);
       if (x.g && typeof x.g === "string") {
-        t.g = gm[x.g] || (gm[x.g] = { id: x.g, name: String(x.gn || ""), collapsed: !!x.gc });
+        t.g = gm[x.g] || (gm[x.g] = { id: x.g, name: String(x.gn || ""), collapsed: !!x.gc, pl: !!x.gp });
       }
       return t;
     };
@@ -1449,7 +1452,7 @@ details[open] summary { margin-bottom: 10px; }
   }
   function toSaved(t) {
     var o = toSaved0(t);
-    if (t.g) { o.g = t.g.id; o.gn = t.g.name; if (t.g.collapsed || t.g.autoOpened) o.gc = 1; }
+    if (t.g) { o.g = t.g.id; o.gn = t.g.name; if (t.g.collapsed || t.g.autoOpened) o.gc = 1; if (t.g.pl) o.gp = 1; }
     return o;
   }
 
@@ -1714,6 +1717,7 @@ details[open] summary { margin-bottom: 10px; }
       var at = tracks.indexOf(t);
       if (at < 0) return;                    // utwór usunięto w trakcie szukania
       paintRow(at);
+      markDirty();
       failStreak = 0;
       var done = function () { stK("alt_done", { t: pick.title }); toast(tr("alt_done", { t: pick.title })); };
       if (at === idx) { token++; stopped = false; startTrack(t); done(); }
@@ -1758,6 +1762,7 @@ details[open] summary { margin-bottom: 10px; }
       tracks.splice(Math.min(it.i, tracks.length), 0, it.t);
     });
     idx = cur ? tracks.indexOf(cur) : -1;
+    markDirty();
     if (listName !== undefined && !curListName) curListName = listName;
     renderQueue(); persistLast(); paintState();
   }
@@ -1924,7 +1929,7 @@ details[open] summary { margin-bottom: 10px; }
     var ico = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     ico.setAttribute("viewBox", "0 0 24 24"); ico.setAttribute("class", "fico"); ico.setAttribute("aria-hidden", "true");
     var ip = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    ip.setAttribute("d", "M3 6.5A1.5 1.5 0 0 1 4.5 5h4.7c.4 0 .8.2 1.1.5L11.8 7H19.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z");
+    ip.setAttribute("d", g.pl ? "M3 10h11v2H3zm0-4h11v2H3zm0 8h7v2H3zm13-1v8l6-4z" : "M3 6.5A1.5 1.5 0 0 1 4.5 5h4.7c.4 0 .8.2 1.1.5L11.8 7H19.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z");
     ico.appendChild(ip);
     tt.appendChild(ico);
     tt.appendChild(document.createTextNode(g.name));
@@ -1974,7 +1979,9 @@ details[open] summary { margin-bottom: 10px; }
       }
     }
     q.scrollTop = keep;
-    $("#qTitle").textContent = tracks.length ? tr("q_count", { n: tracks.length }) : tr("q_title");
+    var ttl = curListName ? curListName + " (" + tracks.length + ")" : (tracks.length ? tr("q_count", { n: tracks.length }) : tr("q_title"));
+    $("#qTitle").textContent = ttl; $("#qTitle").title = ttl;
+    paintSaveBtn();
     updateMissingBar();
   }
 
@@ -1988,6 +1995,7 @@ details[open] summary { margin-bottom: 10px; }
     if (pv && nx && pv.g && pv.g === nx.g) t.g = pv.g;
     else if (t.g && !((pv && pv.g === t.g) || (nx && nx.g === t.g))) t.g = null;
     idx = cur ? tracks.indexOf(cur) : -1;
+    markDirty();
     renderQueue(); persistLast(); updateMeta();
     if (focusAct) {
       var b = rows[to] && rows[to].querySelector('[data-act="' + focusAct + '"]');
@@ -2009,11 +2017,13 @@ details[open] summary { margin-bottom: 10px; }
       Array.prototype.splice.apply(tracks, [ne - len + 1, 0].concat(blk));
     }
     idx = cur ? tracks.indexOf(cur) : -1;
+    markDirty();
     renderQueue(); persistLast(); updateMeta();
   }
   function removeGroup(a, b) {
     var cnt = b - a + 1, curIn = (idx >= a && idx <= b);
     var wasActive = playing || (tracks[idx] && !!tracks[idx].pending);
+    markDirty();
     var gone = tracks.splice(a, cnt), gname = gone[0] && gone[0].g ? gone[0].g.name : "";
     disposeTracks(gone);
     offerUndo(tr("undo_group", { n: gname }), function () { restoreItems(gone.map(function (t, k) { return { t: t, i: a + k }; })); });
@@ -2034,6 +2044,7 @@ details[open] summary { margin-bottom: 10px; }
     var wasCur = (i === idx);
     var wasActive = playing || !!t.pending;
     tracks.splice(i, 1);
+    markDirty();
     disposeTrack(t);
     offerUndo(tr("undo_track"), function () { restoreItems([{ t: t, i: i }]); });
     if (i < idx) {
@@ -2062,6 +2073,16 @@ details[open] summary { margin-bottom: 10px; }
 
   function persistLast() {
     store.set(KEYS.last, tracks.map(toSaved));
+    store.set(KEYS.curlist, { name: curListName, dirty: dirty });
+  }
+  function paintSaveBtn() { $("#bSave").classList.toggle("primary", tracks.length > 0 && dirty); }
+  function markDirty() { dirty = true; paintSaveBtn(); store.set(KEYS.curlist, { name: curListName, dirty: dirty }); }
+  function markClean() { dirty = false; paintSaveBtn(); store.set(KEYS.curlist, { name: curListName, dirty: dirty }); }
+  // playlista bez folderów dostaje własną belkę (jak folder); z folderami zostają same belki folderów
+  function wrapPlaylist(name) {
+    if (!tracks.length || tracks.some(function (t) { return !!t.g; })) return;
+    var g = newGroup(name); g.pl = true;
+    tracks.forEach(function (t) { t.g = g; });
   }
 
   /* ---------- player YouTube ---------- */
@@ -2406,7 +2427,7 @@ details[open] summary { margin-bottom: 10px; }
       var list = got.list;
       token++;
       disposeTracks(tracks);
-      resetOrder(); curListName = null;
+      resetOrder(); curListName = null; dirty = true;
       tracks = list; idx = -1; stopped = true; playing = false; failStreak = 0;
       renderQueue(); persistLast(); paintState();
       var nn = got.notes.join(" "), cnt = list.length;
@@ -2423,6 +2444,7 @@ details[open] summary { margin-bottom: 10px; }
       var got = await readPasted();
       if (!got) return;
       tracks = tracks.concat(got.list);
+      dirty = true;
       renderQueue(); persistLast(); paintState();
       var nn = got.notes.join(" "), cnt = got.list.length, total = tracks.length;
       setStatus(function () { return tr("appended", { c: nTracks(cnt), n: total }) + (nn ? " " + nn : ""); }, nn ? "warn" : "");
@@ -2460,7 +2482,7 @@ details[open] summary { margin-bottom: 10px; }
     }
     b.classList.remove("armed"); b.textContent = tr("b_clearq");
     var wasList = curListName, all = tracks;
-    doStop(); disposeTracks(tracks); tracks = []; idx = -1; resetOrder(); curListName = null;
+    doStop(); disposeTracks(tracks); tracks = []; idx = -1; resetOrder(); curListName = null; dirty = true;
     renderQueue(); persistLast(); paintState();
     stK("q_cleared");
     offerUndo(tr("undo_clear"), function () { restoreItems(all.map(function (t, k) { return { t: t, i: k }; }), wasList); });
@@ -2479,7 +2501,11 @@ details[open] summary { margin-bottom: 10px; }
     var old = all[k].name;
     all[k].name = v;
     store.set(KEYS.lists, all);
-    if (curListName === old) curListName = v;
+    if (curListName === old) {
+      curListName = v;
+      tracks.forEach(function (t) { if (t.g && t.g.pl) t.g.name = v; });
+      renderQueue(); persistLast();
+    }
     if ($("#plName").value === old) $("#plName").value = v;
     editingK = -1; renderSaved();
     stK("renamed", { n: v });
@@ -2546,6 +2572,8 @@ details[open] summary { margin-bottom: 10px; }
     tracks = pl.items.map(savedLoader());
     idx = -1; stopped = true; playing = false; failStreak = 0;
     $("#plName").value = pl.name;
+    wrapPlaylist(pl.name);
+    dirty = false;
     renderQueue(); persistLast(); paintState();
     var nm = pl.name;
     setStatus(function () { return tr("pl_loaded", { n: nm }); });
@@ -2556,13 +2584,20 @@ details[open] summary { margin-bottom: 10px; }
   $("#bSave").addEventListener("click", function () {
     if (!tracks.length) { stK("save_empty", null, "warn"); return; }
     var name = $("#plName").value.trim() || tr("default_name", { d: new Date().toLocaleDateString(dateLoc()) });
-    var items = tracks.map(toSaved);
+    var items = tracks.map(function (t) {
+      var o = toSaved(t);
+      if (t.g && t.g.pl) { delete o.g; delete o.gn; delete o.gc; delete o.gp; }     // belka playlisty jest odtwarzana przy wczytaniu
+      return o;
+    });
     var all = getLists();
     var at = all.findIndex(function (p) { return p.name === name; });
     var rec = { name: name, saved: Date.now(), items: items };
     if (at >= 0) all[at] = rec; else all.unshift(rec);
     if (!store.set(KEYS.lists, all)) { stK("save_fail", null, "err"); return; }
     $("#plName").value = name;
+    curListName = name; wrapPlaylist(name); dirty = false;
+    tracks.forEach(function (t) { if (t.g && t.g.pl) t.g.name = name; });
+    renderQueue(); persistLast();
     renderSaved();
     var unresolved = items.filter(function (x) { return !x.vid && !x.local; }).length;   // szukane przy odtwarzaniu
     var nLocal = items.filter(function (x) { return !!x.local; }).length;
@@ -2627,6 +2662,10 @@ details[open] summary { margin-bottom: 10px; }
   var last = store.get(KEYS.last, []);
   if (Array.isArray(last) && last.length) {
     tracks = last.map(savedLoader());
+    var cl = store.get(KEYS.curlist, null);
+    curListName = (cl && typeof cl.name === "string") ? cl.name : null;
+    dirty = cl ? !!cl.dirty : true;
+    if (curListName) $("#plName").value = curListName;
     var nLast = tracks.length;
     setStatus(function () { return tr("restored_last", { c: nTracks(nLast) }); });
   }
