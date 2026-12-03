@@ -170,7 +170,7 @@ label.chk input { margin-top: 4px; accent-color: var(--accent); }
 .queue.compact { font-size: 0.92rem; }
 
 /* zapisane */
-.saved { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.saved { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; resize: vertical; overflow-y: auto; }
 .saved li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 #plSearch[hidden] { display: none; }
 #plSearch .row { margin-top: 0; }
@@ -236,9 +236,26 @@ details.subdet > summary { font-family: inherit; font-size: 0.9rem; font-weight:
 }
 body.stack .app { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
 body.stack .left { position: static; }
+@media (min-width: 861px) {
+  body.wide:not(.stack) .app { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); }
+  body.wide:not(.stack) .left.free { position: static; }
+  body.wide:not(.stack) .left #saved { overflow-y: auto; }
+  body.wide:not(.stack) .left .saved { grid-template-columns: minmax(0, 1fr); }
+  body.wide:not(.stack) .left .saved li { flex-wrap: nowrap; }
+  body.wide:not(.stack) .left .saved .nm { flex: 1 1 0; min-width: 0; overflow: hidden; overflow-wrap: normal; }
+  body.wide:not(.stack) .left .saved .nmt, body.wide:not(.stack) .left .saved .nm small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.wide:not(.stack) .left .saved .acts { flex: none; }
+  body.wide:not(.stack) .left .saved .btn { padding: 6px 9px; font-size: 0.85rem; }
+  body.wide:not(.stack) .left .sv-min #saved, body.wide:not(.stack) .left .sv-min .row { display: none; }
+  body.wide:not(.stack) .left .sv-click h2 { cursor: pointer; }
+  body.wide:not(.stack) .left .sv-click h2::after { content: " ▾"; color: var(--muted); }
+  body.wide:not(.stack) .left .sv-min h2::after { content: " ▸"; }
+  body.wide:not(.stack) .left .sv-min h2 { margin-bottom: 0; }
+}
 #bLayout[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 #bTheme { display: inline-flex; align-items: center; justify-content: center; }
 #bTheme svg { width: 16px; height: 16px; fill: currentColor; }
+#bLayout[data-st="wide"] { background: color-mix(in srgb, var(--accent) 50%, var(--surface-2)); }
 #bLayout svg { width: 16px; height: 16px; fill: currentColor; }
 @media (prefers-reduced-motion: no-preference) {
   .ctl, .btn { transition: background 0.15s, border-color 0.15s; }
@@ -255,7 +272,7 @@ body.stack .left { position: static; }
         <button class="btn theme" type="button" data-lang="pl" aria-pressed="true">PL</button>
         <button class="btn theme" type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <button class="btn theme" id="bLayout" type="button" aria-pressed="false" data-i18n-title="layout_t" data-i18n-aria="layout_t" aria-label="Układ jednokolumnowy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v9H4zm0 11h16v2H4zm0 4h16v2H4z"/></svg></button>
+      <button class="btn theme" id="bLayout" type="button" aria-pressed="false" aria-label="Układ jednokolumnowy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v9H4zm0 11h16v2H4zm0 4h16v2H4z"/></svg></button>
     </div>
   </header>
 
@@ -423,6 +440,14 @@ body.stack .left { position: static; }
           <span class="hint" id="cacheCount" style="margin:0"></span>
         </div>
         <p class="hint" data-i18n="set_hint4"></p>
+        <p class="hint" style="margin-top:14px"><strong data-i18n="lay_title">Układ dwukolumnowy</strong></p>
+        <label class="chk"><input type="radio" name="lay" id="layStd" value="std"> <span data-i18n="lay_std">Standardowy</span></label>
+        <label class="chk"><input type="radio" name="lay" id="layWide" value="wide"> <span data-i18n="lay_wide">Szeroki: playlisty pod odtwarzaczem</span></label>
+        <label class="chk">
+          <span data-i18n="lay_n">Szeroki układ: pasek przewijania listy playlist od</span>
+          <input type="number" id="svN" min="0" max="50" step="1" style="width:4.5em"> <span data-i18n="lay_n2">playlist (0 = dopasuj do okna)</span></label>
+        <label class="chk"><input type="checkbox" id="opt3"> <span data-i18n="lay_tri">Przycisk układu przełącza trzy układy (standardowy, szeroki, jedna kolumna)</span></label>
+        <p class="hint" data-i18n="lay_hint"></p>
         <p class="hint" style="margin-top:14px"><strong data-i18n="set_mini_title">Mini odtwarzacz</strong></p>
         <label class="chk"><input type="checkbox" id="optMini"> <span data-i18n="opt_mini">Pokaż mini odtwarzacz</span></label>
         <p class="hint" data-i18n="mini_hint"></p>
@@ -462,7 +487,7 @@ body.stack .left { position: static; }
   var $ = function (s) { return document.querySelector(s); };
 
   /* ---------- pamięć lokalna ---------- */
-  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode", compact: "wis_compact", curlist: "wis_curlist", ahead: "wis_ahead", par: "wis_par", cache: "wis_cache", sc: "wis_sc", pls: "wis_pls", plsopen: "wis_plsopen", yttab: "wis_yttab", stack: "wis_stack", vis: "wis_vis" };
+  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode", compact: "wis_compact", curlist: "wis_curlist", ahead: "wis_ahead", par: "wis_par", cache: "wis_cache", sc: "wis_sc", pls: "wis_pls", plsopen: "wis_plsopen", yttab: "wis_yttab", wide: "wis_wide", tri: "wis_tri", svcol: "wis_svcol", svn: "wis_svn", stack: "wis_stack", vis: "wis_vis" };
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
@@ -486,6 +511,18 @@ body.stack .left { position: static; }
       vis_tips: "Podpowiedzi", vis_clearpaste: "Wyczyść listę", vis_load: "Wczytaj i graj", vis_loadonly: "Wczytaj bez grania", vis_addfiles: "Dodaj pliki", vis_adddir: "Dodaj folder",
       vis_filter: "Filtr kolejki", vis_resolve: "Wyszukaj wszystkie teraz", vis_clearq: "Wyczyść kolejkę", vis_compact: "Zwarty widok kolejki", vis_foldall: "Zwijanie wszystkich belek",
       layout_t: "Układ jednokolumnowy: duży odtwarzacz na górze",
+      layout_to1: "Układ jednokolumnowy: duży odtwarzacz na górze (teraz: dwie kolumny)",
+      layout_to1w: "Układ jednokolumnowy: duży odtwarzacz na górze (teraz: szeroki układ dwukolumnowy)",
+      layout_to2: "Wróć do dwóch kolumn (teraz: jedna kolumna)",
+      layout_to2w: "Wróć do szerokiego układu dwukolumnowego (teraz: jedna kolumna)",
+      lay_n: "Szeroki układ: pasek przewijania listy playlist od", lay_n2: "playlist (0 = dopasuj do okna)",
+      lay_tri: "Przycisk układu przełącza trzy układy (standardowy, szeroki, jedna kolumna)",
+      lay3_std: "Przełącz na szeroki układ dwukolumnowy (teraz: standardowy)",
+      lay3_wide: "Przełącz na jedną kolumnę (teraz: szeroki układ dwukolumnowy)",
+      lay3_stack: "Wróć do standardowego układu dwukolumnowego (teraz: jedna kolumna)",
+      lay_title: "Układ dwukolumnowy", lay_std: "Standardowy", lay_wide: "Szeroki: playlisty pod odtwarzaczem",
+      lay_hint: "Szeroki układ poszerza odtwarzacz i przenosi pod niego zapisane playlisty. Najlepiej działa przy oknie szerszym niż ok. 1240 px. Przycisk układu w górnej belce przełącza wybrany układ dwukolumnowy i jedną kolumnę, a po zaznaczeniu pola powyżej cyklicznie wszystkie trzy układy.",
+      vis_layout: "Przełącznik układu (górna belka)",
       kb_title: "Skróty klawiaturowe",
       kb_hint: "Spacja: odtwarzaj lub pauza · →: następny utwór · ←: poprzedni utwór · M: wycisz lub włącz dźwięk · Ctrl+Z: cofnij ostatnie usunięcie (utworu, folderu lub kolejki) · Esc w polu filtra: wyczyść filtr. Skróty nie działają, gdy piszesz w polu tekstowym.",
       theme_aria: "Przełącz motyw jasny lub ciemny", lang_aria: "Język", player_aria: "Odtwarzacz",
@@ -592,6 +629,18 @@ body.stack .left { position: static; }
       vis_tips: "Tips", vis_clearpaste: "Clear list", vis_load: "Load and play", vis_loadonly: "Load without playing", vis_addfiles: "Add files", vis_adddir: "Add folder",
       vis_filter: "Queue filter", vis_resolve: "Search all now", vis_clearq: "Clear queue", vis_compact: "Compact queue view", vis_foldall: "Collapse all groups",
       layout_t: "Single-column layout: large player on top",
+      layout_to1: "Single-column layout: large player on top (now: two columns)",
+      layout_to1w: "Single-column layout: large player on top (now: wide two-column layout)",
+      layout_to2: "Back to two columns (now: single column)",
+      layout_to2w: "Back to the wide two-column layout (now: single column)",
+      lay_n: "Wide layout: playlist list gets a scrollbar from", lay_n2: "playlists (0 = fit to window)",
+      lay_tri: "Layout button cycles three layouts (standard, wide, single column)",
+      lay3_std: "Switch to the wide two-column layout (now: standard)",
+      lay3_wide: "Switch to a single column (now: wide two-column layout)",
+      lay3_stack: "Back to the standard two-column layout (now: single column)",
+      lay_title: "Two-column layout", lay_std: "Standard", lay_wide: "Wide: playlists under the player",
+      lay_hint: "The wide layout makes the player wider and moves saved playlists under it. It works best with a window wider than about 1240 px. The layout button in the top bar switches between the chosen two-column layout and a single column, or cycles all three layouts when the box above is checked.",
+      vis_layout: "Layout switch (top bar)",
       kb_title: "Keyboard shortcuts",
       kb_hint: "Space: play or pause · →: next track · ←: previous track · M: mute or unmute · Ctrl+Z: undo the last removal (track, folder or queue) · Esc in the filter box: clear the filter. Shortcuts don't work while you're typing in a text field.",
       theme_aria: "Switch between light and dark theme", lang_aria: "Language", player_aria: "Player",
@@ -708,6 +757,7 @@ body.stack .left { position: static; }
     each("[data-i18n-ph]", function (el) { el.placeholder = tr(el.getAttribute("data-i18n-ph")); });
     paintSc();
     if (typeof paintYtTab === "function") paintYtTab();
+    if (typeof paintLayout === "function") paintLayout();
     each("[data-i18n-title]", function (el) { el.title = tr(el.getAttribute("data-i18n-title")); });
     each("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", tr(el.getAttribute("data-i18n-aria"))); });
     each("[data-lang]", function (el) { el.setAttribute("aria-pressed", el.getAttribute("data-lang") === LANG ? "true" : "false"); });
@@ -2807,7 +2857,7 @@ body.stack .left { position: static; }
       disposeTracks(tracks);
       resetOrder(); curListName = null; dirty = true;
       tracks = list; idx = -1; stopped = true; playing = false; failStreak = 0;
-      if (nameHint) $("#plName").value = nameHint;
+      $("#plName").value = nameHint || "";
       renderQueue(); persistLast(); paintState();
       var nn = got.notes.join(" "), cnt = list.length;
       setStatus(function () { return tr("loaded", { c: nTracks(cnt) }) + (nn ? " " + nn : ""); }, nn ? "warn" : "");
@@ -2833,12 +2883,92 @@ body.stack .left { position: static; }
   $("#bAppend").addEventListener("click", function () { appendFromText(); });
 
   /* ---------- układ jednokolumnowy ---------- */
+  var savedCard = $("#saved").closest(".card"), savedHome = savedCard.parentNode, savedNext = savedCard.nextElementSibling;
+  var wideMq = window.matchMedia ? matchMedia("(min-width: 861px)") : null;
   function paintLayout() {
-    var on = store.get(KEYS.stack, false) === true;
+    if (!savedCard || !$("#layStd")) return;
+    var on = store.get(KEYS.stack, false) === true, wide = store.get(KEYS.wide, false) === true;
     document.body.classList.toggle("stack", on);
-    $("#bLayout").setAttribute("aria-pressed", on ? "true" : "false");
+    document.body.classList.toggle("wide", wide);
+    // w układzie szerokim lista playlist wędruje pod odtwarzacz; w pozostałych wraca na swoje miejsce
+    var moveLeft = wide && !on && (!wideMq || wideMq.matches), left = document.querySelector("section.left");
+    if (moveLeft) { if (savedCard.parentNode !== left) left.appendChild(savedCard); }
+    else if (savedCard.parentNode !== savedHome) savedHome.insertBefore(savedCard, savedNext && savedNext.parentNode === savedHome ? savedNext : null);
+    var tri = store.get(KEYS.tri, false) === true;
+    var b = $("#bLayout"), tip = tri ? tr(on ? "lay3_stack" : (wide ? "lay3_wide" : "lay3_std"))
+      : tr(on ? (wide ? "layout_to2w" : "layout_to2") : (wide ? "layout_to1w" : "layout_to1"));
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("data-st", on ? "stack" : (wide ? "wide" : "std"));
+    b.title = tip; b.setAttribute("aria-label", tip);
+    $("#layStd").checked = !wide; $("#layWide").checked = wide;
+    $("#opt3").checked = tri;
+    fitSaved();
   }
-  $("#bLayout").addEventListener("click", function () { store.set(KEYS.stack, store.get(KEYS.stack, false) !== true); paintLayout(); });
+  // Szeroki układ: lista playlist pod odtwarzaczem jest domyślnie rozwinięta (klik w nagłówek zwija, wybór jest zapamiętany).
+  // Pasek przewijania pojawia się dopiero od N playlist (ustawienie; 0 = dopasuj wysokość listy do okna).
+  // Lewa kolumna jest przyklejona tylko wtedy, gdy mieści się w oknie; w przeciwnym razie przewija się ze stroną.
+  var svCollapsed = store.get(KEYS.svcol, false) === true;
+  var svGrab = false;   // użytkownik złapał uchwyt listy: zdejmujemy limit wysokości (po odświeżeniu strony limit wraca)
+  function svLimit() { var n = parseInt(store.get(KEYS.svn, 10), 10); return isNaN(n) ? 10 : Math.max(0, Math.min(50, n)); }
+  function svWideLeft() { return document.body.classList.contains("wide") && !document.body.classList.contains("stack") && savedCard.parentNode === document.querySelector("section.left"); }
+  function svFree() {   // lewa kolumna jest przyklejona tylko wtedy, gdy mieści się w oknie
+    var left = document.querySelector("section.left"), pc = left.querySelector(".card");
+    var room = window.innerHeight - 32 - pc.offsetHeight - 16;
+    left.classList.toggle("free", svWideLeft() && room - savedCard.offsetHeight < -3);
+    return room;
+  }
+  function fitSaved() {
+    var left = document.querySelector("section.left"), list = $("#saved");
+    if (!left || !left.querySelector(".card")) return;
+    var wl = svWideLeft(), n = svLimit(), kids = list.children;
+    savedCard.classList.remove("sv-min", "sv-click");
+    if (svGrab) { list.style.maxHeight = "90vh"; list.style.minHeight = "90px"; }
+    else {
+      list.style.maxHeight = ""; list.style.minHeight = "";
+      if (n > 0 && kids.length > n) list.style.maxHeight = (kids[n - 1].offsetTop + kids[n - 1].offsetHeight - kids[0].offsetTop + 2) + "px";
+    }
+    if (!wl) { left.classList.remove("free"); return; }
+    savedCard.classList.add("sv-click");
+    if (svCollapsed) { savedCard.classList.add("sv-min"); svFree(); return; }
+    if (n === 0 && !svGrab) {   // 0 = dopasuj wysokość listy do okna
+      var room = svFree(), other = savedCard.offsetHeight - list.offsetHeight;
+      list.style.maxHeight = Math.max(90, Math.floor(room - other) - 2) + "px";
+    }
+    svFree();
+  }
+  // uchwyt w prawym dolnym rogu listy playlist (tak jak w kolejce)
+  $("#saved").addEventListener("pointerdown", function (e) {
+    var r = this.getBoundingClientRect();
+    if (e.clientX > r.right - 26 && e.clientY > r.bottom - 26 && !svGrab) { svGrab = true; this.style.maxHeight = "90vh"; this.style.minHeight = "90px"; }
+  });
+  if (window.ResizeObserver) new ResizeObserver(function () { if (svWideLeft()) svFree(); }).observe($("#saved"));
+  savedCard.querySelector("h2").addEventListener("click", function () {
+    if (!savedCard.classList.contains("sv-click")) return;
+    svCollapsed = !svCollapsed; store.set(KEYS.svcol, svCollapsed); fitSaved();
+  });
+  window.addEventListener("resize", fitSaved);
+  if (window.ResizeObserver) new ResizeObserver(fitSaved).observe(document.querySelector("section.left .card"));
+  $("#bLayout").addEventListener("click", function () {
+    var stack = store.get(KEYS.stack, false) === true, wide = store.get(KEYS.wide, false) === true;
+    if (store.get(KEYS.tri, false) === true) {
+      if (stack) { store.set(KEYS.stack, false); store.set(KEYS.wide, false); }       // jedna kolumna → standardowy
+      else if (wide) store.set(KEYS.stack, true);                                       // szeroki → jedna kolumna
+      else store.set(KEYS.wide, true);                                                  // standardowy → szeroki
+    } else store.set(KEYS.stack, !stack);
+    paintLayout();
+  });
+  $("#svN").value = String(svLimit());
+  $("#svN").addEventListener("change", function () {
+    var n = parseInt(this.value, 10); if (isNaN(n)) n = 10; n = Math.max(0, Math.min(50, n));
+    this.value = String(n); store.set(KEYS.svn, n);
+    svGrab = false; $("#saved").style.height = "";
+    fitSaved();
+  });
+  $("#opt3").addEventListener("change", function () { store.set(KEYS.tri, this.checked); paintLayout(); });
+  Array.prototype.forEach.call(document.querySelectorAll("input[name=lay]"), function (r) {
+    r.addEventListener("change", function () { store.set(KEYS.wide, $("#layWide").checked); paintLayout(); });
+  });
+  if (wideMq && wideMq.addEventListener) wideMq.addEventListener("change", paintLayout);
   paintLayout();
 
   /* ---------- szukanie playlist: interfejs ---------- */
@@ -3042,7 +3172,7 @@ body.stack .left { position: static; }
     if (!lists.length) {
       var li = document.createElement("li");
       li.style.display = "block"; li.className = "empty"; li.textContent = tr("saved_none");
-      ul.appendChild(li); return;
+      ul.appendChild(li); if (typeof fitSaved === "function") fitSaved(); return;
     }
     lists.forEach(function (pl, k) {
       var li = document.createElement("li");
@@ -3064,7 +3194,8 @@ body.stack .left { position: static; }
         return;
       }
       var nm = document.createElement("div"); nm.className = "nm";
-      nm.appendChild(document.createTextNode(pl.name));
+      var nmt = document.createElement("span"); nmt.className = "nmt"; nmt.textContent = pl.name; nm.title = pl.name;
+      nm.appendChild(nmt);
       var sm = document.createElement("small");
       sm.textContent = tr("saved_meta", { c: nTracks(pl.items.length), d: new Date(pl.saved).toLocaleDateString(dateLoc()) });
       nm.appendChild(sm);
@@ -3086,6 +3217,7 @@ body.stack .left { position: static; }
       li.appendChild(nm); li.appendChild(acts);
       ul.appendChild(li);
     });
+    if (typeof fitSaved === "function") fitSaved();
   }
 
   async function loadSaved(k) {
@@ -3182,12 +3314,12 @@ body.stack .left { position: static; }
   $("#miniPrev").addEventListener("click", playPrev);
   $("#miniNext").addEventListener("click", function () { playNext(false); });
   $("#miniTitle").addEventListener("click", function () {
-    var el = document.querySelector("section.left");
+    var el = document.querySelector("section.left > .card");
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { mainVisible = es[es.length - 1].isIntersecting; miniPaint(); }, { threshold: 0 })
-      .observe(document.querySelector("section.left"));
+      .observe(document.querySelector("section.left > .card"));
   }
 
   /* ---------- instalacja jako aplikacja (PWA) ---------- */
@@ -3229,7 +3361,8 @@ body.stack .left { position: static; }
       { id: "shuf", sel: '[data-mode="shuf"]', l: "vis_shuf", off: function () { mode.shuf = false; shufPlayed = new WeakSet(); hist = []; } },
       { id: "loop", sel: '[data-mode="loop"]', l: "vis_loop", off: function () { mode.loop = false; mode.one = false; } },
       { id: "nextpl", sel: '[data-mode="nextpl"]', l: "vis_nextpl", off: function () { mode.nextpl = false; } },
-      { id: "mini", sel: "#miniBar", l: "vis_mini" } ] },
+      { id: "mini", sel: "#miniBar", l: "vis_mini" },
+      { id: "layout", sel: "#bLayout", l: "vis_layout", off: function () { store.set(KEYS.stack, false); paintLayout(); } } ] },
     { g: "vis_g_paste", items: [
       { id: "ytsearch", sel: "#plSearch", l: "vis_ytsearch" },
       { id: "tips", sel: "#tipsBox", l: "vis_tips" },
