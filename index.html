@@ -170,15 +170,19 @@ label.chk input { margin-top: 4px; accent-color: var(--accent); }
 .queue.compact { font-size: 0.92rem; }
 
 /* zapisane */
-.saved { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; resize: vertical; overflow-y: auto; }
+.saved { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; align-content: start; resize: vertical; overflow-y: auto; }
 .saved li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 #plSearch[hidden] { display: none; }
 #plSearch .row { margin-top: 0; }
-#plSearch input[type=search] { flex: 1 1 200px; min-width: 0; }
+#plSearch input[type=search] { flex: 1 1 140px; min-width: 0; }
+#plsClr { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; }
+#plsClr svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+#plsClr:disabled { opacity: 0.45; cursor: default; }
 .ytabs { display: flex; gap: 6px; margin: 8px 0; }
 .ytabs .btn[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .trctl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; }
 .trctl .hint { margin: 0; }
+.trctl[hidden] { display: none; }
 .plres .trrow { display: flex; gap: 10px; align-items: center; width: 100%; cursor: pointer; }
 .plres .trrow img { width: 48px; height: 36px; object-fit: cover; border-radius: 4px; flex: none; background: var(--surface-2); }
 .plres .trrow .nm { flex: 1; }
@@ -190,6 +194,21 @@ label.chk input { margin-top: 4px; accent-color: var(--accent); }
 .plres .nm small { color: var(--muted); display: block; }
 .plres .acts { display: flex; gap: 6px; }
 .saved .nm { min-width: 0; overflow-wrap: anywhere; }
+.saved .tg { border: 0; background: transparent; color: var(--muted); cursor: pointer; width: 22px; height: 28px; padding: 0; flex: none; font-size: 0.85rem; }
+.saved .tg:hover { color: var(--ink); }
+.saved .ib { width: 28px; height: 28px; }
+.chlog { max-height: 340px; overflow-y: auto; margin-top: 8px; font-size: 0.88rem; }
+.chlog h4 { margin: 12px 0 4px; font-size: 0.9rem; }
+.chlog h4:first-child { margin-top: 0; }
+.chlog h5 { margin: 6px 0 2px; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.chlog ul { margin: 0 0 0 18px; padding: 0; }
+.treeMenu { position: fixed; z-index: 70; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.25); min-width: 210px; max-width: min(320px, 92vw); max-height: 60vh; overflow: auto; }
+.treeMenu h4 { margin: 6px 8px 4px; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.treeMenu .mi { display: block; width: 100%; text-align: left; padding: 7px 10px; border: 0; background: transparent; border-radius: 6px; color: var(--ink); cursor: pointer; font: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.treeMenu .mi:hover { background: var(--surface-2); }
+.treeMenu .nw { display: flex; gap: 6px; padding: 4px 6px; }
+.treeMenu .nw input { flex: 1 1 auto; min-width: 0; }
+.treeMenu .none { padding: 6px 10px; color: var(--muted); font-size: 0.85rem; }
 .saved .nm small { color: var(--muted); display: block; }
 .saved .acts { display: flex; gap: 6px; }
 details summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
@@ -245,6 +264,9 @@ body.stack .left { position: static; }
   body.wide:not(.stack) .left .saved .nm { flex: 1 1 0; min-width: 0; overflow: hidden; overflow-wrap: normal; }
   body.wide:not(.stack) .left .saved .nmt, body.wide:not(.stack) .left .saved .nm small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   body.wide:not(.stack) .left .saved .acts { flex: none; }
+  body.wide:not(.stack) .left .saved.tree li { flex-wrap: wrap; }
+  body.wide:not(.stack) .left .saved.tree .nm { flex: 1 1 100px; }
+  body.wide:not(.stack) .left .saved.tree .acts { flex: 1 1 auto; justify-content: flex-end; flex-wrap: wrap; }
   body.wide:not(.stack) .left .saved .btn { padding: 6px 9px; font-size: 0.85rem; }
   body.wide:not(.stack) .left .sv-min #saved, body.wide:not(.stack) .left .sv-min .row { display: none; }
   body.wide:not(.stack) .left .sv-click h2 { cursor: pointer; }
@@ -354,6 +376,7 @@ body.stack .left { position: static; }
         <div class="row">
           <input type="search" id="plsQ" placeholder="Fraza, np. Kult" aria-label="Fraza" autocomplete="off" spellcheck="false">
           <button class="btn" id="plsGo" type="button" data-i18n="pls_go">Szukaj</button>
+          <button class="btn" id="plsClr" type="button" data-i18n-title="yt_clear" data-i18n-aria="yt_clear" aria-label="Wyczyść wyszukiwanie" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button>
         </div>
         <p class="hint" id="plsMsg" hidden></p>
         <ul class="plres" id="plsRes"></ul>
@@ -468,6 +491,12 @@ body.stack .left { position: static; }
         <label class="chk"><input type="checkbox" id="optXch"> <span data-i18n="opt_xch">Po błędzie osadzania szukaj wersji na innym kanale</span></label>
         <label class="chk" style="margin-left:26px"><span data-i18n="xch_n1">liczba prób:</span> <input type="number" id="xchN" min="1" max="5" step="1" style="width:4em"></label>
         <p class="hint" data-i18n="xch_hint"></p>
+        <p class="hint" style="margin-top:14px"><strong data-i18n="set_tree_title">Zapisane playlisty</strong></p>
+        <label class="chk"><input type="checkbox" id="optTree"> <span data-i18n="opt_tree">Zagnieżdżone playlisty (drzewko)</span></label>
+        <p class="hint" data-i18n="tree_hint"></p>
+        <details id="chlog" class="subdet"><summary><span data-i18n="cl_title">Historia zmian</span> · <span id="clVer"></span></summary>
+          <div id="clBody" class="chlog"></div>
+        </details>
       </details>
     </div>
   </main>
@@ -491,7 +520,7 @@ body.stack .left { position: static; }
   var $ = function (s) { return document.querySelector(s); };
 
   /* ---------- pamięć lokalna ---------- */
-  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode", compact: "wis_compact", curlist: "wis_curlist", ahead: "wis_ahead", par: "wis_par", cache: "wis_cache", sc: "wis_sc", pls: "wis_pls", plsopen: "wis_plsopen", yttab: "wis_yttab", wide: "wis_wide", tri: "wis_tri", svcol: "wis_svcol", svn: "wis_svn", stack: "wis_stack", vis: "wis_vis", xch: "wis_xch", xchn: "wis_xchn" };
+  var KEYS = { api: "wis_apikey", lists: "wis_lists", last: "wis_last", vol: "wis_vol", theme: "wis_theme", fb: "wis_fallback", lang: "wis_lang", mode: "wis_mode", compact: "wis_compact", curlist: "wis_curlist", ahead: "wis_ahead", par: "wis_par", cache: "wis_cache", sc: "wis_sc", pls: "wis_pls", plsopen: "wis_plsopen", yttab: "wis_yttab", wide: "wis_wide", tri: "wis_tri", svcol: "wis_svcol", svn: "wis_svn", stack: "wis_stack", vis: "wis_vis", xch: "wis_xch", xchn: "wis_xchn", tree: "wis_tree", treeopen: "wis_treeopen" };
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
@@ -558,11 +587,14 @@ body.stack .left { position: static; }
       opt_cache: "Pamiętaj wyniki wyszukiwań między playlistami", cache_clear: "Wyczyść pamięć wyszukiwań", cache_count: "Zapamiętane frazy: {n}", cache_cleared: "Wyczyszczono pamięć wyszukiwań.",
       set_pls_title: "Wyszukiwanie na YouTube", opt_pls: "Pokaż wyszukiwanie na YouTube (utwory i playlisty)",
       set_xch_title: "Błąd osadzania", opt_xch: "Po błędzie osadzania szukaj wersji na innym kanale", xch_n1: "liczba prób:", xch_hint: "Wyłączone = po błędzie osadzania odtwarzacz przechodzi do Audius/iTunes, a potem do następnego utworu (jak dotąd). Zwykłe wyszukiwanie utworów nie jest wyłączone. Włączone = najpierw próbuje wyniku z innego kanału niż ten, który zawiódł (każda próba to kolejne zapytanie wyszukiwania), a utwór w kolejce dostaje adnotację.", st_xch: "wersja z innego kanału",
+      yt_clear: "Wyczyść wyszukiwanie", cl_title: "Historia zmian", cl_a: "Dodano", cl_f: "Poprawiono", cl_c: "Zmieniono", cl_r: "Usunięto",
+      set_tree_title: "Zapisane playlisty", opt_tree: "Zagnieżdżone playlisty (drzewko)", tree_hint: "Pozwala włożyć zapisane playlisty do playlisty nadrzędnej (np. albumy do „Rock”). Przy każdej playliście pojawia się przycisk ⋯ z menu. Wyłączenie tylko chowa interfejs, a ułożone drzewko zostaje zapamiętane; playlista nadrzędna nadal wczytuje wszystkie swoje playlisty.",
+      tree_more: "Drzewko playlist", tree_add_h: "Dodaj do playlisty nadrzędnej…", tree_new_ph: "Nowa playlista nadrzędna…", tree_none: "Brak innych playlist do wyboru", tree_rm: "Usuń z „{p}”", tree_cycle: "Nie można: powstałaby pętla.", tree_added: "Dodano „{n}” do „{p}”", tree_removed: "Usunięto „{n}” z „{p}”", tree_deleted: "Usunięto „{n}” (była w: {p})", tree_up: "Wyżej", tree_down: "Niżej", tree_fold: "Rozwiń / zwiń",
       yt_tab_tr: "Utwory", yt_tab_pl: "Playlisty", yt_ph_tr: "Fraza, np. Kult", yt_all: "Zaznacz wszystkie", yt_sel: "Zaznaczono: {n}",
       yt_add: "Dodaj zaznaczone", yt_loadsel: "Wczytaj zaznaczone", yt_more: "Pokaż więcej", yt_none: "Nie znaleziono utworów.", yt_long: "Dłuższy niż 10 min – to może nie być pojedynczy utwór",
       vis_ytsearch: "Wyszukiwanie na YouTube",
       pls_summary: "Szukaj na YouTube", pls_ph: "Fraza, np. Pink Floyd best of", pls_go: "Szukaj",
-      pls_searching: "Szukam playlist…", pls_none: "Nie znaleziono playlist.", pls_fail: "Nie udało się wyszukać playlist: {e}",
+      yt_searching: "Szukam utworów…", yt_fail: "Nie udało się wyszukać utworów: {e}", pls_searching: "Szukam playlist…", pls_none: "Nie znaleziono playlist.", pls_fail: "Nie udało się wyszukać playlist: {e}",
       pls_load: "Wczytaj", pls_add: "Dodaj do kolejki", pls_by: "{a}", pls_n: "{n}",
       set_hint4: "Więcej utworów szukanych naraz skraca czekanie, ale darmowe serwery częściej odmawiają, a klucz API szybciej zużywa dzienny limit (jedno wyszukiwanie to 100 z 10 000 jednostek). Pamięć wyszukiwań działa osobno od zapisanych playlist: nie zmienia ich, a jej wyczyszczenie niczego z nich nie usuwa.",
       drop_hint: "Upuść pliki lub foldery, aby dodać je do kolejki",
@@ -677,11 +709,14 @@ body.stack .left { position: static; }
       opt_cache: "Remember search results across playlists", cache_clear: "Clear search memory", cache_count: "Remembered phrases: {n}", cache_cleared: "Search memory cleared.",
       set_pls_title: "YouTube search", opt_pls: "Show YouTube search (tracks and playlists)",
       set_xch_title: "Embedding error", opt_xch: "After an embedding error, look for a version on another channel", xch_n1: "number of attempts:", xch_hint: "Off = after an embedding error the player goes to Audius/iTunes and then to the next track (as before). Normal track search stays on. On = it first tries a result from a channel other than the one that failed (each attempt is another search request), and the track in the queue gets a note.", st_xch: "version from another channel",
+      yt_clear: "Clear search", cl_title: "Changelog", cl_a: "Added", cl_f: "Fixed", cl_c: "Changed", cl_r: "Removed",
+      set_tree_title: "Saved playlists", opt_tree: "Nested playlists (tree)", tree_hint: "Lets you put saved playlists inside a parent playlist (e.g. albums into “Rock”). Each playlist gets a ⋯ menu button. Turning it off only hides the interface; the tree you built is remembered, and a parent playlist still loads all of its playlists.",
+      tree_more: "Playlist tree", tree_add_h: "Add to a parent playlist…", tree_new_ph: "New parent playlist…", tree_none: "No other playlists to choose", tree_rm: "Remove from “{p}”", tree_cycle: "Not possible: it would create a loop.", tree_added: "Added “{n}” to “{p}”", tree_removed: "Removed “{n}” from “{p}”", tree_deleted: "Deleted “{n}” (was in: {p})", tree_up: "Move up", tree_down: "Move down", tree_fold: "Expand / collapse",
       yt_tab_tr: "Tracks", yt_tab_pl: "Playlists", yt_ph_tr: "Phrase, e.g. Kult", yt_all: "Select all", yt_sel: "Selected: {n}",
       yt_add: "Add selected", yt_loadsel: "Load selected", yt_more: "Show more", yt_none: "No tracks found.", yt_long: "Longer than 10 min – may not be a single track",
       vis_ytsearch: "YouTube search",
       pls_summary: "Search YouTube", pls_ph: "Phrase, e.g. Pink Floyd best of", pls_go: "Search",
-      pls_searching: "Searching playlists…", pls_none: "No playlists found.", pls_fail: "Playlist search failed: {e}",
+      yt_searching: "Searching tracks…", yt_fail: "Track search failed: {e}", pls_searching: "Searching playlists…", pls_none: "No playlists found.", pls_fail: "Playlist search failed: {e}",
       pls_load: "Load", pls_add: "Add to queue", pls_by: "{a}", pls_n: "{n}",
       set_hint4: "Searching more tracks at once cuts waiting, but the free servers refuse more often and an API key uses up its daily quota faster (one search costs 100 of 10,000 units). Search memory is separate from saved playlists: it doesn't change them, and clearing it removes nothing from them.",
       drop_hint: "Drop files or folders to add them to the queue",
@@ -755,6 +790,24 @@ body.stack .left { position: static; }
     return n + " " + w;
   }
   function dateLoc() { return LANG === "en" ? "en-GB" : "pl-PL"; }
+  var CHANGELOG = [{"v":"0.30","f":[["Przy szukaniu utworów na YouTube komunikaty mówią o utworach (a nie o playlistach)","Track search on YouTube now shows messages about tracks (not playlists)"]],"c":[["Ikona kosza przy wyszukiwaniu ma wysokość zwykłych przycisków","The trash icon in the search has the height of regular buttons"]]},{"v":"0.29","a":[["Ikona kosza przy wyszukiwaniu YouTube: czyści frazę i wyniki aktywnej zakładki (Utwory lub Playlisty)","Trash icon in the YouTube search: clears the phrase and results of the active tab (Tracks or Playlists)"]],"f":[["Pasek „Zaznacz wszystkie / Dodaj zaznaczone” nie wyświetla się już, gdy nie ma wyników wyszukiwania utworów","The “Select all / Add selected” bar no longer shows when there are no track search results"]]},{"v":"0.28","a":[["Historia zmian z numerem wydania na dole Ustawień (PL/EN). Od tego wydania każdy nowy plik ma własny numer i wpis.","Changelog with a release number at the bottom of Settings (PL/EN). From this release on every new file has its own number and entry."]]},{"v":"0.27","a":[["Zagnieżdżone playlisty (drzewko): opcja w Ustawieniach, domyślnie wyłączona","Nested playlists (tree): a setting, off by default"],["Menu ⋯ przy zapisanej playliście: dodaj do playlisty nadrzędnej (także nowej), usuń z nadrzędnej","⋯ menu on a saved playlist: add to a parent playlist (also a new one), remove from a parent"],["Rozwijanie ▸/▾, wcięcia i strzałki ▲▼ do zmiany kolejności playlist podrzędnych","Expand ▸/▾, indentation and ▲▼ arrows to reorder child playlists"],["Wczytanie playlisty nadrzędnej ładuje wszystkie podrzędne jako osobne belki; zapis nie dubluje ich utworów","Loading a parent playlist loads all child playlists as separate bars; saving does not duplicate their tracks"],["Usunięcie podrzędnej usuwa ją też z nadrzędnych (z przyciskiem Cofnij); zmiana nazwy aktualizuje odwołania","Deleting a child also removes it from parents (with Undo); renaming updates the references"]],"c":[["Wyłączenie opcji tylko chowa interfejs, a ułożone drzewko zostaje zapamiętane","Turning the option off only hides the interface; the tree you built is remembered"]]},{"v":"0.26","f":[["Wiersze zapisanych playlist nie rozciągają się już przy wydłużaniu listy chwytakiem","Saved-playlist rows no longer stretch when the list is enlarged with the grabber"]]},{"v":"0.25","a":[["Opcja: po błędzie osadzania szukaj wersji na innym kanale (domyślnie wyłączona), liczba prób 1–5","Option: after an embedding error look for a version on another channel (off by default), 1–5 attempts"],["Adnotacja „wersja z innego kanału” przy takim utworze w kolejce","A “version from another channel” note on such a track in the queue"]]},{"v":"0.24","a":[["Lista zapisanych playlist ma chwytak do zmiany wysokości i suwak (po lewej i po prawej stronie)","The saved-playlists list has a resize grabber and a scrollbar (on both the left and the right)"]],"c":[["Stan „szeroki” przycisku układu: bez obwódki i ciemniejszy","The “wide” state of the layout button: no border and darker"]]},{"v":"0.23","a":[["Ustawienie: suwak listy playlist od N playlist (domyślnie 10, 0 = dopasuj do okna)","Setting: the playlist list gets a scrollbar from N playlists (default 10, 0 = fit to window)"]],"c":[["Zapisane playlisty po lewej są domyślnie rozwinięte","Saved playlists on the left are expanded by default"],["Przycisk układu ma trzy kolory (po jednym na każdy stan)","The layout button has three colours (one per state)"]]},{"v":"0.22","f":[["Szeroki układ poszerzał prawą kolumnę zamiast lewej; lista playlist jest węższa, nazwa skracana wielokropkiem, przyciski w jednym rzędzie","The wide layout widened the right column instead of the left; the playlist list is now narrower, names are ellipsized and buttons sit in one row"]]},{"v":"0.21","a":[["Opcja: przycisk układu przełącza trzy stany (standardowy, szeroki, jedna kolumna) z podpowiedzią tekstową","Option: the layout button cycles three states (standard, wide, single column) with a text tooltip"]]},{"v":"0.20","f":[["Usunięto pasek przewijania wokół odtwarzacza w szerokim układzie; przewija się tylko lista playlist","Removed the scrollbar around the player in the wide layout; only the playlist list scrolls"]]},{"v":"0.19","a":[["Trzeci, szeroki układ dwukolumnowy: odtwarzacz 460 px, zapisane playlisty pod odtwarzaczem (w Ustawieniach)","A third, wide two-column layout: 460 px player, saved playlists under the player (in Settings)"]]},{"v":"0.18","f":[["„Wczytaj i graj” oraz „Wczytaj bez grania” czyszczą pole nazwy zapisywanej playlisty","“Load and play” and “Load without playing” clear the playlist-name field"]]},{"v":"0.17","a":[["Wyszukiwanie utworów na YouTube z polami wyboru (zakładki Utwory / Playlisty), dodaj lub wczytaj zaznaczone","YouTube track search with checkboxes (Tracks / Playlists tabs), add or load the selected"],["Instalacja jako aplikacja (PWA) z jednego pliku","Install as an app (PWA) from a single file"]],"c":[["Plik nazywa się index.html","The file is now called index.html"]]},{"v":"0.16","a":[["Mini odtwarzacz: pasek sterowania przy dolnej krawędzi, gdy główny odtwarzacz jest poza ekranem","Mini player: a control bar at the bottom edge when the main player is off screen"]]},{"v":"0.15","a":[["Widoczność przycisków w Ustawieniach (Pokaż wszystko / Tylko podstawowe)","Button visibility in Settings (Show all / Basic only)"]],"c":[["Przełącznik motywu jako ikona słońca/księżyca; przycisk układu na prawym końcu belki","Theme switch as a sun/moon icon; the layout button at the far right of the bar"]]},{"v":"0.14","a":[["Przycisk układu jednokolumnowego (duży odtwarzacz na górze)","Single-column layout button (large player on top)"],["Lista skrótów klawiaturowych w „Podpowiedziach”","List of keyboard shortcuts in “Tips”"]]},{"v":"0.13","a":[["Wyszukiwanie playlist YouTube (opcja w Ustawieniach, domyślnie wyłączona)","YouTube playlist search (a setting, off by default)"]]},{"v":"0.12","f":[["Wyczyszczenie kolejki czyści też pole nazwy playlisty, a Cofnij ją przywraca","Clearing the queue also clears the playlist-name field, and Undo restores it"]]},{"v":"0.11","a":[["Ustawienia szybkości wyszukiwania: szukanie z wyprzedzeniem, liczba wyszukiwań naraz, pamięć wyników między playlistami","Search speed settings: look-ahead, simultaneous searches, results memory across playlists"]]},{"v":"0.10","a":[["Tryb „Utwór”: powtarzanie bieżącego utworu","“Track” mode: repeat the current track"]]},{"v":"0.9","a":[["Przycisk zwijania i rozwijania wszystkich belek naraz","A button to collapse and expand all bars at once"]]},{"v":"0.8","a":[["Playlista bez folderów dostaje własną belkę z ikoną playlisty","A playlist without folders gets its own bar with a playlist icon"]],"c":[["Przycisk „Zapisz playlistę” wyróżnia się tylko, gdy są niezapisane zmiany; długi tytuł kolejki jest skracany","The “Save playlist” button stands out only when there are unsaved changes; a long queue title is shortened"]]},{"v":"0.7","a":[["Chwytak do zmiany wysokości okna kolejki (prawy dolny róg)","A grabber to resize the queue window (bottom-right corner)"]]},{"v":"0.6","a":[["Zwarty widok kolejki","Compact queue view"]]},{"v":"0.5","r":[["Ostrzeżenie o słabo dopasowanym tytule (oznaczanie niedokładnych wyników) wycofane","The weak-title-match warning (marking inexact results) was withdrawn"]]},{"v":"0.4","a":[["Cofnij po usunięciu utworu lub folderu i po wyczyszczeniu kolejki","Undo after deleting a track or folder and after clearing the queue"],["Wyłącznik czasowy (timer uśpienia)","Sleep timer"],["Wyciszanie klawiszem M","Mute with the M key"],["Filtr kolejki","Queue filter"],["Ostrzeżenie przy słabo dopasowanym tytule (wycofane w 0.5)","A warning for a poorly matched title (withdrawn in 0.5)"]]},{"v":"0.3","a":[["Foldery w kolejce jako belki: zwijanie, przesuwanie i usuwanie całego folderu","Folders in the queue as bars: collapse, move and delete a whole folder"],["Przyciski trybów: Losowo, Zapętlaj, Kolejna playlista","Mode buttons: Shuffle, Loop, Next playlist"],["Zmiana nazwy zapisanej playlisty","Rename a saved playlist"]]},{"v":"0.2","a":[["Okładki utworów z plików lokalnych (znaczniki MP3, FLAC, MP4, OGG oraz plik okładki w folderze)","Track covers from local files (MP3, FLAC, MP4, OGG tags and a cover file in the folder)"]]},{"v":"0.1","a":[["Wersja początkowa (stan sprzed numeracji): wklejana lista utworów, wyszukiwanie na YouTube (Piped, Invidious lub klucz Data API), zapasowe źródła Audius i iTunes, pliki i foldery lokalne, zapisane playlisty, interfejs PL/EN","Initial version (state before numbering): pasted track list, YouTube search (Piped, Invidious or a Data API key), Audius and iTunes fallbacks, local files and folders, saved playlists, PL/EN interface"]]}];
+  function renderChangelog() {
+    var body = document.getElementById("clBody"), ver = document.getElementById("clVer");
+    if (!body) return;
+    if (ver) ver.textContent = "v" + CHANGELOG[0].v;
+    body.textContent = "";
+    var i = LANG === "en" ? 1 : 0;
+    CHANGELOG.forEach(function (rel) {
+      var h = document.createElement("h4"); h.textContent = "v" + rel.v; body.appendChild(h);
+      ["a", "f", "c", "r"].forEach(function (k) {
+        if (!rel[k] || !rel[k].length) return;
+        var t = document.createElement("h5"); t.textContent = tr("cl_" + k); body.appendChild(t);
+        var ul = document.createElement("ul");
+        rel[k].forEach(function (x) { var li = document.createElement("li"); li.textContent = x[i]; ul.appendChild(li); });
+        body.appendChild(ul);
+      });
+    });
+  }
   function applyLang() {
     document.documentElement.lang = LANG;
     var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
@@ -768,6 +821,7 @@ body.stack .left { position: static; }
     each("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", tr(el.getAttribute("data-i18n-aria"))); });
     each("[data-lang]", function (el) { el.setAttribute("aria-pressed", el.getAttribute("data-lang") === LANG ? "true" : "false"); });
     paintThemeBtn();
+    renderChangelog();
     renderQueue(); renderSaved(); updateMeta();
     if (lastStatus) setStatus(lastStatus.f, lastStatus.kind);
   }
@@ -1816,7 +1870,7 @@ body.stack .left { position: static; }
   function fromSaved0(x) {
     if (x.local) return { q: x.q, src: "local", vid: null, title: x.title || null, local: x.local, file: null, status: "ok" };
     return { q: x.q, src: x.vid ? "yt" : (x.src || null), vid: x.vid || null, title: x.title || null,
-             skipYt: !!x.skipYt, status: x.vid ? "ok" : "pending" };
+             skipYt: !!x.skipYt, status: x.vid ? "ok" : "pending", fromSub: !!x.fs };
   }
   function savedLoader() {
     var gm = Object.create(null);
@@ -1837,6 +1891,7 @@ body.stack .left { position: static; }
   function toSaved(t) {
     var o = toSaved0(t);
     if (t.g) { o.g = t.g.id; o.gn = t.g.name; if (t.g.collapsed || t.g.autoOpened) o.gc = 1; if (t.g.pl) o.gp = 1; }
+    if (t.fromSub) o.fs = 1;
     return o;
   }
 
@@ -3033,6 +3088,18 @@ body.stack .left { position: static; }
     $("#trsBox").hidden = !tr1;
     $("#plsRes").hidden = tr1;
     $("#plsQ").placeholder = tr(tr1 ? "yt_ph_tr" : "pls_ph");
+    paintClr();
+  }
+  // kosz: czyści frazę i wyniki aktywnej zakładki (druga zakładka zachowuje swoje wyniki)
+  function paintClr() {
+    var has = $("#plsQ").value !== "" || (ytTab === "tr" ? $("#trsRes") : $("#plsRes")).children.length > 0 || !$("#plsMsg").hidden;
+    $("#plsClr").disabled = !has || plsBusy;
+  }
+  function clearYt() {
+    if (plsBusy) return;
+    if (ytTab === "tr") { $("#trsRes").innerHTML = ""; trSt = null; trQ = ""; paintTrCtl(); }
+    else $("#plsRes").innerHTML = "";
+    plsMsg(""); $("#plsQ").value = ""; paintClr(); $("#plsQ").focus();
   }
   function setYtTab(t) { ytTab = t; store.set(KEYS.yttab, t); plsMsg(""); paintYtTab(); }
   $("#ytTabT").addEventListener("click", function () { setYtTab("tr"); });
@@ -3072,7 +3139,7 @@ body.stack .left { position: static; }
     if (q.length < 2 || plsBusy) return;
     plsBusy = true; $("#plsGo").disabled = true; $("#trMore").disabled = true;
     var ul = $("#trsRes");
-    if (!more) { ul.innerHTML = ""; trSt = null; trQ = q; plsMsg(tr("pls_searching")); paintTrCtl(); }
+    if (!more) { ul.innerHTML = ""; trSt = null; trQ = q; plsMsg(tr("yt_searching")); paintTrCtl(); }
     try {
       var res = await searchVideos(q, more ? trSt : null);
       if (!plsOn()) return;
@@ -3083,8 +3150,8 @@ body.stack .left { position: static; }
       plsMsg(ul.children.length ? "" : tr("yt_none"));
       paintTrCtl();
     } catch (e) {
-      plsMsg(tr("pls_fail", { e: e.message || "?" }));
-    } finally { plsBusy = false; $("#plsGo").disabled = false; $("#trMore").disabled = false; }
+      plsMsg(tr("yt_fail", { e: e.message || "?" }));
+    } finally { plsBusy = false; $("#plsGo").disabled = false; $("#trMore").disabled = false; paintClr(); }
   }
   function trPicked() {
     return trChecked().map(function (c) {
@@ -3100,7 +3167,7 @@ body.stack .left { position: static; }
   $("#trAdd").addEventListener("click", function () { var l = trPicked(); if (l.length) appendFromText(l); });
   $("#trLoad").addEventListener("click", function () { var l = trPicked(); if (l.length) loadFromText(true, l); });
   $("#trMore").addEventListener("click", function () { trSearch(true); });
-  function plsMsg(text) { var m = $("#plsMsg"); m.textContent = text || ""; m.hidden = !text; }
+  function plsMsg(text) { var m = $("#plsMsg"); m.textContent = text || ""; m.hidden = !text; if (typeof paintClr === "function") paintClr(); }
   function plsItem(it) {
     var li = document.createElement("li");
     var nm = document.createElement("div"); nm.className = "nm";
@@ -3131,10 +3198,15 @@ body.stack .left { position: static; }
       res.forEach(function (it) { ul.appendChild(plsItem(it)); });
     } catch (e) {
       plsMsg(tr("pls_fail", { e: e.message || "?" }));
-    } finally { plsBusy = false; $("#plsGo").disabled = false; }
+    } finally { plsBusy = false; $("#plsGo").disabled = false; paintClr(); }
   }
   function ytSearch() { if (ytTab === "pl") plsSearch(); else trSearch(false); }
   $("#plsGo").addEventListener("click", ytSearch);
+  $("#plsClr").addEventListener("click", clearYt);
+  $("#plsQ").addEventListener("input", paintClr);
+  new MutationObserver(paintClr).observe($("#trsRes"), { childList: true });
+  new MutationObserver(paintClr).observe($("#plsRes"), { childList: true });
+  paintClr();
   $("#plsQ").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ytSearch(); } });
   $("#plSearch").addEventListener("toggle", function () { store.set(KEYS.plsopen, this.open); });
   $("#optPls").checked = plsOn();
@@ -3143,6 +3215,8 @@ body.stack .left { position: static; }
     paintPls();
     if (this.checked) { $("#plSearch").open = true; }
   });
+  $("#optTree").checked = treeOn();
+  $("#optTree").addEventListener("change", function () { store.set(KEYS.tree, this.checked); renderSaved(); });
   $("#optXch").checked = xchOn();
   $("#xchN").value = String(xchMax()); $("#xchN").disabled = !xchOn();
   $("#optXch").addEventListener("change", function () { store.set(KEYS.xch, this.checked); $("#xchN").disabled = !this.checked; });
@@ -3207,17 +3281,138 @@ body.stack .left { position: static; }
     if (all.some(function (p, j) { return j !== k && p.name === v; })) { stK("rename_exists", null, "warn"); return; }
     var old = all[k].name;
     all[k].name = v;
+    all.forEach(function (p) { if (Array.isArray(p.sub)) { var ix = p.sub.indexOf(old); if (ix >= 0) p.sub[ix] = v; } });
+    var op = store.get(KEYS.treeopen, {}) || {};
+    if (op[old]) { delete op[old]; op[v] = true; store.set(KEYS.treeopen, op); }
     store.set(KEYS.lists, all);
     if (curListName === old) {
       curListName = v;
-      tracks.forEach(function (t) { if (t.g && t.g.pl) t.g.name = v; });
+      tracks.forEach(function (t) { if (t.g && t.g.pl && !t.fromSub) t.g.name = v; });
       renderQueue(); persistLast();
     }
     if ($("#plName").value === old) $("#plName").value = v;
     editingK = -1; renderSaved();
     stK("renamed", { n: v });
   }
+  /* ---------- drzewko playlist (odwołania po nazwie: rekord.sub = [nazwy]) ---------- */
+  function treeOn() { return store.get(KEYS.tree, false) === true; }
+  function plByName(all, n) { for (var i = 0; i < all.length; i++) if (all[i].name === n) return all[i]; return null; }
+  function subOf(pl) { return Array.isArray(pl.sub) ? pl.sub : []; }
+  function descendants(all, name, seen) {
+    seen = seen || Object.create(null);
+    var p = plByName(all, name);
+    if (p) subOf(p).forEach(function (n) { if (!seen[n]) { seen[n] = 1; descendants(all, n, seen); } });
+    return seen;
+  }
+  function parentsOf(all, name) { return all.filter(function (p) { return subOf(p).indexOf(name) >= 0; }).map(function (p) { return p.name; }); }
+  function countTracks(all, pl, seen) {
+    seen = seen || Object.create(null);
+    if (seen[pl.name]) return 0;
+    seen[pl.name] = 1;
+    var n = pl.items.length;
+    subOf(pl).forEach(function (c) { var q = plByName(all, c); if (q) n += countTracks(all, q, seen); });
+    return n;
+  }
+  // spłaszcza playlistę nadrzędną do listy zapisanych utworów; każda podrzędna dostaje własną belkę
+  function expandPl(all, pl, seen, isRoot) {
+    seen[pl.name] = 1;
+    var out = [];
+    var grouped = pl.items.some(function (x) { return !!x.g; });
+    pl.items.forEach(function (x) {
+      var o = {}; for (var key in x) o[key] = x[key];
+      if (!grouped) { o.g = "pl:" + pl.name; o.gn = pl.name; o.gp = 1; }
+      if (!isRoot) o.fs = 1;
+      out.push(o);
+    });
+    subOf(pl).forEach(function (n) {
+      var c = plByName(all, n);
+      if (c && !seen[n]) out = out.concat(expandPl(all, c, seen, false));
+    });
+    return out;
+  }
+  function saveLists(all) { return store.set(KEYS.lists, all); }
+  function closeTreeMenu() { var m = document.getElementById("treeMenu"); if (m) m.remove(); }
+  function treeOpen(name, v) {
+    var op = store.get(KEYS.treeopen, {}) || {};
+    if (v) op[name] = true; else delete op[name];
+    store.set(KEYS.treeopen, op);
+  }
+  function addSub(parentName, childName) {
+    var all = getLists(), par = plByName(all, parentName), ch = plByName(all, childName);
+    if (!par || !ch) return;
+    if (parentName === childName || descendants(all, childName)[parentName]) { toast(tr("tree_cycle")); return; }
+    if (!Array.isArray(par.sub)) par.sub = [];
+    if (par.sub.indexOf(childName) < 0) par.sub.push(childName);
+    saveLists(all); treeOpen(parentName, true); closeTreeMenu(); renderSaved();
+    toast(tr("tree_added", { n: childName, p: parentName }));
+  }
+  function removeSub(parentName, childName) {
+    var all = getLists(), par = plByName(all, parentName);
+    if (!par) return;
+    par.sub = subOf(par).filter(function (n) { return n !== childName; });
+    if (!par.sub.length) delete par.sub;
+    saveLists(all); closeTreeMenu(); renderSaved();
+    toast(tr("tree_removed", { n: childName, p: parentName }));
+  }
+  function moveSub(parentName, childName, dir) {
+    var all = getLists(), par = plByName(all, parentName);
+    if (!par) return;
+    var sub = subOf(par), ex = sub.filter(function (n) { return !!plByName(all, n); });
+    var i = ex.indexOf(childName), j = i + dir;
+    if (i < 0 || j < 0 || j >= ex.length) return;
+    var a = sub.indexOf(ex[i]), b = sub.indexOf(ex[j]);
+    var tmp = sub[a]; sub[a] = sub[b]; sub[b] = tmp;
+    saveLists(all); renderSaved();
+  }
+  function openTreeMenu(btn, name) {
+    closeTreeMenu();
+    var all = getLists(), me = plByName(all, name);
+    if (!me) return;
+    var m = document.createElement("div"); m.id = "treeMenu"; m.className = "treeMenu"; m.setAttribute("role", "menu");
+    var h = document.createElement("h4"); h.textContent = tr("tree_add_h"); m.appendChild(h);
+    var desc = descendants(all, name), pars = parentsOf(all, name), n = 0;
+    all.forEach(function (p) {
+      if (p.name === name || desc[p.name] || pars.indexOf(p.name) >= 0) return;
+      n++;
+      var b = document.createElement("button"); b.type = "button"; b.className = "mi"; b.textContent = p.name; b.title = p.name;
+      b.addEventListener("click", function () { addSub(p.name, name); });
+      m.appendChild(b);
+    });
+    if (!n) { var no = document.createElement("div"); no.className = "none"; no.textContent = tr("tree_none"); m.appendChild(no); }
+    var nw = document.createElement("div"); nw.className = "nw";
+    var inp = document.createElement("input"); inp.type = "text"; inp.placeholder = tr("tree_new_ph"); inp.setAttribute("aria-label", tr("tree_new_ph"));
+    var ok = document.createElement("button"); ok.type = "button"; ok.className = "btn primary"; ok.textContent = tr("b_ok");
+    var mk = function () {
+      var v = inp.value.trim(); if (!v) return;
+      var a2 = getLists();
+      if (plByName(a2, v)) { addSub(v, name); return; }
+      a2.unshift({ name: v, saved: Date.now(), items: [], sub: [name] });
+      saveLists(a2); treeOpen(v, true); closeTreeMenu(); renderSaved();
+      toast(tr("tree_added", { n: name, p: v }));
+    };
+    ok.addEventListener("click", mk);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); mk(); } });
+    nw.appendChild(inp); nw.appendChild(ok); m.appendChild(nw);
+    pars.forEach(function (pn) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "mi"; b.textContent = tr("tree_rm", { p: pn });
+      b.addEventListener("click", function () { removeSub(pn, name); });
+      m.appendChild(b);
+    });
+    document.body.appendChild(m);
+    var r = btn.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+    var left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8));
+    var top = r.bottom + 4; if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 4);
+    m.style.left = left + "px"; m.style.top = top + "px";
+  }
+  document.addEventListener("pointerdown", function (e) {
+    var m = document.getElementById("treeMenu");
+    if (m && !m.contains(e.target) && !(e.target.closest && e.target.closest('[data-act="tree"]'))) closeTreeMenu();
+  }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTreeMenu(); });
+  window.addEventListener("resize", closeTreeMenu);
+
   function renderSaved() {
+    closeTreeMenu();
     var ul = $("#saved");
     ul.textContent = "";
     var lists = getLists();
@@ -3226,8 +3421,26 @@ body.stack .left { position: static; }
       li.style.display = "block"; li.className = "empty"; li.textContent = tr("saved_none");
       ul.appendChild(li); if (typeof fitSaved === "function") fitSaved(); return;
     }
-    lists.forEach(function (pl, k) {
+    var tree = treeOn(), order = [];
+    ul.classList.toggle("tree", tree);
+    if (tree) {
+      var open = store.get(KEYS.treeopen, {}) || {}, inSub = Object.create(null), reach = Object.create(null);
+      lists.forEach(function (p) { subOf(p).forEach(function (n) { inSub[n] = 1; }); });
+      var walk = function (pl, depth, parent, path) {
+        order.push({ k: lists.indexOf(pl), depth: depth, parent: parent });
+        if (!open[pl.name] || path.indexOf(pl.name) >= 0) return;
+        subOf(pl).map(function (n) { return plByName(lists, n); }).filter(Boolean).forEach(function (c) {
+          walk(c, depth + 1, pl.name, path.concat(pl.name));
+        });
+      };
+      lists.forEach(function (p) { if (!inSub[p.name]) { reach[p.name] = 1; descendants(lists, p.name, reach); walk(p, 0, null, []); } });
+      lists.forEach(function (p) { if (!reach[p.name]) { reach[p.name] = 1; descendants(lists, p.name, reach); walk(p, 0, null, []); } });   // zabezpieczenie na wypadek pętli z importu
+    } else lists.forEach(function (p, k) { order.push({ k: k, depth: 0, parent: null }); });
+    var opn = store.get(KEYS.treeopen, {}) || {};
+    order.forEach(function (r) {
+      var k = r.k, pl = lists[k];
       var li = document.createElement("li");
+      if (r.depth) li.style.marginLeft = (r.depth * 14) + "px";
       if (k === editingK) {
         var inp = document.createElement("input"); inp.type = "text"; inp.value = pl.name; inp.setAttribute("aria-label", tr("b_rename"));
         inp.style.flex = "1 1 180px"; inp.style.minWidth = "0";
@@ -3245,11 +3458,19 @@ body.stack .left { position: static; }
         setTimeout(function () { inp.focus(); inp.select(); }, 0);
         return;
       }
+      var kids = subOf(pl).filter(function (n) { return !!plByName(lists, n); });
+      if (tree && kids.length) {
+        var tg = document.createElement("button"); tg.type = "button"; tg.className = "tg";
+        tg.textContent = opn[pl.name] ? "▾" : "▸"; tg.title = tr("tree_fold"); tg.setAttribute("aria-label", tr("tree_fold"));
+        tg.setAttribute("aria-expanded", opn[pl.name] ? "true" : "false");
+        tg.addEventListener("click", function () { treeOpen(pl.name, !opn[pl.name]); renderSaved(); });
+        li.appendChild(tg);
+      }
       var nm = document.createElement("div"); nm.className = "nm";
       var nmt = document.createElement("span"); nmt.className = "nmt"; nmt.textContent = pl.name; nm.title = pl.name;
       nm.appendChild(nmt);
       var sm = document.createElement("small");
-      sm.textContent = tr("saved_meta", { c: nTracks(pl.items.length), d: new Date(pl.saved).toLocaleDateString(dateLoc()) });
+      sm.textContent = tr("saved_meta", { c: nTracks(countTracks(lists, pl)), d: new Date(pl.saved).toLocaleDateString(dateLoc()) });
       nm.appendChild(sm);
       var acts = document.createElement("div"); acts.className = "acts";
       var bl = document.createElement("button"); bl.className = "btn"; bl.textContent = tr("b_load_saved");
@@ -3261,11 +3482,35 @@ body.stack .left { position: static; }
           setTimeout(function () { bd.classList.remove("armed"); bd.textContent = tr("b_delete"); }, 3000);
           return;
         }
-        var all = getLists(); all.splice(k, 1); store.set(KEYS.lists, all); renderSaved();
+        var all = getLists(), snap = JSON.stringify(all), name = all[k].name, pars = parentsOf(all, name);
+        all.splice(k, 1);
+        all.forEach(function (p) {
+          if (Array.isArray(p.sub)) { p.sub = p.sub.filter(function (n) { return n !== name; }); if (!p.sub.length) delete p.sub; }
+        });
+        saveLists(all); renderSaved();
+        if (pars.length) offerUndo(tr("tree_deleted", { n: name, p: pars.join(", ") }), function () { store.set(KEYS.lists, JSON.parse(snap)); renderSaved(); });
       });
       var br = document.createElement("button"); br.className = "btn"; br.textContent = tr("b_rename");
       br.addEventListener("click", function () { editingK = k; renderSaved(); });
+      if (tree && r.parent) {
+        var sibs = subOf(plByName(lists, r.parent)).filter(function (n) { return !!plByName(lists, n); });
+        var si = sibs.indexOf(pl.name);
+        var up = iconBtn("up", tr("tree_up"), "▲"), dn = iconBtn("down", tr("tree_down"), "▼");
+        up.disabled = si <= 0; dn.disabled = si < 0 || si >= sibs.length - 1;
+        up.addEventListener("click", function () { moveSub(r.parent, pl.name, -1); });
+        dn.addEventListener("click", function () { moveSub(r.parent, pl.name, 1); });
+        acts.appendChild(up); acts.appendChild(dn);
+      }
       acts.appendChild(bl); acts.appendChild(br); acts.appendChild(bd);
+      if (tree) {
+        var mb = iconBtn("tree", tr("tree_more"), "⋯");
+        mb.setAttribute("aria-haspopup", "menu");
+        mb.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (document.getElementById("treeMenu")) closeTreeMenu(); else openTreeMenu(mb, pl.name);
+        });
+        acts.appendChild(mb);
+      }
       li.appendChild(nm); li.appendChild(acts);
       ul.appendChild(li);
     });
@@ -3278,7 +3523,9 @@ body.stack .left { position: static; }
     token++;
     disposeTracks(tracks);
     resetOrder(); curListName = pl.name;
-    tracks = pl.items.map(savedLoader());
+    var allL = getLists(), src = pl.items;
+    if (subOf(pl).some(function (n) { return !!plByName(allL, n); })) src = expandPl(allL, pl, Object.create(null), true);
+    tracks = src.map(savedLoader());
     idx = -1; stopped = true; playing = false; failStreak = 0;
     $("#plName").value = pl.name;
     wrapPlaylist(pl.name);
@@ -3293,19 +3540,22 @@ body.stack .left { position: static; }
   $("#bSave").addEventListener("click", function () {
     if (!tracks.length) { stK("save_empty", null, "warn"); return; }
     var name = $("#plName").value.trim() || tr("default_name", { d: new Date().toLocaleDateString(dateLoc()) });
-    var items = tracks.map(function (t) {
-      var o = toSaved(t);
-      if (t.g && t.g.pl) { delete o.g; delete o.gn; delete o.gc; delete o.gp; }     // belka playlisty jest odtwarzana przy wczytaniu
-      return o;
-    });
     var all = getLists();
     var at = all.findIndex(function (p) { return p.name === name; });
+    var keepSub = at >= 0 && subOf(all[at]).length > 0;       // zapisujemy playlistę nadrzędną: utwory podrzędnych zostają w nich
+    var items = tracks.filter(function (t) { return !(keepSub && t.fromSub); }).map(function (t) {
+      var o = toSaved(t);
+      if (t.fromSub) { delete o.gp; delete o.fs; }              // zwykły folder, jeśli kopiujemy do płaskiej playlisty
+      else if (t.g && t.g.pl) { delete o.g; delete o.gn; delete o.gc; delete o.gp; }     // belka playlisty jest odtwarzana przy wczytaniu
+      return o;
+    });
     var rec = { name: name, saved: Date.now(), items: items };
+    if (keepSub) rec.sub = all[at].sub.slice();
     if (at >= 0) all[at] = rec; else all.unshift(rec);
     if (!store.set(KEYS.lists, all)) { stK("save_fail", null, "err"); return; }
     $("#plName").value = name;
     curListName = name; wrapPlaylist(name); dirty = false;
-    tracks.forEach(function (t) { if (t.g && t.g.pl) t.g.name = name; });
+    tracks.forEach(function (t) { if (t.g && t.g.pl && !t.fromSub) t.g.name = name; });
     renderQueue(); persistLast();
     renderSaved();
     var unresolved = items.filter(function (x) { return !x.vid && !x.local; }).length;   // szukane przy odtwarzaniu
