@@ -38,7 +38,7 @@
   "wis_eqnormt": "-16",
   "wis_eqpinned": "false",
   "wis_rateui": "true",
-  "wis_resplay": "true",
+  "wis_resplay": "false",
   "wis_eqg": "[0,0,0,0,0,0,0,0,0,0]",
   "wis_ttoff": "false",
   "wis_xch": "true",
@@ -109,7 +109,7 @@
   "wis_nsforget": "true",
   "wis_winpers": "true",
   "wis_noud": "true",
-  "wis_grp": "{\"play\":false,\"locks\":false,\"prio\":false,\"look\":false,\"win\":false,\"pls\":false,\"eq\":false,\"viz\":false,\"srch\":false}",
+  "wis_grp": "{\"play\":true,\"locks\":false,\"prio\":false,\"look\":false,\"win\":false,\"pls\":false,\"eq\":false,\"viz\":false,\"srch\":false}",
   "wis_winfit": "true",
   "wis_eqpinb": "true",
   "wis_winw": "1100",
@@ -133,6 +133,7 @@
   "wis_spref": "\"77\"",
   "wis_laytheme": "true",
   "wis_theme": "\"dark\"",
+  "wis_cfghash": "\"17xuu5j:8381\"",
   "wis_plx": "true"
  }
 }
