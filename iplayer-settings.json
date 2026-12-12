@@ -32,7 +32,7 @@
   "wis_svtr": "true",
   "wis_sc": "[{\"k\":\"luz blues 1985 (club remix by ejaje)\",\"v\":{\"vid\":\"hEj2AnPio_E\",\"title\":\"Luz Blues 1985  (Club remix by Ejaje)\",\"dur\":246}},{\"k\":\"dfgdfgdfgter\",\"v\":{\"vid\":\"AI4AnytejgQ\",\"title\":\"Fgfg\",\"dur\":14}},{\"k\":\"t.love – warszawa\",\"v\":{\"vid\":\"59JGY-K0BeQ\",\"title\":\"T.Love - Warszawa [Official Music Video]\",\"dur\":257}},{\"k\":\"chłopcy z placu broni – o! ela\",\"v\":{\"vid\":\"fYZiakSB7PQ\",\"title\":\"Chłopcy z Placu Broni - O! Ela ('93) (Official Audio)\",\"dur\":187}},{\"k\":\"de mono – kochać inaczej\",\"v\":{\"vid\":\"PElie5a5q_Y\",\"title\":\"De Mono - Kochać inaczej (Oficjalny Teledysk)\",\"dur\":363}},{\"k\":\"wilki – son of the blue sky\",\"v\":{\"vid\":\"bix1tb6rVeU\",\"title\":\"Wilki - Son Of The Blue Sky (Official Video)\",\"dur\":208}},{\"k\":\"mmmmm hmmm al bundy\",\"v\":{\"vid\":\"ZkidWQrMT0E\",\"title\":\"Al Bundy dance - hmm hmm himm\",\"dur\":43}},{\"k\":\"izrael nananana\",\"v\":{\"vid\":\"gczqB4VHdpU\",\"title\":\"Israel Friendly   Tel Aviv sings Nana Banana   Eurowizja 2019\",\"dur\":0}},{\"k\":\"hmmm him oryginal\",\"v\":{\"vid\":\"oDa0r5sBekk\",\"title\":\"Hott Headzz - Hmmm\",\"dur\":173}},{\"k\":\"hmmm him oryginał bundy\",\"v\":{\"vid\":\"2rHcvYa93sU\",\"title\":\"Arthur Alexander - Anna (Go to Him) (1962)\",\"dur\":0}}]",
   "wis_vizcolc": "\"#4da3ff\"",
-  "wis_fpos": "{\"player\":{\"x\":15.416717529296875,\"y\":66.9618148803711,\"w\":500},\"saved\":{\"x\":526.5798950195312,\"y\":69.25347900390625,\"w\":564},\"paste\":{\"x\":13.87153148651123,\"y\":708.0382080078125,\"w\":501},\"queue\":{\"x\":1096.5625,\"y\":66.21527862548828,\"w\":602},\"set\":{\"x\":527.9861450195312,\"y\":10.347221374511719,\"w\":547}}",
+  "wis_fpos": "{\"player\":{\"x\":15.416717529296875,\"y\":66.9618148803711,\"w\":500},\"saved\":{\"x\":522.7723388671875,\"y\":68.30197143554688,\"w\":564},\"paste\":{\"x\":13.871286392211914,\"y\":683.3167724609375,\"w\":501},\"queue\":{\"x\":1091.272216796875,\"y\":65.24256896972656,\"w\":602},\"set\":{\"x\":526.0841674804688,\"y\":10.33663272857666,\"w\":558}}",
   "wis_qforget": "true",
   "wis_ledx": "false",
   "wis_eqnormt": "-16",
@@ -72,7 +72,7 @@
   "wis_vizcap": "1.5",
   "wis_vizx": "true",
   "wis_eqpos": "{\"x\":40.663368225097656,\"y\":685.633544921875}",
-  "wis_cpl": "false",
+  "wis_cpl": "true",
   "wis_hdrpin": "false",
   "wis_sp": "false",
   "wis_qlock": "true",
@@ -109,7 +109,7 @@
   "wis_nsforget": "true",
   "wis_winpers": "true",
   "wis_noud": "true",
-  "wis_grp": "{\"play\":true,\"locks\":false,\"prio\":false,\"look\":false,\"win\":false,\"pls\":false,\"eq\":false,\"viz\":false,\"srch\":false}",
+  "wis_grp": "{\"play\":false,\"locks\":false,\"prio\":false,\"look\":false,\"win\":false,\"pls\":false,\"eq\":false,\"viz\":false,\"srch\":false}",
   "wis_winfit": "true",
   "wis_eqpinb": "true",
   "wis_winw": "1100",
@@ -131,9 +131,9 @@
   "wis_laycur": "{\"stack\":{\"v\":2,\"lay\":\"stack\",\"svcol\":false,\"qh\":372,\"ph\":null,\"sh\":229,\"vizpos\":{\"vu\":{\"x\":16.440979957580566,\"y\":668.7673950195312,\"w\":434},\"sp\":{\"x\":14.201372146606445,\"y\":760.5556030273438,\"w\":434}},\"win\":{\"w\":872,\"h\":926,\"x\":32,\"y\":15}},\"free\":{\"v\":2,\"lay\":\"free\",\"svcol\":false,\"qh\":780,\"ph\":173,\"sh\":868,\"vizpos\":{\"vu\":{\"x\":43.107627868652344,\"y\":112.10070037841797,\"w\":434},\"sp\":{\"x\":45.295143127441406,\"y\":205.00001525878906,\"w\":434}},\"free\":{\"player\":{\"x\":15.416717529296875,\"y\":66.9618148803711,\"w\":500},\"saved\":{\"x\":522.7723388671875,\"y\":68.30197143554688,\"w\":564},\"paste\":{\"x\":13.871286392211914,\"y\":683.3167724609375,\"w\":501},\"queue\":{\"x\":1091.272216796875,\"y\":65.24256896972656,\"w\":602},\"set\":{\"x\":526.0841674804688,\"y\":10.33663272857666,\"w\":558}},\"win\":{\"w\":1556,\"h\":1006,\"x\":32,\"y\":0}},\"wide\":{\"v\":2,\"lay\":\"wide\",\"svcol\":false,\"qh\":401,\"ph\":173,\"sh\":297,\"vizpos\":{\"vu\":{\"x\":43.107627868652344,\"y\":112.10070037841797,\"w\":434},\"sp\":{\"x\":45.295143127441406,\"y\":205.00001525878906,\"w\":434}},\"win\":{\"w\":1115,\"h\":1013,\"x\":16,\"y\":7}},\"std\":{\"v\":2,\"lay\":\"std\",\"svcol\":false,\"qh\":372,\"ph\":null,\"sh\":229,\"vizpos\":{\"vu\":{\"x\":16.440979957580566,\"y\":668.7673950195312,\"w\":434},\"sp\":{\"x\":14.201372146606445,\"y\":760.5556030273438,\"w\":434}},\"win\":{\"w\":1111,\"h\":1009,\"x\":32,\"y\":0}},\"solo\":{\"v\":2,\"lay\":\"solo\",\"svcol\":false,\"qh\":372,\"ph\":null,\"sh\":229,\"vizpos\":{\"vu\":{\"x\":16.440979957580566,\"y\":668.7673950195312,\"w\":434},\"sp\":{\"x\":14.201372146606445,\"y\":760.5556030273438,\"w\":434}},\"win\":{\"w\":519,\"h\":679,\"x\":32,\"y\":15}}}",
   "wis_stack": "false",
   "wis_spref": "\"77\"",
-  "wis_laytheme": "true",
   "wis_theme": "\"dark\"",
-  "wis_cfghash": "\"17xuu5j:8381\"",
+  "wis_laytheme": "true",
+  "wis_cfghash": "\"ybbge4:8418\"",
   "wis_plx": "true"
  }
 }
